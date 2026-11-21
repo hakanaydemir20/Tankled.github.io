@@ -23,7 +23,7 @@ INSTAGRAM = "https://www.instagram.com/tankled.akvaryum/"
 EPOSTA = "tankledaquarium@gmail.com"
 TELEFON = "+90 531 217 2006"
 KAPAK = "assets/og-kapak.jpg"
-GTM_ID = "GTM-P2K3L8PC"  # Google Tag Manager (Analytics etiketi GTM icinden yonetilir)
+GTM_ID = "GTM-PR932KHM"  # Google Tag Manager (Analytics etiketi GTM icinden yonetilir)
 
 KOK = Path(__file__).resolve().parent.parent
 
