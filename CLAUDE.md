@@ -34,8 +34,8 @@ parçaları yükle, "Merge and overwrite" ile aç, zip'leri sil. DirectAdmin'e m
 Google Search Console: alan adı mülkü sc-domain:tankled.com.tr doğrulandı (DNS TXT google-site-verification,
 DirectAdmin DNS'te; SİLME), sitemap.xml gönderildi, ana sayfa için dizine ekleme istendi (2026-10-29).
 Hosting güncel (2026-10-29, SEO anahtar kelime güncellemesi dahil).
-Hosting güncel (2026-11-16): Özel Betta (13 model), semt + trend yazıları dahil son commit 41266f6.
-Hosting'e yüklenmeyi bekleyen: Google Tag Manager GTM-PR932KHM (tüm html sayfaları; _seo/seo.py gtm_isle ekler).
+Hosting güncel (2026-11-21): son yükleme GTM-PR932KHM dahil.
+Google Tag Manager GTM-PR932KHM tüm sayfalarda (_seo/seo.py gtm_isle ekler; GA4 etiketi GTM içinden yönetilir).
 Kullanıcı kararı: bu semtlere eve teslimat + yerinde kurulum yapılıyor.
 
 ### 5. Özel Betta Serisi stok kartı (2026-11-05)
