@@ -429,6 +429,19 @@ def gtm_isle(yol: Path) -> None:
     yol.write_text(s, encoding="utf-8")
 
 
+def sabit_header_isle(yol: Path) -> None:
+    """Alt sayfalarda header'i kaydirirken ustte sabit tutar (ana sayfa kendi fixed header'ini kullanir)."""
+    s = yol.read_text(encoding="utf-8")
+    s = re.sub(r"\n?<!-- SABIT-HEADER -->.*?<!-- /SABIT-HEADER -->", "", s, flags=re.S)
+    if "<header" not in s or yol == KOK / "index.html":
+        yol.write_text(s, encoding="utf-8"); return
+    css = "header{position:sticky;top:0;z-index:60;background:var(--cream,#f4f1e9)}"
+    if "akvaryum-olustur" in yol.parts:
+        css += ".view{top:var(--header) !important;max-height:calc(100vh - var(--header)) !important}"
+    s = s.replace("</head>", f"<!-- SABIT-HEADER --><style>{css}</style><!-- /SABIT-HEADER -->\n</head>", 1)
+    yol.write_text(s, encoding="utf-8")
+
+
 if __name__ == "__main__":
     blog.uret()
     sayfalar.uret()
@@ -443,4 +456,5 @@ if __name__ == "__main__":
     for html in KOK.rglob("*.html"):
         if not any(p.startswith((".", "_")) or p == "ig" for p in html.relative_to(KOK).parts[:-1]):
             gtm_isle(html)
+            sabit_header_isle(html)
     print(f"{len(SAYFALAR)} sayfa, sitemap.xml ve robots.txt guncellendi -> {SITE}")

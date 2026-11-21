@@ -875,7 +875,7 @@ YAZILAR = [
 <p>Eryaman, son yıllarda çok sayıda ailenin taşındığı bir semt. Yeni bir evde akvaryum, salonu ilk günden yaşayan bir köşeye dönüştürür. Taşınma döneminde mobilya yerleşimi henüz netleşmediyse önce küçük bir masaüstü akvaryumla başlayıp, salon düzeni oturunca ölçüye göre mobilyalı akvaryuma geçebilirsiniz. Ahşap gövdenin tonunu parke, kapı ya da mutfak dolaplarınızla uyumlu seçiyoruz; böylece akvaryum sonradan eklenmiş bir eşya gibi değil, evin bir parçası gibi durur.</p>
 
 <h2>Eryaman'a teslimat ve yerinde kurulum</h2>
-<p>Siparişinizi Eryaman'daki adresinize teslim ediyor, akvaryumu yerinde kuruyoruz: zemin ve bitkiler yerleştirilir, ekipman bağlanır, su doldurulur. İsterseniz hazır kurulum setiyle teslim ederiz; ilk haftalarda suyun olgunlaşması ve bakım konusunda destek veririz. Teslim günü ve ayrıntılar için WhatsApp'tan bize yazmanız yeterli.</p>
+<p>Siparişinizi Eryaman'daki adresinize teslim ediyor, akvaryumu yerinde kuruyoruz: zemin ve bitkiler yerleştirilir, ekipman bağlanır, su doldurulur. Kurulum gününün adım adım nasıl ilerlediğini <a href="../eryaman-akvaryum-kurulumu/">Eryaman akvaryum kurulumu</a> yazımızda anlattık. İsterseniz hazır kurulum setiyle teslim ederiz; ilk haftalarda suyun olgunlaşması ve bakım konusunda destek veririz. Teslim günü ve ayrıntılar için WhatsApp'tan bize yazmanız yeterli.</p>
 
 <h2>Eryaman'da hangi akvaryumu kurmalı?</h2>
 <ul>
@@ -1197,6 +1197,66 @@ YAZILAR = [
 <p><strong>Plati balığı için ısıtıcı gerekir mi?</strong> Oda sıcaklığı 20 °C'nin altına düşmüyorsa çoğu zaman gerekmez; kışın soğuk odalarda küçük bir ısıtıcı faydalıdır.</p>
 <p><strong>Plati ve lepistes birlikte yaşar mı?</strong> Evet, su değerleri ve karakterleri uyumludur.</p>
 <p><strong>Plati nano akvaryumda olur mu?</strong> 5–10 litrelik akvaryumlar plati için küçüktür; en az 40 litre önerilir. Size uygun ölçüde <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> üretebiliriz.</p>
+""",
+    },
+    {
+        "slug": 'eryaman-akvaryum-kurulumu',
+        "baslik": 'Eryaman Akvaryum Kurulumu: Eve Teslim ve Kurulum | Tankled',
+        "h1": "Eryaman akvaryum kurulumu: Eryaman'da eve teslim ve yerinde akvaryum kurulumu adım adım",
+        "aciklama": "Eryaman akvaryum kurulumu: Eryaman'daki evinize eve teslim, yerinde kurulum, bitki ve zemin yerleşimi, su olgunlaştırma ve ilk haftalarda bakım desteği.",
+        "tarih": "2026-11-21",
+        "gorsel": 'assets/blog/eryaman-akvaryum-kurulumu.webp', "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": "Eryaman'da bir evde ahşap gövdeli akvaryumun yerinde kurulumu, bitki yerleştirme",
+        "etiketler": ['eryaman akvaryum', 'eryaman akvaryum kurulumu', 'etimesgut akvaryum'],
+        "govde": """
+<p><strong>Eryaman akvaryum</strong> kurulumunu kendiniz yapmakla uğraşmak istemiyorsanız, Tankled olarak akvaryumunuzu Eryaman'daki evinize teslim edip yerinde kuruyoruz. Bu yazıda Eryaman'da bir akvaryum kurulumunun nasıl ilerlediğini, sizin neler hazırlamanız gerektiğini ve kurulumdan sonraki ilk haftaları adım adım anlatıyoruz. Eryaman'a uygun modeller ve evlere göre öneriler için <a href="../eryaman-akvaryum/">Eryaman akvaryum rehberimize</a> de bakabilirsiniz.</p>
+
+<h2>Kurulumdan önce: yer seçimi</h2>
+<p>Doğru yer, akvaryumun yıllarca sorunsuz yaşamasının ilk şartıdır. Eryaman'daki geniş salonlu site dairelerinde akvaryum genellikle TV ünitesi, salon konsolu ya da çalışma köşesine konur. Yer seçerken şunlara dikkat edin:</p>
+<ul>
+  <li><strong>Güneş:</strong> Doğrudan güneş alan pencere önü yosun yapar; yarı gölge bir köşe seçin.</li>
+  <li><strong>Isı kaynağı:</strong> Kaloriferin ya da sobanın hemen yanı su sıcaklığını oynatır.</li>
+  <li><strong>Zemin ve taşıyıcı:</strong> Su dolu akvaryum litre başına yaklaşık 1 kg gelir; düz ve sağlam bir yüzey gerekir. Büyük akvaryumlar için <a href="../../mobilyali-akvaryum/">mobilyalı akvaryum</a> gövdesi ağırlığı güvenle taşır.</li>
+  <li><strong>Priz ve bakım payı:</strong> Yakında bir priz ve akvaryumun üstünde bakım için 15–20 cm boşluk bırakın.</li>
+</ul>
+
+<h2>Eryaman'da kurulum günü nasıl ilerler?</h2>
+<ol>
+  <li><strong>Teslim ve kontrol:</strong> Akvaryumu Eryaman'daki adresinize getirir, camı ve gövdeyi birlikte kontrol ederiz.</li>
+  <li><strong>Yerleştirme ve terazi:</strong> Akvaryumu seçtiğiniz yere koyar, düz durduğundan emin oluruz.</li>
+  <li><strong>Zemin:</strong> Bitki toprağı ya da akvaryum kumu serilir; arkadan öne doğru hafif eğim verilir.</li>
+  <li><strong>Hardscape:</strong> Kök ve taşlar yerleştirilir; akvaryumun "iskeleti" oluşur.</li>
+  <li><strong>Bitki yerleşimi:</strong> Anubias, java yosunu, kriptokorin gibi kolay bitkiler cımbızla dikilir ya da oduna bağlanır.</li>
+  <li><strong>Su ve şartlandırıcı:</strong> Su, zemini dağıtmadan yavaşça doldurulur; klor su şartlandırıcıyla giderilir.</li>
+  <li><strong>Işık ayarı:</strong> Tankled akvaryumlarda 3000K, 4500K ve 6500K ışık tonları gösterilir; bitkiler için günde 6–8 saatlik ışık düzeni kurulur.</li>
+</ol>
+
+<h2>Balıklar ne zaman eklenir?</h2>
+<p>Yeni kurulan akvaryumda balık atığını zararsız hale getiren faydalı bakteriler henüz yoktur. Bu yüzden balıkları kurulum günü değil, suyun olgunlaşmasından sonra (genellikle 2–4 hafta) eklemenizi öneriyoruz. Bu sürede bitkiler kök salar, su dengelenir. Ayrıntılar <a href="../evde-balik-beslemek/">evde balık beslemek</a> rehberimizde. Tek bir betta balığı için kurulum adımlarını <a href="../betta-akvaryumu-kurulumu/">betta akvaryumu kurulumu</a> yazımızda anlattık; karides düşünüyorsanız <a href="../karides-akvaryumu/">karides akvaryumu</a> rehberine bakın.</p>
+
+<h2>Kurulumdan sonra: ilk haftalar</h2>
+<ul>
+  <li><strong>1. hafta:</strong> Işığı kısa tutun, suyu bulanık görürseniz endişelenmeyin; zemin oturdukça berraklaşır.</li>
+  <li><strong>2–4. hafta:</strong> Haftada bir %20–30 su değişimi yapın, ölü yaprakları alın.</li>
+  <li><strong>Balık sonrası:</strong> Az yemle başlayın; yem 2–3 dakikada bitmeli.</li>
+</ul>
+<p>Bu dönemde aklınıza takılan her soru için WhatsApp'tan bize yazabilirsiniz; atölyemiz Eryaman'a yakın olduğu için gerekirse yerinde destek veriyoruz.</p>
+
+<h2>Eryaman'a hangi akvaryumları kuruyoruz?</h2>
+<ul>
+  <li><strong><a href="../../betta-akvaryumu/">Betta Serisi</a>:</strong> 14 × 14 × 20 cm, çalışma masası ve komodin için.</li>
+  <li><strong>Özel Betta Serisi:</strong> Endonezya ağacından, her biri farklı desenli; rengini ve desenini siz seçersiniz.</li>
+  <li><strong>Nano ve mobilyalı akvaryumlar:</strong> Salon konsolu ve TV ünitesi için, ölçüye göre <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a>.</li>
+  <li><strong><a href="../../teraryum/">Teraryum</a> ve <a href="../../paludaryum/">paludaryum</a>:</strong> Balık istemeyenler için bitkili ve canlı alternatifler.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Eryaman'da akvaryum kurulumu yapıyor musunuz?</strong> Evet; Eryaman ve Etimesgut'a eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Kurulum ne kadar sürer?</strong> Nano ve masaüstü akvaryumlarda kurulum genellikle kısa sürer; büyük ve mobilyalı akvaryumlarda süre ölçüye göre değişir. Ayrıntılar için WhatsApp'tan bize yazın.</p>
+<p><strong>Kurulum için evde ne hazırlamalıyım?</strong> Akvaryumun duracağı yeri boşaltmanız ve yakında bir priz olması yeterli; zemin, bitki ve su şartlandırıcıyı biz getiriyoruz.</p>
+
+<h2>Atölyemizi de görebilirsiniz</h2>
+<p>Kurulumdan önce modelleri yerinde görmek isterseniz Ostim OSB, 100. Yıl Bulvarı'ndaki atölyemize pazartesi–cumartesi 10:00–16:00 arası uğrayabilirsiniz.</p>
 """,
     },
 ]

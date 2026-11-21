@@ -77,6 +77,7 @@ SAHNE = {
     "galeri/sahne-restoran-masasi": (True, OLCEK + "as a glowing table lamp with smooth stones inside on a restaurant table set for dinner, candle-like warm ambience"),
     "galeri/sahne-toplanti-odasi": (True, OLCEK + "as a planted betta aquarium on a long oak meeting table in a bright modern office meeting room, notebooks and glasses of water"),
     "galeri/sahne-bahce-masasi": (True, OLCEK + "as a moss terrarium on a weathered wooden garden table outdoors, lush greenery softly blurred, soft overcast light"),
+    "eryaman-akvaryum-kurulumu": (True, OLCEK + "being set up at home in a bright modern apartment living room: a technician's hands are placing a small green aquatic plant into the tank with long aquascaping tweezers; the tank is half filled with clear water over dark aquasoil with a piece of driftwood; on the light wood console next to it there is a small bag of aquarium substrate, a glass of water, a water conditioner bottle and a few potted plants; natural daylight, realistic installation moment"),
     "galeri/sahne-gekko-yuvasi": (True, OLCEK + "as a small dry habitat with bark, moss and a tiny leopard gecko inside, on a wooden shelf in a calm room"),
     # ana sayfa kullanim kartlari
     "kullanim/akvaryum": (True, "as a planted aquarium with a red betta fish, warm cozy living room background"),
