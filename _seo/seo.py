@@ -23,6 +23,7 @@ INSTAGRAM = "https://www.instagram.com/tankled.akvaryum/"
 EPOSTA = "tankledaquarium@gmail.com"
 TELEFON = "+90 531 217 2006"
 KAPAK = "assets/og-kapak.jpg"
+GTM_ID = "GTM-P2K3L8PC"  # Google Tag Manager (Analytics etiketi GTM icinden yonetilir)
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -412,6 +413,22 @@ def site_haritasi() -> None:
         "User-agent: *\nAllow: /\nDisallow: /ig/\n\n" f"Sitemap: {url('sitemap.xml')}\n", encoding="utf-8")
 
 
+def gtm_isle(yol: Path) -> None:
+    """Google Tag Manager kodunu <head> basina ve <body> hemen sonrasina ekler (tekrar calistirilinca yeniler)."""
+    s = yol.read_text(encoding="utf-8")
+    s = re.sub(r"\n?<!-- GTM -->.*?<!-- /GTM -->", "", s, flags=re.S)
+    bas = ("<!-- GTM -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
+           "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
+           "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
+           "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
+           f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>\n<!-- /GTM -->")
+    govde = (f'<!-- GTM --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+             'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- /GTM -->')
+    s = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + bas, s, count=1)
+    s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + govde, s, count=1)
+    yol.write_text(s, encoding="utf-8")
+
+
 if __name__ == "__main__":
     blog.uret()
     sayfalar.uret()
@@ -423,4 +440,7 @@ if __name__ == "__main__":
     for d, h in YONLENDIRMELER:
         yonlendirme_isle(d, h)
     site_haritasi()
+    for html in KOK.rglob("*.html"):
+        if not any(p.startswith((".", "_")) or p == "ig" for p in html.relative_to(KOK).parts[:-1]):
+            gtm_isle(html)
     print(f"{len(SAYFALAR)} sayfa, sitemap.xml ve robots.txt guncellendi -> {SITE}")
