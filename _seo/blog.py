@@ -291,7 +291,7 @@ YAZILAR = [
 <p>Kısa bitkileri (halı bitkileri, cryptocoryne) öne, orta boyları (anubias, bucephalandra) taş ve köklerin çevresine, uzun sap bitkilerini (vallisneria, rotala, limnophila) arkaya yerleştirin. Bu düzen derinlik hissi verir ve tüm bitkilerin ışık almasını sağlar.</p>
 
 <h2>5. Gübre ve CO₂</h2>
-<p>Low-tech akvaryumda balık atıkları ve haftalık az miktarda sıvı gübre çoğu zaman yeterlidir. Kök bitkileri için zemine kök tableti eklenebilir. CO₂ yalnızca güçlü ışık kullanılan high-tech sistemlerde gerekir.</p>
+<p>Low-tech akvaryumda balık atıkları ve haftalık az miktarda sıvı gübre çoğu zaman yeterlidir. Kök bitkileri için zemine kök tableti eklenebilir. CO₂ yalnızca güçlü ışık kullanılan high-tech sistemlerde gerekir. Filtre de kullanmadan ilerlemek isterseniz <a href="../filtresiz-akvaryum-walstad/">Walstad yöntemi</a> yazımıza bakın.</p>
 
 <h2>6. İlk haftalar ve bakım</h2>
 <p>Bitkiler ilk haftalarda yeni ortama alışırken bazı yaprakların erimesi normaldir. Akvaryumu bol bitkiyle başlatmak, su döngüsü sırasında yosun riskini azaltır. Düzenli budama ve haftalık su değişimi için <a href="../nano-akvaryum-bakimi/">bakım rutinimize</a> bakın; doğru filtreyi seçmek için <a href="../akvaryum-filtresi-ve-pompasi/">akvaryum filtresi ve pompası rehberimizi</a> okuyun.</p>
@@ -1257,6 +1257,162 @@ YAZILAR = [
 
 <h2>Atölyemizi de görebilirsiniz</h2>
 <p>Kurulumdan önce modelleri yerinde görmek isterseniz Ostim OSB, 100. Yıl Bulvarı'ndaki atölyemize pazartesi–cumartesi 10:00–16:00 arası uğrayabilirsiniz.</p>
+""",
+    },
+    {
+        "slug": 'filtresiz-akvaryum-walstad',
+        "baslik": 'Filtresiz Akvaryum: Walstad Yöntemi Kurulum | Tankled',
+        "h1": 'Filtresiz akvaryum: Walstad yöntemiyle bitkili akvaryum nasıl kurulur?',
+        "aciklama": "Filtresiz akvaryum mümkün mü? Walstad yöntemiyle topraklı, bol bitkili low-tech akvaryum kurulumu: katmanlar, bitkiler, ışık, balık ne zaman eklenir.",
+        "tarih": "2026-12-25",
+        "gorsel": 'assets/blog/filtresiz-akvaryum-walstad.webp', "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": 'Toprak ve kum katmanı görünen, bol bitkili filtresiz Walstad akvaryumu',
+        "etiketler": ['filtresiz akvaryum', 'walstad yöntemi', 'low-tech akvaryum'],
+        "govde": """
+<p><strong>Filtresiz akvaryum</strong> kurmak mümkün, ama filtreyi çıkarıp geri kalanını aynı bırakarak değil. Filtrenin işini başka bir şeyin üstlenmesi gerekir: bol bitki, canlı bir zemin ve az sayıda balık. Biyolog Diana Walstad'ın yaygınlaştırdığı <strong>Walstad yöntemi</strong> tam olarak bunu yapar. Bu yazıda yöntemin nasıl çalıştığını, adım adım kurulumunu ve hangi durumda filtre kullanmanız gerektiğini anlatıyoruz.</p>
+
+<h2>Walstad yöntemi nedir?</h2>
+<p>Akvaryumun dibine ince bir toprak katmanı serilir, üzeri kum ya da ince çakılla kapatılır ve ilk günden bol bitki dikilir. Balıkların atığından oluşan amonyağı bitkiler besin olarak kullanır; zemindeki ve yüzeylerdeki faydalı bakteriler de bu işe ortak olur. Topraktaki organik madde çözünürken bitkilere besin ve bir miktar karbondioksit verir. Bu yüzden CO₂ tüpüne ve yoğun gübrelemeye çoğu zaman gerek kalmaz.</p>
+
+<h2>Filtresiz akvaryum kimlere uygun?</h2>
+<ul>
+  <li><strong>Uygun:</strong> Bitki yetiştirmeyi seven, az canlıyla yetinen ve sessiz, sade bir akvaryum isteyenler.</li>
+  <li><strong>Uygun değil:</strong> Kalabalık balık isteyenler ve <a href="../japon-baligi-bakimi/">japon balığı</a> gibi çok atık üreten türleri besleyecek olanlar. Bu durumda <a href="../akvaryum-filtresi-ve-pompasi/">doğru filtreyi seçmek</a> şarttır.</li>
+</ul>
+<p>Hacim de önemlidir. Su azaldıkça değerler daha hızlı değişir ve hata payı küçülür. İlk denemenizi masaüstü boyda yapıyorsanız yalnızca bitkilerle ya da birkaç karidesle başlamak, balık eklemekten daha güvenlidir.</p>
+
+<h2>Gerekli malzemeler</h2>
+<ul>
+  <li><strong>Toprak:</strong> Gübre, perlit ve ilaç katkısı olmayan sade saksı toprağı. İri dal parçalarını eleyin.</li>
+  <li><strong>Örtü:</strong> İnce kum ya da küçük taneli çakıl. Seçim için <a href="../akvaryum-kumu-ve-zemin/">akvaryum kumu ve zemin</a> rehberimize bakın.</li>
+  <li><strong>Bitki:</strong> Hızlı büyüyen türler ağırlıkta olmalı.</li>
+  <li><strong>Işık:</strong> Bitkiler için 6500K gün ışığı tonunda LED.</li>
+  <li><strong>Su testi:</strong> En azından amonyak ve nitrit ölçümü. Filtresiz akvaryumda bu test isteğe bağlı değildir.</li>
+</ul>
+
+<h2>Adım adım kurulum</h2>
+<ol>
+  <li><strong>Toprağı serin:</strong> Yaklaşık 2–3 cm. Daha kalın katman, içinde oksijensiz bölgeler oluşturabilir.</li>
+  <li><strong>Üzerini kapatın:</strong> 2–3 cm kum ya da ince çakıl. Bu örtü toprağın suya karışmasını önler. Küçük akvaryumlarda iki katmanı da inceltin.</li>
+  <li><strong>Taş ve kökü yerleştirin:</strong> Ağır parçaları suyu doldurmadan önce, sağlam oturacak şekilde koyun.</li>
+  <li><strong>Sık dikin:</strong> Zeminin büyük bölümü ilk günden bitkiyle kaplı olmalı. Yöntemin en sık atlanan ve en önemli adımı budur.</li>
+  <li><strong>Suyu yavaş doldurun:</strong> Küçük bir tabağın üzerine dökerseniz zemin dağılmaz. Klorunu gidermek için su düzenleyici kullanın.</li>
+  <li><strong>Bekleyin ve ölçün:</strong> Canlı eklemeden önce amonyak ve nitritin birkaç ölçümde üst üste sıfır çıkmasını bekleyin. Bu genellikle birkaç hafta sürer.</li>
+</ol>
+
+<h2>Hangi bitkiler seçilmeli?</h2>
+<p>İlk aylarda işi hızlı büyüyenler yapar. <a href="../../bitkiler/">Bitkiler rehberimizde</a> her birinin ışık ve sıcaklık isteğini bulabilirsiniz.</p>
+<ul>
+  <li><strong>Hızlı sap bitkileri:</strong> Hygrophila polysperma, limnophila sessiliflora, egeria densa.</li>
+  <li><strong>Yüzen bitkiler:</strong> Salvinia ve limnobium. Havadaki karbondioksiti kullandıkları için çok hızlı büyürler; yüzeyin yarısından fazlasını kaplamalarına izin vermeyin.</li>
+  <li><strong>Kökten beslenenler:</strong> Cryptocoryne ve vallisneria, toprak katmanını iyi değerlendirir.</li>
+  <li><strong>Tamamlayıcılar:</strong> Anubias ve <a href="../java-yosunu-akvaryum-yosunu/">java yosunu</a>. Dayanıklıdırlar ama yavaş büyürler, tek başlarına yetmezler.</li>
+</ul>
+
+<h2>Işık süresi</h2>
+<p>Günde 6–8 saatle başlayın. Su yeşerir ya da camda yosun artarsa süreyi kısaltın; bitkiler solgun ve cılız kalırsa azar azar uzatın. Akvaryumu pencere önüne koymayın: doğrudan güneş hem yosunu hem su sıcaklığını kontrolden çıkarır.</p>
+
+<h2>Balık ve karides ne zaman eklenir?</h2>
+<p>Testler temiz çıktıktan sonra, azar azar. Önce salyangoz ve <a href="../karides-akvaryumu/">neocaridina karides</a>, ardından hacme göre az sayıda küçük balık ekleyin. Her eklemeden sonra bir iki hafta bekleyip yeniden ölçün. Betta gibi tropikal türler suyun yaklaşık 24–27 °C'de sabit kalmasını ister; filtresiz kurulum ısıtıcı ihtiyacını ortadan kaldırmaz.</p>
+
+<h2>Bakımı gerçekten daha mı az?</h2>
+<p>Temizlenecek filtre yoktur, ama bakım sıfıra inmez:</p>
+<ul>
+  <li>İlk iki ayda haftalık test ve gerektikçe kısmi su değişimi yapın.</li>
+  <li>Denge kurulduktan sonra su değişimini test sonuçlarına göre seyreltebilirsiniz.</li>
+  <li>Bitkileri budayın, çürüyen yaprakları alın.</li>
+  <li>Az yem verin. Filtresiz akvaryumlarda sorunların çoğu fazla yemle başlar.</li>
+  <li>Toprak katmanını karıştırmayın; bitki sökerken yavaş çekin.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Filtresiz akvaryumda balık yaşar mı?</strong> Bol bitkili, dengesi oturmuş ve az canlılı bir akvaryumda yaşar. Bitkisiz bir kavanoz ya da fanusta sağlıklı yaşamaz.</p>
+<p><strong>Su kokar mı?</strong> Dengeli bir akvaryum hafif toprak kokar. Çürük yumurta kokusu zeminde oksijensiz bölge olduğunu gösterir; katman kalın gelmiş olabilir.</p>
+<p><strong>Oksijen yeterli olur mu?</strong> Bitkiler ışık varken oksijen üretir, gece ise tüketir. Balıklar sabahları yüzeyde soluyorsa küçük bir hava motoru ekleyin ve canlı sayısını gözden geçirin.</p>
+<p><strong>Sonradan filtre ekleyebilir miyim?</strong> Evet. Hafif akışlı bir sünger filtre yöntemi bozmaz, hata payınızı artırır.</p>
+
+<h2>Low-tech akvaryum için Tankled</h2>
+<p>Tankled akvaryumları üç ışık tonlu LED aydınlatmasıyla (3000K, 4500K, 6500K) low-tech bitkili kurulumlara uygundur: gündüz 6500K'de bitkiler büyür, akşam 3000K'de akvaryum odanın sıcak ışığına dönüşür. Temel kurulum adımları için <a href="../bitkili-akvaryum-kurulumu/">bitkili akvaryum kurulumu</a> yazımıza bakabilir, daha geniş bir hacim için <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> isteyebilirsiniz.</p>
+""",
+    },
+    {
+        "slug": 'paludaryum-nasil-kurulur',
+        "baslik": 'Paludaryum Nasıl Kurulur? Adım Adım Rehber | Tankled',
+        "h1": 'Paludaryum nasıl kurulur? Su ve karayı bir arada kurma rehberi',
+        "aciklama": "Paludaryum nasıl kurulur? Su ve kara bölümü, drenaj, bitki seçimi, yengeç ve karides gibi canlılar, nem ve bakım. Yeni başlayanlar için adım adım rehber.",
+        "tarih": "2026-12-25",
+        "gorsel": 'assets/blog/paludaryum-nasil-kurulur.webp', "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": 'Ahşap gövdeli paludaryumun kurulumu: su bölümü, kayalık kara ve yosun yerleştirme',
+        "etiketler": ['paludaryum', 'paludaryum kurulumu', 'yengeç akvaryumu'],
+        "govde": """
+<p><strong>Paludaryum</strong>, bir bölümü su, bir bölümü kara olan yaşam alanıdır. Altta karidesler ya da küçük balıklar yüzer, üstte yosun tutmuş bir kökün üzerinde eğrelti büyür. Akvaryumdan da teraryumdan da biraz daha fazla planlama ister, çünkü iki dünyayı aynı camın içinde dengede tutmanız gerekir. Bu rehberde kurulumu baştan sona anlatıyoruz.</p>
+
+<h2>Akvaryum, teraryum ve paludaryum farkı</h2>
+<ul>
+  <li><strong>Akvaryum:</strong> Tamamı sudur.</li>
+  <li><strong>Teraryum:</strong> Tamamı karadır; nemli toprak ve bitkiler. Ayrıntılar <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> yazımızda.</li>
+  <li><strong>Paludaryum:</strong> Su ve kara birliktedir; kıyı ya da bataklık görünümü verir.</li>
+</ul>
+
+<h2>Önce canlıya, sonra tasarıma karar verin</h2>
+<p>En sık yapılan hata önce dekoru kurup sonra içine canlı aramaktır. Su ve kara oranını yaşayacak canlı belirler:</p>
+<ul>
+  <li><strong>Yalnızca bitki:</strong> En kolay başlangıç. Oran tamamen size kalmış.</li>
+  <li><strong>Karides ve küçük balık:</strong> Su bölümü ağırlıkta olmalı; türün istediği hacmi yalnızca su kısmına göre hesaplayın.</li>
+  <li><strong>Yarı karasal yengeç:</strong> Vampir yengeç ve kızıl yengeç gibi türler hem suya hem kuru, saklanabilecekleri bir karaya ihtiyaç duyar.</li>
+</ul>
+<p>Yengeçleri balık ve karidesle aynı alana koymayın; yakalayabildiklerini yerler. Türlerin isteklerini <a href="../../baliklar/">balıklar rehberimizde</a> karşılaştırabilirsiniz.</p>
+
+<h2>Gerekli malzemeler</h2>
+<ul>
+  <li>Sızdırmaz, su basıncına uygun cam hazne ve sıkı kapanan kapak</li>
+  <li>Karayı taşıyacak taş, kök ya da akvaryuma uygun yükseltici</li>
+  <li>Drenaj için kil bilyesi veya lav taşı ve ayırıcı file</li>
+  <li>Nemi tutan, gübresiz teraryum toprağı ile yosun</li>
+  <li>Su bölümü için küçük bir filtre ya da pompa, gerekiyorsa ısıtıcı</li>
+  <li>Bitkiler için LED ışık</li>
+</ul>
+<p>Yapıştırıcı kullanacaksanız yalnızca akvaryum silikonu seçin ve tam kuruyana kadar bekleyin. Küf önleyici katkılı banyo silikonları canlılara zarar verir.</p>
+
+<h2>Adım adım paludaryum kurulumu</h2>
+<ol>
+  <li><strong>Sızdırmazlığı deneyin:</strong> Hazneyi su seviyesine kadar doldurup bir gün bekletin.</li>
+  <li><strong>Karayı yükseltin:</strong> Taş ve kökle arka ya da yan tarafta bir set oluşturun. Parçalar sallanmamalı; kazan canlılar taşların altını boşaltabilir.</li>
+  <li><strong>Drenajı kurun:</strong> Kara bölümünün altına kil bilyesi, üzerine file, en üste toprak gelsin. Toprak sürekli suyun içinde kalırsa kökler çürür.</li>
+  <li><strong>Geçiş yapın:</strong> Suya eğimli bir kök ya da taş koyun. Suya düşen canlı kolayca çıkabilmeli.</li>
+  <li><strong>Pompayı yerleştirin:</strong> Küçük bir akış suyu hareketlendirir, istenirse minik bir şelale besler. Temizlik için ulaşabileceğiniz bir yerde olsun.</li>
+  <li><strong>Bitkileri dikin:</strong> Önce arka plan, sonra kıyı, en son yosunlar.</li>
+  <li><strong>Suyu ekleyin ve bekleyin:</strong> Klorsuz su kullanın. Canlıları, amonyak ve nitrit birkaç ölçümde üst üste sıfır çıktıktan sonra ekleyin; bu birkaç hafta sürebilir.</li>
+</ol>
+
+<h2>Paludaryum bitkileri</h2>
+<ul>
+  <li><strong>Su altı:</strong> Anubias, java eğreltisi, bucephalandra, cryptocoryne.</li>
+  <li><strong>Kıyı:</strong> Java yosunu ve anubias; ikisi de kökü suda, yaprağı nemli havada yaşayabilir.</li>
+  <li><strong>Kara:</strong> Fittonia, pilea, ficus pumila, selaginella.</li>
+  <li><strong>Kök ve taş üstü:</strong> Bromelya ve tillandsia. Bunları ıslak toprağa gömmeyin; havalanan bir yüzeye tutturun.</li>
+</ul>
+<p>Tüm türleri <a href="../../bitkiler/">bitkiler rehberimizde</a> "paludaryum" filtresiyle görebilirsiniz. Pothos ve philodendron da nemi sever, ama hızlı büyüdükleri için küçük haznelerde sık budama ister.</p>
+
+<h2>Nem, ışık ve havalandırma</h2>
+<p>Kapalı kapak nemi tutar, ama hiç hava almayan bir hazne küflenir ve camı sürekli buğulanır. Küçük bir havalandırma aralığı bırakın; yengeç besliyorsanız bu aralığı ince bir tel örgüyle kapatın, çünkü çok iyi kaçarlar. Işığı günde 8 saat civarında başlatıp yosun durumuna göre ayarlayın. 6500K gün ışığı tonu hem su hem kara bitkileri için uygundur.</p>
+
+<h2>Haftalık bakım</h2>
+<ul>
+  <li>Su bölümünün bir kısmını değiştirin. Su hacmi az olduğu için değerler hızlı bozulur, ölçmeyi ihmal etmeyin.</li>
+  <li>Kara bölümünü püskürtmeyle nemlendirin; toprak nemli olsun, çamur olmasın.</li>
+  <li>Buharlaşan suyu tamamlayın.</li>
+  <li>Ölü yaprakları ve yenmeyen yemi alın.</li>
+  <li>Pompanın süngerini akvaryumdan aldığınız suda çalkalayın, musluk altında yıkamayın.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Yeni başlayan biri paludaryum kurabilir mi?</strong> Evet. Yalnızca bitkili bir düzenle başlayın, birkaç ay sonra canlı eklemeyi düşünün.</p>
+<p><strong>Paludaryumda betta beslenir mi?</strong> Su bölümü bettaya yetecek hacimde, ısıtmalı ve sakin akışlıysa mümkündür. Bettalar sıçrayabildiği için kapak kapalı olmalıdır.</p>
+<p><strong>Mevcut akvaryumumu paludaryuma çevirebilir miyim?</strong> Su seviyesini düşürüp karayı yükselterek evet. Kapağın sıkı kapandığından ve içindeki balıklara kalan suyun yettiğinden emin olun.</p>
+
+<h2>Hazır kurulu paludaryum</h2>
+<p>Ankara'daki atölyemizde doğal masif ahşap gövdeli <a href="../../paludaryum/">paludaryumlar</a> üretiyoruz. Ön açılır cam seçeneği budamayı ve temizliği kolaylaştırır. Beslemek istediğiniz canlıyı ve yerinizin ölçüsünü yazın, su ve kara oranını birlikte planlayalım.</p>
 """,
     },
 ]

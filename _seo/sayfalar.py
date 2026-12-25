@@ -268,7 +268,7 @@ FOTO_BETTA
 <h2>Bakım ipuçları</h2>
 <p>Paludaryumda nem yüksek tutulur; su bölümünde haftalık kısmi su değişimi, kara bölümünde ara sıra püskürtme ve budama yeterlidir. Yarı karasal yengeçler kaçmaya meyillidir, bu yüzden kapağın sıkı kapanması önemlidir.</p>
 
-<p>Paludaryum fikirleri için <a href="../blog/ahsap-akvaryum-fikirleri/">ahşap akvaryum fikirleri</a> yazımıza, kara ağırlıklı bir düzen için <a href="../teraryum/">teraryum</a> sayfamıza bakın.</p>
+<p>Kurulumun tamamı için <a href="../blog/paludaryum-nasil-kurulur/">paludaryum nasıl kurulur</a> rehberimizi okuyun. Paludaryum fikirleri için <a href="../blog/ahsap-akvaryum-fikirleri/">ahşap akvaryum fikirleri</a> yazımıza, kara ağırlıklı bir düzen için <a href="../teraryum/">teraryum</a> sayfamıza bakın.</p>
 """,
     },
     {
