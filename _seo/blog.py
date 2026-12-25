@@ -57,6 +57,7 @@ YAZILAR = [
 <p>Teraryumu doğrudan güneşe koymayın; cam, içeriyi hızla ısıtır. Dolaylı gün ışığı ya da günde 6–8 saat LED ışık yeterlidir. Tankled gövdelerindeki 6500K ışık tonu bitkiler için, 3000K tonu ise akşamları dekoratif bir <a href="../dekoratif-abajur-fikirleri/">abajur</a> etkisi için tasarlandı.</p>
 
 <p>Hazır, ahşap gövdeli ve ışıklı bir teraryum arıyorsanız <a href="../../teraryum/">teraryum sayfamıza</a> göz atın. Tankled ürünleri akvaryum, teraryum, abajur ve <a href="../isikli-bitki-saksisi/">bitki saksısı</a> olarak kullanılabilir.</p>
+<p>Yılbaşı için hediyelik bir teraryum yapmak isterseniz <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> yazımızda adımları bulabilirsiniz.</p>
 """,
     },
     {
@@ -138,6 +139,7 @@ YAZILAR = [
 
 <h2>5. Hediye olarak abajur</h2>
 <p>El yapımı, ahşap ve içinde yaşam olan bir abajur; ev hediyesi, yeni iş yeri ya da doğum günü için akılda kalıcı bir seçimdir. Yatak odasında kullanımı için <a href="../gece-lambasi-olarak-isikli-teraryum/">gece lambası olarak ışıklı teraryum</a> yazımıza bakın.</p>
+<p>Hediye arıyorsanız kime ne alınacağını <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> rehberimizde topladık.</p>
 """,
     },
     {
@@ -1259,6 +1261,92 @@ YAZILAR = [
 
 <h2>Atölyemizi de görebilirsiniz</h2>
 <p>Kurulumdan önce modelleri yerinde görmek isterseniz Ostim OSB, 100. Yıl Bulvarı'ndaki atölyemize pazartesi–cumartesi 10:00–16:00 arası uğrayabilirsiniz.</p>
+""",
+    },
+    {
+        "slug": "yilbasi-hediyesi-onerisi", "guncel": "2026-12-25", "ilgili": ['dekoratif-abajur-fikirleri', 'teraryum-nasil-yapilir', 'ahsap-akvaryum-fikirleri'],
+        "baslik": "Yılbaşı Hediyesi Önerisi 2027: Kime Ne Alınır? | Tankled",
+        "h1": "Yılbaşı hediyesi önerisi: kime ne alınır? 2027 için anlamlı ve el yapımı fikirler",
+        "aciklama": "Yılbaşı hediyesi önerisi arayanlara 2027 rehberi: sevgiliye, kadına, erkeğe, arkadaşa ve iş yerine ne alınır, el yapımı fikirler ve yılbaşı dekorasyonu.",
+        "tarih": "2026-12-25",
+        "gorsel": "assets/blog/yilbasi-hediyesi-onerisi.webp", "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": "Yılbaşı süslemeli salonda konsolun üzerinde ışığı yanan ahşap gövdeli Tankled akvaryum ve hediye paketleri",
+        "etiketler": ["yılbaşı hediyesi önerisi", "yılbaşı dekorasyon", "el yapımı yılbaşı hediyesi"],
+        "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> İyi bir yılbaşı hediyesi, kişinin her gün göreceği ve kullanacağı bir şeydir. Sevgiliye el yapımı bir ışık ya da teraryum, ev sahibine dekoratif bir parça, iş arkadaşına küçük bir masa bitkisi, çekilişe ise herkese uyan mum, kupa ya da mini saksı iyi seçimdir. Kararsızsanız az ama kişiye özel olanı alın.</p></div>
+<p><strong>Yılbaşı hediyesi önerisi</strong> arıyorsanız muhtemelen aynı yerde takıldınız: listeler uzun, önerilerin çoğu birbirine benziyor. Bu rehberde fikirleri kime alacağınıza göre ayırdık. Biz Ankara'da ahşap gövdeli akvaryum, teraryum ve aydınlatma üreten bir atölyeyiz; kendi ürünlerimizi de önerdik, ama her kişiye uyan hediye bizde değil. Onları da açıkça yazdık.</p>
+
+<h2>Kime ne alınır? Hızlı tablo</h2>
+<div class="tablo"><table>
+<thead><tr><th>Kime</th><th>Hediye fikri</th><th>Neden işe yarar</th></tr></thead>
+<tbody>
+<tr><td>Sevgiliye, eşe</td><td>El yapımı ışıklı teraryum ya da ahşap masa lambası</td><td>Her akşam yanar, tek ve kişiseldir</td></tr>
+<tr><td>Kadına</td><td>Teraryum, ipek ya da yün şal, fotoğraf albümü</td><td>Zevke göre kolayca kişiselleşir</td></tr>
+<tr><td>Erkeğe</td><td>Masaüstü bitkili akvaryum, kaliteli bir el aleti, kahve ekipmanı</td><td>Uğraşacak bir şey sunar</td></tr>
+<tr><td>Arkadaşa</td><td>Kendi yaptığınız mini teraryum, kitap, birlikte gidilecek bir etkinlik</td><td>Bütçeyi değil emeği gösterir</td></tr>
+<tr><td>Anne ve babaya</td><td>Salona dekoratif ışık, çerçeveli aile fotoğrafı</td><td>Evin ortak alanında durur</td></tr>
+<tr><td>İş arkadaşına</td><td>Küçük masa bitkisi, defter, termos</td><td>Kişisel sınırı aşmaz</td></tr>
+<tr><td>Çekilişe</td><td>Mum, kupa, mini saksı, oyun kartı</td><td>Kime çıkarsa çıksın kullanılır</td></tr>
+</tbody></table></div>
+
+<h2>Sevgiliye yılbaşı hediyesi: anlamlı olanı nasıl seçilir?</h2>
+<p>Anlamlı hediye pahalı olan değil, bir şeyi hatırlatan hediyedir. Üç soru yardımcı olur: Bunu her gün görecek mi? Bizimle ilgili bir ayrıntı taşıyor mu? Aynısından herkeste var mı?</p>
+<ul>
+  <li><strong>El yapımı ışık:</strong> Sıcak tonlu bir <a href="../dekoratif-abajur-fikirleri/">dekoratif abajur</a>, kış akşamlarında en çok kullanılan parçadır.</li>
+  <li><strong>Işıklı teraryum:</strong> Canlı kalır ve az bakım ister. Yatak odası için <a href="../gece-lambasi-olarak-isikli-teraryum/">ışıklı teraryum gece lambası</a> yazımıza bakın.</li>
+  <li><strong>Tek parça ahşap tasarım:</strong> <a href="../../#products">Özel Betta Serisi</a>'nde her gövdenin damarı farklıdır, aynısından ikincisi yoktur. Rengini ve desenini siz seçersiniz.</li>
+</ul>
+<p>Yanına kısa bir not ekleyin. Örnek: "Bu ışık her yandığında, bu yılı birlikte kapattığımızı hatırla."</p>
+
+<h2>Arkadaşa ve iş arkadaşına yılbaşı hediyesi</h2>
+<p>Burada ölçü önemlidir: karşı tarafı karşılık vermek zorunda bırakmayan, küçük ve kullanışlı bir şey seçin. Ofis masası için pothos ya da peperomia gibi dayanıklı bir bitki iyi durur; seçim için <a href="../masa-ustu-bitki-saksisi-ofis/">masa üstü bitki saksısı</a> yazımıza göz atın. Çekilişte bütçe sınırına uyun ve parfüm, giysi gibi zevke çok bağlı şeylerden kaçının.</p>
+
+<h2>Kurumsal yılbaşı hediyesi</h2>
+<p>Müşteriye ya da ekibe verilecek hediyede masada kalan ürünler, tüketilip biten ürünlerden daha uzun süre hatırlanır. Tankled Betta Serisi'ni özel siparişle, adetli olarak üretiyoruz. El yapımı üretim zaman ister; yılbaşına yetişmesi gereken siparişleri haftalar öncesinden planlayın.</p>
+
+<h2>El yapımı yılbaşı hediyesi: yılbaşı teraryumu yapımı</h2>
+<p>Bir akşamda bitirebileceğiniz, bütçe dostu bir hediyedir. Malzemeler: kapaklı cam kavanoz, küçük çakıl, aktif karbon, teraryum toprağı, canlı yosun, fittonia ya da minik bir eğrelti ve bir iki yılbaşı süsü.</p>
+<ol>
+  <li><strong>Drenaj:</strong> Kavanozun dibine 2 cm çakıl, üzerine ince bir kat aktif karbon koyun.</li>
+  <li><strong>Toprak:</strong> 3–4 cm nemli teraryum toprağı ekleyin, arkaya doğru hafif yükseltin.</li>
+  <li><strong>Bitki:</strong> Önce fittonia ya da eğreltiyi dikin, boşlukları yosunla kapatın.</li>
+  <li><strong>Yılbaşı dokunuşu:</strong> Küçük bir kozalak, tarçın çubuğu ya da minyatür ev. Doğal parçalar nemde küflenebilir; yılbaşından sonra çıkarın.</li>
+  <li><strong>Su ve ışık:</strong> Birkaç püskürtme yeterlidir. Doğrudan güneş almayan aydınlık bir yere koyun.</li>
+</ol>
+<p>Yapay kar ve sim kullanmayın; bitkiye yapışır ve temizlenmez. Ayrıntılı anlatım <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> rehberimizde.</p>
+
+<h2>2027 için yılbaşı dekorasyon fikirleri</h2>
+<p>Bu sezonun dekorasyon yazılarında ortak bir yön var: parlak ve plastik yerine doğal yeşillik, ham ahşap ve sıcak ışık. Yeni süs almadan da uygulayabilirsiniz:</p>
+<ul>
+  <li><strong>Işığı katmanlayın:</strong> Tavan ışığını kapatın; bir masa lambası, bir ip ışık ve birkaç mum kullanın. 3000K civarı sıcak ton yılbaşı havasını verir.</li>
+  <li><strong>Gerçek yeşillik:</strong> Çam dalı, kozalak ve kuru portakal dilimi konsolda ya da masada yeter.</li>
+  <li><strong>Tek odak noktası:</strong> Her köşeyi süslemek yerine bir yüzey seçin. Işıklı bir akvaryum ya da teraryum, etrafına koyacağınız birkaç dalla hazır bir odak olur.</li>
+  <li><strong>Yılbaşı masası:</strong> Ortaya alçak bir düzen kurun; insanlar birbirini görebilsin. Keten örtü, yeşil dal ve alçak ışık yeterlidir.</li>
+  <li><strong>Az renk:</strong> Yeşil, ahşap ve krem üzerine tek bir vurgu rengi seçin: bordo ya da altın.</li>
+</ul>
+<p>Mumları dalların ve kumaşın yanında yanar bırakmayın. Akvaryumun üzerine süs ya da ip ışık sarmayın; su ve elektrik yan yana gelmemeli.</p>
+
+<h2>Akvaryum hediye edilir mi?</h2>
+<p>Edilir, ama balığı sürpriz yapmayın. Balık bakım isteyen bir canlıdır ve yeni kurulan akvaryumun suyu genellikle 2–4 haftada olgunlaşır. Doğru yol şudur:</p>
+<ul>
+  <li>Akvaryumu balıksız verin; ilk günlerde ışığı ve bitkileriyle dekor olarak kullanılır.</li>
+  <li>Karşı taraf bakım istemiyorsa aynı gövdeyi teraryum, abajur ya da saksı olarak hediye edin.</li>
+  <li>Balığı, su hazır olduğunda birlikte seçin. Bu da ikinci bir hediye olur.</li>
+</ul>
+
+<h2>Hediye yılbaşına yetişmezse</h2>
+<p>Kargo süreleri aralık sonunda uzar. Siparişten önce teslim tarihini mutlaka sorun. Yetişmeyecekse ürünün fotoğrafını bir karta basıp zarfa koyun ve gelişini yeni yılın ilk sürprizi yapın. Ankara'daysanız Ostim'deki atölyemizden elden alabilirsiniz; hazır modelleri öğrenmek için önce WhatsApp'tan yazın.</p>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Yılbaşı hediyesi olarak ne alınır?</strong> Kişinin her gün kullanacağı bir şey: dekoratif ışık, teraryum, masa bitkisi, kitap ya da kahve ekipmanı. Yakın olduğunuz kişiye kişisel, iş çevrenize nötr bir hediye seçin.</p>
+<p><strong>Sevgiliye yılbaşı hediyesi ne alınır?</strong> Size ait bir ayrıntı taşıyan, tek ve kalıcı bir parça: el yapımı bir lamba, ışıklı teraryum ya da birlikte çektiğiniz fotoğraflardan bir albüm. Yanına el yazısıyla bir not ekleyin.</p>
+<p><strong>Erkeğe yılbaşı hediyesi ne alınır?</strong> İlgilendiği uğraşı besleyen bir şey: masaüstü bitkili akvaryum, kahve ekipmanı, iyi bir el aleti ya da hobisine ait bir kitap.</p>
+<p><strong>Yılbaşı çekiliş hediyesi ne alınır?</strong> Herkesin kullanabileceği nötr bir şey: mum, kupa, mini saksı, defter ya da kutu oyunu. Belirlenen bütçeyi aşmayın.</p>
+<p><strong>Teraryum yılbaşı hediyesi olur mu?</strong> Evet. Az su ister, küçük yer kaplar ve kendiniz yapabilirsiniz. Kapalı teraryumu güneşe koymamayı hediye notuna yazmanız yeterlidir.</p>
+<p><strong>Yılbaşında evi en kolay nasıl süslerim?</strong> Tavan ışığını kapatıp sıcak tonlu iki üç küçük ışık yakın, tek bir yüzeye çam dalı ve kozalak yerleştirin. Bu ikisi odanın havasını değiştirmeye yeter.</p>
+
+<h2>Tankled'dan yılbaşı hediyesi</h2>
+<p>Doğal ahşaptan el yapımı akvaryum, <a href="../../teraryum/">teraryum</a> ve aydınlatma ürünlerimizin her biri farklı damar taşır. Kime hediye alacağınızı ve nereye konacağını yazın, uygun ve hazır olan modeli birlikte seçelim. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20y%C4%B1lba%C5%9F%C4%B1%20hediyesi%20i%C3%A7in%20uygun%20modelleri%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">Yılbaşı hediyesi için WhatsApp'tan yazın</a>.</p>
 """,
     },
     {

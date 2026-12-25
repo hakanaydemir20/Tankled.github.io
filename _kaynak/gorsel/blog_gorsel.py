@@ -84,6 +84,10 @@ SAHNE = {
     "paludaryum-nasil-kurulur": (False, "a paludarium being set up on a wooden workbench: a tall clear glass tank with a natural solid dark wood base and wooden top cap with LED light, front glass door open; "
         "the lower third is clear water with anubias, pebbles and sand, the upper two thirds is a land area built from stacked dark rocks and driftwood with moss, small ferns and fittonia; "
         "two hands reach in through the open front placing a small clump of green moss on the driftwood; on the bench beside it a bowl of round clay drainage pebbles, a small pile of moss and long tweezers. The straight waterline between water and land is clearly visible"),
+    "yilbasi-hediyesi-onerisi": (True, OLCEK + "used as a planted aquarium and warm light on a long natural oak console, in a WIDE establishing shot of a whole living room decorated for New Year's Eve at dusk: "
+        "camera about four metres back, 24mm wide-angle, the full console, a natural fir tree with small warm white fairy lights and a few cream and burgundy ornaments on one side, a linen sofa with a knitted throw on the other, a window with a blue snowy evening outside; "
+        "on the console next to the product a few gifts wrapped in kraft paper with green ribbon and fir sprigs, pine cones and two candles kept well apart from it. Exactly one product in the scene, its LED glowing warm and clearly visible as the focal point near the centre, "
+        "natural, elegant, uncluttered, warm wood and green palette"),
     "galeri/sahne-gekko-yuvasi": (True, OLCEK + "as a small dry habitat with bark, moss and a tiny leopard gecko inside, on a wooden shelf in a calm room"),
     # ana sayfa kullanim kartlari
     "kullanim/akvaryum": (True, "as a planted aquarium with a red betta fish, warm cozy living room background"),
