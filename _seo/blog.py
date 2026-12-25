@@ -5,6 +5,7 @@ Yeni yazi eklemek icin YAZILAR listesine bir sozluk ekleyip calistirin:
 (seo.py once bu dosyayla blog sayfalarini uretir, sonra SEO etiketlerini ve site haritasini yazar.)
 """
 
+import re
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -1200,7 +1201,7 @@ YAZILAR = [
 """,
     },
     {
-        "slug": 'eryaman-akvaryum-kurulumu',
+        "slug": 'eryaman-akvaryum-kurulumu', "guncel": "2026-12-25", "ilgili": ['eryaman-akvaryum', 'betta-akvaryumu-kurulumu', 'evde-balik-beslemek'],
         "baslik": 'Eryaman Akvaryum Kurulumu: Eve Teslim ve Kurulum | Tankled',
         "h1": "Eryaman akvaryum kurulumu: Eryaman'da eve teslim ve yerinde akvaryum kurulumu adım adım",
         "aciklama": "Eryaman akvaryum kurulumu: Eryaman'daki evinize eve teslim, yerinde kurulum, bitki ve zemin yerleşimi, su olgunlaştırma ve ilk haftalarda bakım desteği.",
@@ -1209,6 +1210,7 @@ YAZILAR = [
         "gorsel_alt": "Eryaman'da bir evde ahşap gövdeli akvaryumun yerinde kurulumu, bitki yerleştirme",
         "etiketler": ['eryaman akvaryum', 'eryaman akvaryum kurulumu', 'etimesgut akvaryum'],
         "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> Tankled, Ankara Ostim'deki atölyesinden Eryaman ve Etimesgut'a akvaryum teslim eder ve yerinde kurar. Zemin, bitki ve su şartlandırıcıyı biz getiririz; balıklar genellikle 2–4 hafta sonra, su olgunlaşınca eklenir.</p></div>
 <p><strong>Eryaman akvaryum</strong> kurulumunu kendiniz yapmakla uğraşmak istemiyorsanız, Tankled olarak akvaryumunuzu Eryaman'daki evinize teslim edip yerinde kuruyoruz. Bu yazıda Eryaman'da bir akvaryum kurulumunun nasıl ilerlediğini, sizin neler hazırlamanız gerektiğini ve kurulumdan sonraki ilk haftaları adım adım anlatıyoruz. Eryaman'a uygun modeller ve evlere göre öneriler için <a href="../eryaman-akvaryum/">Eryaman akvaryum rehberimize</a> de bakabilirsiniz.</p>
 
 <h2>Kurulumdan önce: yer seçimi</h2>
@@ -1244,7 +1246,7 @@ YAZILAR = [
 
 <h2>Eryaman'a hangi akvaryumları kuruyoruz?</h2>
 <ul>
-  <li><strong><a href="../../betta-akvaryumu/">Betta Serisi</a>:</strong> 14 × 14 × 20 cm, çalışma masası ve komodin için.</li>
+  <li><strong><a href="../../betta-akvaryumu/">Betta Serisi</a>:</strong> 14 × 14 × 20 cm, çalışma masası ve komodin için; şu an özel siparişle, adetli olarak üretiyoruz.</li>
   <li><strong>Özel Betta Serisi:</strong> Endonezya ağacından, her biri farklı desenli; rengini ve desenini siz seçersiniz.</li>
   <li><strong>Nano ve mobilyalı akvaryumlar:</strong> Salon konsolu ve TV ünitesi için, ölçüye göre <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a>.</li>
   <li><strong><a href="../../teraryum/">Teraryum</a> ve <a href="../../paludaryum/">paludaryum</a>:</strong> Balık istemeyenler için bitkili ve canlı alternatifler.</li>
@@ -1260,18 +1262,19 @@ YAZILAR = [
 """,
     },
     {
-        "slug": 'filtresiz-akvaryum-walstad',
-        "baslik": 'Filtresiz Akvaryum: Walstad Yöntemi Kurulum | Tankled',
-        "h1": 'Filtresiz akvaryum: Walstad yöntemiyle bitkili akvaryum nasıl kurulur?',
-        "aciklama": "Filtresiz akvaryum mümkün mü? Walstad yöntemiyle topraklı, bol bitkili low-tech akvaryum kurulumu: katmanlar, bitkiler, ışık, balık ne zaman eklenir.",
+        "slug": 'filtresiz-akvaryum-walstad', "guncel": "2026-12-25", "ilgili": ['bitkili-akvaryum-kurulumu', 'karides-akvaryumu', 'akvaryum-filtresi-ve-pompasi'],
+        "baslik": 'Filtresiz Akvaryum Kurulumu: Walstad Metodu | Tankled',
+        "h1": 'Filtresiz akvaryum kurulumu: Walstad metoduyla bitkili akvaryum nasıl kurulur?',
+        "aciklama": "Filtresiz akvaryum olur mu, hangi balıklar yaşar, suyu kaç günde değişir? Walstad metoduyla topraklı, bitkili akvaryum kurulumunu adım adım anlattık.",
         "tarih": "2026-12-25",
         "gorsel": 'assets/blog/filtresiz-akvaryum-walstad.webp', "gorsel_g": 1024, "gorsel_y": 768,
         "gorsel_alt": 'Toprak ve kum katmanı görünen, bol bitkili filtresiz Walstad akvaryumu',
         "etiketler": ['filtresiz akvaryum', 'walstad yöntemi', 'low-tech akvaryum'],
         "govde": """
-<p><strong>Filtresiz akvaryum</strong> kurmak mümkün, ama filtreyi çıkarıp geri kalanını aynı bırakarak değil. Filtrenin işini başka bir şeyin üstlenmesi gerekir: bol bitki, canlı bir zemin ve az sayıda balık. Biyolog Diana Walstad'ın yaygınlaştırdığı <strong>Walstad yöntemi</strong> tam olarak bunu yapar. Bu yazıda yöntemin nasıl çalıştığını, adım adım kurulumunu ve hangi durumda filtre kullanmanız gerektiğini anlatıyoruz.</p>
+<div class="ozet"><p><strong>Kısa cevap:</strong> Filtresiz akvaryum olur; ama yalnızca bol bitkili, topraklı ve az canlılıysa. Walstad metodunda dibe 2–3 cm toprak, üzerine 2–3 cm kum serilir, zemin ilk günden sık dikilir ve amonyak ile nitrit üst üste sıfır ölçülene kadar canlı eklenmez.</p></div>
+<p><strong>Filtresiz akvaryum</strong> (motorsuz akvaryum da denir) kurmak mümkün, ama filtreyi çıkarıp geri kalanını aynı bırakarak değil. Filtrenin işini başka bir şeyin üstlenmesi gerekir: bol bitki, canlı bir zemin ve az sayıda balık. Biyolog Diana Walstad'ın <em>Ecology of the Planted Aquarium</em> kitabıyla yaygınlaştırdığı <strong>Walstad metodu</strong> tam olarak bunu yapar. Bu yazıda yöntemin nasıl çalıştığını, adım adım kurulumunu ve hangi durumda filtre kullanmanız gerektiğini anlatıyoruz.</p>
 
-<h2>Walstad yöntemi nedir?</h2>
+<h2>Walstad metodu nedir?</h2>
 <p>Akvaryumun dibine ince bir toprak katmanı serilir, üzeri kum ya da ince çakılla kapatılır ve ilk günden bol bitki dikilir. Balıkların atığından oluşan amonyağı bitkiler besin olarak kullanır; zemindeki ve yüzeylerdeki faydalı bakteriler de bu işe ortak olur. Topraktaki organik madde çözünürken bitkilere besin ve bir miktar karbondioksit verir. Bu yüzden CO₂ tüpüne ve yoğun gübrelemeye çoğu zaman gerek kalmaz.</p>
 
 <h2>Filtresiz akvaryum kimlere uygun?</h2>
@@ -1280,6 +1283,31 @@ YAZILAR = [
   <li><strong>Uygun değil:</strong> Kalabalık balık isteyenler ve <a href="../japon-baligi-bakimi/">japon balığı</a> gibi çok atık üreten türleri besleyecek olanlar. Bu durumda <a href="../akvaryum-filtresi-ve-pompasi/">doğru filtreyi seçmek</a> şarttır.</li>
 </ul>
 <p>Hacim de önemlidir. Su azaldıkça değerler daha hızlı değişir ve hata payı küçülür. İlk denemenizi masaüstü boyda yapıyorsanız yalnızca bitkilerle ya da birkaç karidesle başlamak, balık eklemekten daha güvenlidir.</p>
+
+<h2>Filtresiz akvaryumda yaşayan balıklar ve canlılar</h2>
+<p>Ortak kural şudur: az atık üreten, küçük ve sakin türler, dengesi oturmuş bitkili bir akvaryumda yaşar.</p>
+<div class="tablo"><table>
+<thead><tr><th>Canlı</th><th>Filtresiz bitkili akvaryum</th><th>Dikkat edilecek nokta</th></tr></thead>
+<tbody>
+<tr><td>Salyangoz</td><td>Uygun</td><td>İlk eklenecek canlı; fazla yem sayısını hızla artırır</td></tr>
+<tr><td>Neocaridina karides</td><td>Uygun</td><td>Amonyak ve nitrite duyarlıdır, su olgunlaşmadan eklenmez</td></tr>
+<tr><td>Betta</td><td>Koşullu</td><td>Tek başına, ısıtıcılı ve kapaklı; hacim büyüdükçe güvenli olur</td></tr>
+<tr><td>Küçük tetra ve rasbora</td><td>Koşullu</td><td>Sürü balığıdır; masaüstü boylar için değil, daha geniş akvaryumlar için</td></tr>
+<tr><td>Lepistes</td><td>Koşullu</td><td>Hızlı çoğalır, sayı kontrol edilmezse denge bozulur</td></tr>
+<tr><td>Japon balığı</td><td>Uygun değil</td><td>Çok atık üretir, bitkileri söker ve yer</td></tr>
+<tr><td>Toprağı kazan türler</td><td>Uygun değil</td><td>Kum örtüyü açar, toprak suya karışır</td></tr>
+</tbody></table></div>
+
+<h2>Filtreli mi, filtresiz mi?</h2>
+<div class="tablo"><table>
+<thead><tr><th></th><th>Filtresiz (Walstad)</th><th>Filtreli akvaryum</th></tr></thead>
+<tbody>
+<tr><td>Suyu temizleyen</td><td>Bitkiler ve zemindeki bakteriler</td><td>Filtre malzemesindeki bakteriler ve bitkiler</td></tr>
+<tr><td>Canlı sayısı</td><td>Az</td><td>Daha fazla olabilir</td></tr>
+<tr><td>Ses</td><td>Sessiz</td><td>Modele göre hafif motor sesi</td></tr>
+<tr><td>Hata payı</td><td>Düşük</td><td>Daha yüksek</td></tr>
+<tr><td>Bitki</td><td>Zorunlu, sık dikim</td><td>İsteğe bağlı</td></tr>
+</tbody></table></div>
 
 <h2>Gerekli malzemeler</h2>
 <ul>
@@ -1327,6 +1355,11 @@ YAZILAR = [
 
 <h2>Sık sorulanlar</h2>
 <p><strong>Filtresiz akvaryumda balık yaşar mı?</strong> Bol bitkili, dengesi oturmuş ve az canlılı bir akvaryumda yaşar. Bitkisiz bir kavanoz ya da fanusta sağlıklı yaşamaz.</p>
+<p><strong>Motorsuz akvaryum suyu kaç günde değişir?</strong> Yeni kurulumda haftada bir ölçüm yapın ve amonyak ya da nitrit görürseniz suyun %20–30'unu hemen değiştirin. Denge oturduktan sonra takvim yerine test sonucuna bakılır. Bitkisiz ve filtresiz bir kapta ise su çok daha hızlı kirlenir; bu düzeni önermiyoruz.</p>
+<p><strong>Beta akvaryumu filtresiz olur mu?</strong> Bol bitkili ve oturmuş bir akvaryumda, tek betta ile olur. Isıtıcı ve kapak yine gerekir. Küçük hacimde su çabuk bozulduğu için hafif akışlı bir sünger filtre daha güvenlidir.</p>
+<p><strong>Karides akvaryumu filtresiz olur mu?</strong> Olur. Neocaridina karides az atık üretir ve yosunlu, bitkili bir akvaryumda rahat eder. Suyun olgunlaşmasını beklemek şarttır.</p>
+<p><strong>Japon balığı motorsuz akvaryumda yaşar mı?</strong> Hayır, önermiyoruz. Çok atık üretir; güçlü bir filtre ve geniş bir hacim ister.</p>
+<p><strong>Walstad metodu için hangi toprak kullanılır?</strong> Gübre, perlit ve ilaç katkısı olmayan sade saksı toprağı. Hazır aktif bitki toprağı da bitki yetiştirir, ama klasik Walstad kurulumu sade toprağın kumla örtülmesine dayanır.</p>
 <p><strong>Su kokar mı?</strong> Dengeli bir akvaryum hafif toprak kokar. Çürük yumurta kokusu zeminde oksijensiz bölge olduğunu gösterir; katman kalın gelmiş olabilir.</p>
 <p><strong>Oksijen yeterli olur mu?</strong> Bitkiler ışık varken oksijen üretir, gece ise tüketir. Balıklar sabahları yüzeyde soluyorsa küçük bir hava motoru ekleyin ve canlı sayısını gözden geçirin.</p>
 <p><strong>Sonradan filtre ekleyebilir miyim?</strong> Evet. Hafif akışlı bir sünger filtre yöntemi bozmaz, hata payınızı artırır.</p>
@@ -1336,34 +1369,51 @@ YAZILAR = [
 """,
     },
     {
-        "slug": 'paludaryum-nasil-kurulur',
-        "baslik": 'Paludaryum Nasıl Kurulur? Adım Adım Rehber | Tankled',
-        "h1": 'Paludaryum nasıl kurulur? Su ve karayı bir arada kurma rehberi',
-        "aciklama": "Paludaryum nasıl kurulur? Su ve kara bölümü, drenaj, bitki seçimi, yengeç ve karides gibi canlılar, nem ve bakım. Yeni başlayanlar için adım adım rehber.",
+        "slug": 'paludaryum-nasil-kurulur', "guncel": "2026-12-25", "ilgili": ['teraryum-nasil-yapilir', 'teraryum-bitkileri-ve-bakimi', 'java-yosunu-akvaryum-yosunu'],
+        "baslik": 'Paludaryum Nedir, Nasıl Yapılır? Kurulum Rehberi | Tankled',
+        "h1": 'Paludaryum nedir, nasıl yapılır? Adım adım paludaryum kurulumu',
+        "aciklama": "Paludaryum nedir ve nasıl yapılır? Malzemeler, su ve kara bölümü, paludaryum bitkileri, vampir yengeç akvaryumu ve bakım: adım adım kurulum rehberi.",
         "tarih": "2026-12-25",
         "gorsel": 'assets/blog/paludaryum-nasil-kurulur.webp', "gorsel_g": 1024, "gorsel_y": 768,
         "gorsel_alt": 'Ahşap gövdeli paludaryumun kurulumu: su bölümü, kayalık kara ve yosun yerleştirme',
         "etiketler": ['paludaryum', 'paludaryum kurulumu', 'yengeç akvaryumu'],
         "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> Paludaryum (paludarium), su ve karayı aynı cam haznede birleştiren yaşam alanıdır; akvaryum ile teraryumun birleşimidir. Yapmak için sızdırmaz bir haznede taş ve kökle kara yükseltilir, altına drenaj serilir, su ve kara bitkileri dikilir. Canlılar ancak su olgunlaşınca eklenir.</p></div>
 <p><strong>Paludaryum</strong>, bir bölümü su, bir bölümü kara olan yaşam alanıdır. Altta karidesler ya da küçük balıklar yüzer, üstte yosun tutmuş bir kökün üzerinde eğrelti büyür. Akvaryumdan da teraryumdan da biraz daha fazla planlama ister, çünkü iki dünyayı aynı camın içinde dengede tutmanız gerekir. Bu rehberde kurulumu baştan sona anlatıyoruz.</p>
 
 <h2>Akvaryum, teraryum ve paludaryum farkı</h2>
-<ul>
-  <li><strong>Akvaryum:</strong> Tamamı sudur.</li>
-  <li><strong>Teraryum:</strong> Tamamı karadır; nemli toprak ve bitkiler. Ayrıntılar <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> yazımızda.</li>
-  <li><strong>Paludaryum:</strong> Su ve kara birliktedir; kıyı ya da bataklık görünümü verir.</li>
-</ul>
+<div class="tablo"><table>
+<thead><tr><th></th><th>Akvaryum</th><th>Teraryum</th><th>Paludaryum</th></tr></thead>
+<tbody>
+<tr><td>Ortam</td><td>Tamamı su</td><td>Tamamı kara</td><td>Su ve kara birlikte</td></tr>
+<tr><td>Bitkiler</td><td>Su altı bitkileri</td><td>Nem seven kara bitkileri</td><td>İkisi ve kıyı bitkileri</td></tr>
+<tr><td>Canlılar</td><td>Balık, karides, salyangoz</td><td>Çoğunlukla yalnızca bitki</td><td>Yarı karasal yengeç ya da su bölümünde balık ve karides</td></tr>
+<tr><td>Ekipman</td><td>Filtre, ışık, ısıtıcı</td><td>Işık</td><td>Işık, küçük filtre ya da pompa, gerekirse ısıtıcı</td></tr>
+<tr><td>Zorluk</td><td>Orta</td><td>Kolay</td><td>Orta ile zor arası</td></tr>
+</tbody></table></div>
+<p>Teraryum tarafını merak ediyorsanız <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> yazımıza bakın.</p>
 
 <h2>Önce canlıya, sonra tasarıma karar verin</h2>
 <p>En sık yapılan hata önce dekoru kurup sonra içine canlı aramaktır. Su ve kara oranını yaşayacak canlı belirler:</p>
 <ul>
   <li><strong>Yalnızca bitki:</strong> En kolay başlangıç. Oran tamamen size kalmış.</li>
   <li><strong>Karides ve küçük balık:</strong> Su bölümü ağırlıkta olmalı; türün istediği hacmi yalnızca su kısmına göre hesaplayın.</li>
-  <li><strong>Yarı karasal yengeç:</strong> Vampir yengeç ve kızıl yengeç gibi türler hem suya hem kuru, saklanabilecekleri bir karaya ihtiyaç duyar.</li>
+  <li><strong>Yarı karasal yengeç:</strong> Vampir yengeç gibi türler sığ bir suya ve saklanabilecekleri geniş bir karaya ihtiyaç duyar.</li>
 </ul>
 <p>Yengeçleri balık ve karidesle aynı alana koymayın; yakalayabildiklerini yerler. Türlerin isteklerini <a href="../../baliklar/">balıklar rehberimizde</a> karşılaştırabilirsiniz.</p>
 
-<h2>Gerekli malzemeler</h2>
+<h2>Vampir yengeç akvaryumu nasıl olmalı?</h2>
+<p>Vampir yengeç (<em>Geosesarma</em>) zamanının çoğunu karada geçirir. Bu yüzden ona uygun düzen klasik bir akvaryum değil, karası ağır basan bir paludaryumdur:</p>
+<ul>
+  <li><strong>Kara ve su:</strong> En az yarısı kara; yaygın öneri %80 kara, %20 sığ tatlı su.</li>
+  <li><strong>Sıcaklık ve nem:</strong> Yaklaşık 24–28 °C ve %75'in üzerinde nem.</li>
+  <li><strong>Saklanma yeri:</strong> Kök, kabuk ve taş araları. Kabuk değiştirirken savunmasız kalır, saklanmak ister.</li>
+  <li><strong>Ne yer?</strong> Hepçildir: yengeç ya da karides yemi, küçük böcekler ve bitkisel parçalar. Kabuğu için kalsiyum gerekir.</li>
+  <li><strong>Kapak:</strong> Sıkı kapanmalı. Çok iyi tırmanır ve küçük aralıktan kaçar.</li>
+</ul>
+<p>Kızıl kıskaçlı yengeç (<em>Parasesarma bidens</em>) çoğu zaman tatlı su canlısı diye satılır, oysa hafif tuzlu (acı) su ister. Tatlı su bitkileriyle kurulan bir paludaryuma uygun değildir.</p>
+
+<h2>Paludaryum malzemeleri</h2>
 <ul>
   <li>Sızdırmaz, su basıncına uygun cam hazne ve sıkı kapanan kapak</li>
   <li>Karayı taşıyacak taş, kök ya da akvaryuma uygun yükseltici</li>
@@ -1374,7 +1424,7 @@ YAZILAR = [
 </ul>
 <p>Yapıştırıcı kullanacaksanız yalnızca akvaryum silikonu seçin ve tam kuruyana kadar bekleyin. Küf önleyici katkılı banyo silikonları canlılara zarar verir.</p>
 
-<h2>Adım adım paludaryum kurulumu</h2>
+<h2>Paludaryum yapımı: adım adım kurulum</h2>
 <ol>
   <li><strong>Sızdırmazlığı deneyin:</strong> Hazneyi su seviyesine kadar doldurup bir gün bekletin.</li>
   <li><strong>Karayı yükseltin:</strong> Taş ve kökle arka ya da yan tarafta bir set oluşturun. Parçalar sallanmamalı; kazan canlılar taşların altını boşaltabilir.</li>
@@ -1407,6 +1457,10 @@ YAZILAR = [
 </ul>
 
 <h2>Sık sorulanlar</h2>
+<p><strong>Paludaryumda hangi hayvanlar yaşar?</strong> Su bölümünde karides ve küçük balıklar, kara ağırlıklı düzende vampir yengeç yaşayabilir. Yengeçle balık ya da karidesi aynı alana koymayın.</p>
+<p><strong>Paludaryum ile teraryum arasındaki fark nedir?</strong> Teraryumda yalnızca kara vardır. Paludaryumda karaya ek olarak içinde canlı yaşayabilen gerçek bir su bölümü bulunur.</p>
+<p><strong>Paludaryum filtre ister mi?</strong> Su bölümünde balık ya da karides varsa küçük bir filtre ya da pompa öneririz. Yalnızca bitkili, az sulu düzenlerde düzenli su değişimi yeterli olabilir.</p>
+<p><strong>Paludaryum fiyatları neye göre değişir?</strong> Ölçüye, ahşap gövdeye, cam ve kapak tipine, ışığa ve kurulu teslim isteyip istemediğinize göre değişir. Ölçünüzü WhatsApp'tan yazarsanız size özel fiyat veririz.</p>
 <p><strong>Yeni başlayan biri paludaryum kurabilir mi?</strong> Evet. Yalnızca bitkili bir düzenle başlayın, birkaç ay sonra canlı eklemeyi düşünün.</p>
 <p><strong>Paludaryumda betta beslenir mi?</strong> Su bölümü bettaya yetecek hacimde, ısıtmalı ve sakin akışlıysa mümkündür. Bettalar sıçrayabildiği için kapak kapalı olmalıdır.</p>
 <p><strong>Mevcut akvaryumumu paludaryuma çevirebilir miyim?</strong> Su seviyesini düşürüp karayı yükselterek evet. Kapağın sıkı kapandığından ve içindeki balıklara kalan suyun yettiğinden emin olun.</p>
@@ -1458,6 +1512,17 @@ CSS = """
   article li{margin-bottom:8px}
   article p a,article li a{color:var(--green-deep);font-weight:500;text-decoration:underline;text-underline-offset:3px}
   article strong{font-weight:600;color:var(--green-dark)}
+  article h3{font-size:18px;margin:22px 0 6px}
+  article h2,article h3{scroll-margin-top:120px}
+  .ozet{margin:0 0 22px;padding:20px 22px;border-radius:var(--radius-sm);background:rgba(92,122,90,.12);border-left:4px solid var(--green)}
+  .ozet p{margin:0}
+  .icindekiler{margin:0 0 26px;padding:18px 22px;border:1px solid rgba(67,96,63,.18);border-radius:var(--radius-sm)}
+  .icindekiler summary{cursor:pointer;font-weight:600;color:var(--green-dark)}
+  .icindekiler ol{margin:12px 0 0}
+  .tablo{overflow-x:auto;margin:0 0 20px}
+  .tablo table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;line-height:1.5;background:#fff;border-radius:12px}
+  .tablo th,.tablo td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(67,96,63,.12)}
+  .tablo th,.tablo td:first-child{font-weight:600;color:var(--green-dark)}
   .etiketler{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .etiketler span{font-size:12px;padding:5px 12px;border-radius:100px;background:rgba(92,122,90,.12);color:var(--green-deep)}
   .cta{margin:44px 0 0;padding:28px;border-radius:var(--radius-sm);background:var(--green);color:var(--on-green)}
@@ -1527,11 +1592,52 @@ def kart(y: dict, onek: str, yazi_onek: str, baslik_etiketi: str = "h2") -> str:
             f'<span class="devam">Devamını oku →</span></div></a>')
 
 
+def webp_olcu(yol) -> tuple[int, int]:
+    """Kayipli (VP8) WebP dosyasinin gercek olcusu; okunamazsa 1200x900."""
+    b = yol.read_bytes()[:30]
+    if b[12:16] == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    return 1200, 900
+
+
+def _kimlik(metin: str) -> str:
+    metin = metin.replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("çğıöşü", "cgiosu"))
+    return re.sub(r"[^a-z0-9]+", "-", metin).strip("-")
+
+
+SSS_KALIP = re.compile(r"<p><strong>([^<]+\?)</strong> (.+?)</p>", re.S)
+
+
+def sss(y: dict) -> list[tuple[str, str]]:
+    """"Sik sorulanlar" bolumundeki soru-cevaplar (duz metin). Yalniz "guncel" alani olan yazilarda kullanilir."""
+    if "guncel" not in y or "<h2>Sık sorulanlar</h2>" not in y["govde"]:
+        return []
+    bolum = y["govde"].split("<h2>Sık sorulanlar</h2>", 1)[1].split("<h2>", 1)[0]
+    return [(q, re.sub(r"<[^>]+>", "", c)) for q, c in SSS_KALIP.findall(bolum)]
+
+
+def zengin_govde(y: dict) -> str:
+    """"guncel" alani olan yazilara icindekiler, baslik kimlikleri ve h3 soru basliklari ekler."""
+    g = y["govde"].strip()
+    if "guncel" not in y:
+        return g
+    if "<h2>Sık sorulanlar</h2>" in g:
+        on, son = g.split("<h2>Sık sorulanlar</h2>", 1)
+        bolum, ayrac, kalan = son.partition("<h2>")
+        g = on + "<h2>Sık sorulanlar</h2>" + SSS_KALIP.sub(r"<h3>\1</h3>\n<p>\2</p>", bolum) + ayrac + kalan
+    basliklar = re.findall(r"<h2>(.+?)</h2>", g)
+    g = re.sub(r"<h2>(.+?)</h2>", lambda m: f'<h2 id="{_kimlik(m[1])}">{m[1]}</h2>', g)
+    liste = "".join(f'<li><a href="#{_kimlik(b)}">{b}</a></li>' for b in basliklar)
+    ic = f'<details class="icindekiler"><summary>İçindekiler</summary><ol>{liste}</ol></details>'
+    return g.replace("</div>\n", "</div>\n" + ic + "\n", 1) if g.startswith('<div class="ozet">') else ic + "\n" + g
+
+
 def _uretilmis_gorseller() -> None:
     """_kaynak/gorsel/blog_gorsel.py ile uretilen assets/blog/<slug>.webp varsa kapak olarak onu kullan."""
     for y in YAZILAR:
         if (KOK / "assets" / "blog" / f"{y['slug']}.webp").exists():
-            y.update(gorsel=f"assets/blog/{y['slug']}.webp", gorsel_g=1200, gorsel_y=900)
+            g, h = webp_olcu(KOK / "assets" / "blog" / f"{y['slug']}.webp")
+            y.update(gorsel=f"assets/blog/{y['slug']}.webp", gorsel_g=g, gorsel_y=h)
 
 
 _uretilmis_gorseller()
@@ -1559,7 +1665,8 @@ def uret() -> None:
 
     onek = "../../"
     for y in YAZILAR:
-        ilgili = [d for d in sirali() if d["slug"] != y["slug"]][:3]
+        ilgili = ([d for s in y["ilgili"] for d in YAZILAR if d["slug"] == s] if "ilgili" in y
+                  else [d for d in sirali() if d["slug"] != y["slug"]][:3])
         ilgili_html = "\n".join("        " + kart(d, onek, "../", "h3") for d in ilgili)
         etiketler = "".join(f"<span>{e}</span>" for e in y["etiketler"])
         govde = f"""    <article>
@@ -1569,7 +1676,7 @@ def uret() -> None:
       <p class="meta" style="margin-top:12px">Tankled Atölye · <time datetime="{y["tarih"]}">{tarih_tr(y["tarih"])}</time></p>
       <div class="etiketler">{etiketler}</div>
       <img class="kapak" src="{onek}{y["gorsel"]}" alt="{y["gorsel_alt"]}" width="{y["gorsel_g"]}" height="{y["gorsel_y"]}" />
-{y["govde"].strip()}
+{zengin_govde(y)}
       <section class="cta">
         <h2>Ankara'da el yapımı akvaryum</h2>
         <p>Ostim'deki atölyemizde doğal masif ahşaptan mobilyalı ve dekoratif akvaryumlar üretiyoruz. Türkiye'nin 81 iline ve yurt dışına kargo yapıyoruz. Ölçünüze özel tasarım için bize ulaşın.</p>

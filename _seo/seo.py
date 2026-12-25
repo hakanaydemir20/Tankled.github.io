@@ -252,12 +252,18 @@ def yapisal_veri(sayfa: dict) -> list[dict]:
         ekstra = {"@context": "https://schema.org", "@type": "BlogPosting",
                   "mainEntityOfPage": {"@type": "WebPage", "@id": url(sayfa["yol"])},
                   "headline": y["h1"], "description": y["aciklama"], "image": [url(y["gorsel"])],
-                  "datePublished": y["tarih"], "dateModified": y["tarih"], "inLanguage": "tr-TR",
+                  "datePublished": y["tarih"], "dateModified": y.get("guncel", y["tarih"]), "inLanguage": "tr-TR",
                   "keywords": ", ".join(y["etiketler"]),
                   "author": {"@type": "Organization", "name": MARKA, "url": url("")},
                   "publisher": {"@type": "Organization", "name": MARKA,
                                 "logo": {"@type": "ImageObject", "url": url("assets/icon-512.png")}},
                   "isPartOf": {"@id": url("blog/#blog")}}
+        if blog.sss(y):
+            ekstra = {"@context": "https://schema.org", "@graph": [
+                {k: v for k, v in ekstra.items() if k != "@context"},
+                {"@type": "FAQPage", "@id": url(sayfa["yol"] + "#sss"), "mainEntity": [
+                    {"@type": "Question", "name": s, "acceptedAnswer": {"@type": "Answer", "text": c}}
+                    for s, c in blog.sss(y)]}]}
     elif sayfa.get("tur") == "hizmet":
         ekstra = {"@context": "https://schema.org", "@type": "Service", "name": sayfa["sayfa"]["hizmet"],
                   "serviceType": sayfa["sayfa"]["hizmet"], "description": sayfa["aciklama"], "url": url(sayfa["yol"]),
@@ -279,6 +285,9 @@ def yapisal_veri(sayfa: dict) -> list[dict]:
 
 def blok(sayfa: dict, onek: str) -> str:
     adres = url(sayfa["yol"])
+    kapak, kapak_g, kapak_y = KAPAK, 1200, 630
+    if sayfa.get("tur") == "yazi" and "guncel" in sayfa["yazi"]:
+        kapak, kapak_g, kapak_y = (sayfa["yazi"][k] for k in ("gorsel", "gorsel_g", "gorsel_y"))
     satirlar = [
         "<!-- SEO -->",
         f'<link rel="canonical" href="{adres}" />',
@@ -294,13 +303,14 @@ def blok(sayfa: dict, onek: str) -> str:
         f'<meta property="og:title" content="{esc(sayfa["baslik"])}" />',
         f'<meta property="og:description" content="{esc(sayfa["aciklama"])}" />',
         f'<meta property="og:url" content="{adres}" />',
-        f'<meta property="og:image" content="{url(KAPAK)}" />',
-        '<meta property="og:image:width" content="1200" />',
-        '<meta property="og:image:height" content="630" />',
+        f'<meta property="og:image" content="{url(kapak)}" />',
+        f'<meta property="og:image:width" content="{kapak_g}" />',
+        f'<meta property="og:image:height" content="{kapak_y}" />',
         '<meta name="twitter:card" content="summary_large_image" />',
     ]
     if sayfa.get("tur") == "yazi":
         satirlar.append(f'<meta property="article:published_time" content="{sayfa["yazi"]["tarih"]}" />')
+        satirlar.append(f'<meta property="article:modified_time" content="{sayfa["yazi"].get("guncel", sayfa["yazi"]["tarih"])}" />')
     for veri in yapisal_veri(sayfa):
         satirlar.append('<script type="application/ld+json">'
                         + json.dumps(veri, ensure_ascii=False, separators=(",", ":")) + "</script>")
@@ -399,10 +409,14 @@ def alt_bilgi(sayfa: dict) -> None:
         yol.write_text(s, encoding="utf-8")
 
 
+def son_degisim(s: dict) -> str:
+    y = s["yazi"] if s.get("tur") == "yazi" else None
+    return y.get("guncel", y["tarih"]) if y else date.today().isoformat()
+
+
 def site_haritasi() -> None:
-    bugun = date.today().isoformat()
     ogeler = "".join(
-        f"  <url><loc>{url(s['yol'])}</loc><lastmod>{bugun}</lastmod>"
+        f"  <url><loc>{url(s['yol'])}</loc><lastmod>{son_degisim(s)}</lastmod>"
         f"<changefreq>{s['siklik']}</changefreq><priority>{s['oncelik']}</priority></url>\n"
         for s in SAYFALAR)
     (KOK / "sitemap.xml").write_text(
