@@ -184,7 +184,7 @@ FOTO_MOBILYALI
 
 <h2>Seriler</h2>
 <ul>
-  <li><strong>Betta Serisi:</strong> Sıcak tonlu, eşsiz doğal çam ahşap gövde.</li>
+  <li><strong>Betta Serisi:</strong> Sıcak tonlu, eşsiz doğal çam ahşap gövde. Stoktaki ürünler tükendi; özel siparişle, adetli olarak üretiyoruz.</li>
   <li><strong>Özel Betta Serisi:</strong> Endonezya'dan ithal edilen, eşi benzeri olmayan doğal desenlere sahip, bambaşka bir ağaç. Her gövdenin deseni tektir.</li>
 </ul>
 <p><strong>Fiyat bilgisi ve sipariş için <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp'tan bize ulaşın</a>.</strong></p>
