@@ -35,7 +35,8 @@ Google Search Console: alan adı mülkü sc-domain:tankled.com.tr doğrulandı (
 DirectAdmin DNS'te; SİLME), sitemap.xml gönderildi, ana sayfa için dizine ekleme istendi (2026-10-29).
 Hosting güncel (2026-10-29, SEO anahtar kelime güncellemesi dahil).
 Hosting güncel (2026-11-21): son yükleme GTM-PR932KHM dahil.
-Hosting güncel (2026-12-25): demo ile aynı, commit 4d40b67; sonraki yüklemede fark tabanı bu commit.
+Hosting güncel (2026-12-25): demo ile aynı, commit f46dc47; sonraki yüklemede fark tabanı bu commit.
+Blog SEO: yazıya "guncel" + "ilgili" alanı eklenirse seo.py içindekiler, h3 sorular, FAQPage şeması ve kendi og:image'ını üretir; govde başına <div class="ozet"> kısa cevap koy.
 Google Tag Manager GTM-PR932KHM tüm sayfalarda (_seo/seo.py gtm_isle ekler; GA4 etiketi GTM içinden yönetilir).
 Kullanıcı kararı: bu semtlere eve teslimat + yerinde kurulum yapılıyor.
 
