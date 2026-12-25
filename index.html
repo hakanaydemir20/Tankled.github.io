@@ -223,8 +223,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .satildi-damga{position:absolute;top:50%;left:50%;width:min(56%,230px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 10px 22px rgba(20,28,19,.35))}
   .satildi-damga svg{display:block;width:100%;height:100%}
   .ozel-model.satildi .ana img{filter:saturate(.6) brightness(.93)}
-  .product-media .satildi-damga{top:auto;left:auto;right:14px;bottom:14px;width:min(40%,150px);transform:rotate(-12deg);z-index:3}
-  .stok-not{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:rgba(51,73,47,.1);color:var(--green-dark);font-size:15px;line-height:1.55}
+  .product-media .satildi-damga{top:auto;left:auto;right:14px;bottom:44px;width:min(40%,150px);transform:rotate(-12deg);z-index:3}
+  .product-body p.stok-not{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:rgba(51,73,47,.1);color:var(--green-dark);font-weight:400;font-size:15px;line-height:1.55}
   .lb .satildi-damga{display:none;width:min(52vw,38vh,300px)}
   .lb.satildi .satildi-damga{display:block}
   .ozel-bilgi .satildi-yazi{display:inline-block;margin:0;padding:9px 16px;border-radius:100px;background:rgba(51,73,47,.1);color:var(--green-dark);font-weight:600}
@@ -451,7 +451,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <img width="1195" height="1600" src="assets/g-betta-bright.webp" alt="Aydınlık salonda bitkili Tankled betta akvaryumu" loading="lazy"/>
           <img width="1195" height="1600" src="assets/g-betta-cozy.webp" alt="Sıcak ışıklı oturma odasında Tankled betta akvaryumu" loading="lazy"/>
           <img width="1195" height="1600" src="assets/g-betta-moss.webp" alt="Yosunlu Tankled betta akvaryumu kitaplık yanında" loading="lazy"/>
-          <span class="satildi-damga" data-muhur aria-hidden="true"></span>
+          <span class="satildi-damga" data-muhur="BETTA SERİSİ" aria-hidden="true"></span>
         </div>
         <div class="product-body">
           <h3>Betta Serisi</h3>
@@ -930,7 +930,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   document.querySelector('[data-ozel-kapat]').addEventListener('click',ozelKapat);
   ozelModal.addEventListener('click',e=>{ if(e.target===ozelModal) ozelKapat(); });
   const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbYazi=lb.querySelector('.lb-yazi');
-  document.querySelectorAll('[data-muhur]').forEach(e=>e.innerHTML=MUHUR);
+  document.querySelectorAll('[data-muhur]').forEach(e=>e.innerHTML=MUHUR.replace('ÖZEL BETTA SERİSİ',e.dataset.muhur).replaceAll('mhU','mhU2').replaceAll('mhA','mhA2'));
   lb.querySelector('.satildi-damga').innerHTML=MUHUR;
   let lbM=0, lbI=0;
   const lbGoster=()=>{ const m=OZEL[lbM], n=m.foto.length; lbI=(lbI+n)%n; lbImg.src=ozelYol(m,m.foto[lbI],0); lbImg.alt='Özel Betta '+m.kod+(m.satildi?' (satıldı)':''); lb.classList.toggle('satildi',!!m.satildi); lbYazi.textContent=`${m.kod} · ${m.ad} — ${lbI+1} / ${n}`; };
