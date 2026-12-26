@@ -21,4 +21,4 @@ python3 -B _seo/seo.py                       # sayfalar yeni görselleri otomati
 ```
 
 Beğenilmeyen bir görseli yeniden üretmek: `python3 _kaynak/gorsel/blog_gorsel.py abajur-slug --yeniden`
-(kullanım kartları için ad: `kullanim/abajur`). Sahne tarifleri betikteki `SAHNE` sözlüğündedir.
+(kullanım kartları için ad: `kullanim/ahsap-dekoratif-abajur`). Sahne tarifleri betikteki `SAHNE` sözlüğündedir.
