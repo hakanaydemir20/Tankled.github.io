@@ -1,4 +1,4 @@
-"""Sitedeki balik ve bitki kartlari icin eksik gorselleri Gemini ile uretir (4:3, 800x600 JPEG)."""
+"""Sitedeki balik ve bitki kartlari icin eksik gorselleri Gemini ile uretir (4:3, 800x600 WebP)."""
 import io, re, sys, pathlib, concurrent.futures as cf
 from PIL import Image, ImageOps
 sys.path.insert(0, "/Users/aydemirs/Desktop/BEYZA Aİ/tankled-otomasyon")
@@ -34,7 +34,7 @@ def istem(tur, cat, ad, latin, aciklama):
 
 def uret(is_):
     tur, klasor, (cat, foto, ad, latin, aciklama) = is_
-    hedef = SITE / klasor / f"{foto}.jpg"
+    hedef = SITE / klasor / f"{foto}.webp"
     if hedef.exists() and "--yeniden" not in sys.argv: return foto, "var"
     try:
         c = ist._istemci.models.generate_content(
@@ -43,7 +43,7 @@ def uret(is_):
         veri = next(p.inline_data.data for p in c.candidates[0].content.parts if getattr(p, "inline_data", None))
         im = ImageOps.fit(Image.open(io.BytesIO(veri)).convert("RGB"), (800, 600), Image.LANCZOS)
         hedef.parent.mkdir(parents=True, exist_ok=True)
-        im.save(hedef, "JPEG", quality=82, optimize=True, progressive=True)
+        im.save(hedef, "WEBP", quality=80, method=6)
         return foto, "ok"
     except Exception as e:
         return foto, f"HATA {e}"[:120]

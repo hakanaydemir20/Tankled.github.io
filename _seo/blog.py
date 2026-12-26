@@ -1022,7 +1022,7 @@ YAZILAR = [
         "h1": 'Lepistes balığı bakımı: lepistes (guppy) akvaryumu, beslenme ve üreme rehberi',
         "aciklama": 'Lepistes balığı bakımı: lepistes akvaryumu kaç litre olmalı, su sıcaklığı, yem, erkek-dişi oranı, üreme ve yavru bakımı. Guppy için başlangıç rehberi.',
         "tarih": "2026-11-03",
-        "gorsel": 'assets/baliklar/lepistes.jpg', "gorsel_g": 800, "gorsel_y": 600,
+        "gorsel": 'assets/baliklar/lepistes.webp', "gorsel_g": 800, "gorsel_y": 600,
         "gorsel_alt": 'Renkli kuyruklu lepistes (guppy) balığı',
         "etiketler": ['lepistes', 'lepistes balığı bakımı', 'guppy'],
         "govde": """

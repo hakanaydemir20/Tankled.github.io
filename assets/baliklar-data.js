@@ -1,6 +1,6 @@
 // Tankled balık ve su canlıları listesi — Balıklar sayfası bu dosyayı kullanır.
 /*
- * - foto: assets/baliklar/<foto>.jpg yüklendiğinde kartta otomatik görünür; yoksa balık çizimi gösterilir.
+ * - foto: assets/baliklar/<foto>.webp yüklendiğinde kartta otomatik görünür; yoksa balık çizimi gösterilir.
  * - zorluk: 'Kolay' | 'Orta' | 'Zor'
  * - bilgi: kategorinin "facts" başlıklarıyla aynı sırada.
  * - Değerler genel bakım aralıklarıdır; bireysel ihtiyaçlar değişebilir.

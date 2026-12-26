@@ -75,11 +75,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^assets/galeri/urun\-isik\-3000k\-45\-derece\.jpg$ /assets/galeri/ahsap-akvaryum-3000k-sicak-isik.jpg [L,R=301]
   RewriteRule ^assets/galeri/urun\-isik\-4500k\-onden\.jpg$ /assets/galeri/ahsap-akvaryum-4500k-notr-isik.jpg [L,R=301]
   RewriteRule ^assets/galeri/urun\-isik\-6500k\-onden\.jpg$ /assets/galeri/ahsap-akvaryum-6500k-gun-isigi.jpg [L,R=301]
+  RewriteRule ^assets/(bitkiler|baliklar)/([a-z0-9-]+)\.jpg$ /assets/$1/$2.webp [L,R=301]
   RewriteRule ^assets/ozel/(bt[0-9]+)/(k/)?(bt[0-9]+-[0-9]+\.webp)$ /assets/ozel/$1/$2ozel-ahsap-betta-akvaryumu-$3 [L,R=301]
 </IfModule>
 
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType font/woff2 .woff2
   AddType model/gltf-binary .glb
   AddType application/manifest+json .webmanifest
 </IfModule>
@@ -95,6 +97,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType model/gltf-binary "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"

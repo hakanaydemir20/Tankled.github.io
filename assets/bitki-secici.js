@@ -187,7 +187,7 @@
 
     const item = ({ p, cat, notes }) => `
       <a class="bs-item" href="${PLANTS_PAGE}#p-${p.foto}">
-        <span class="bs-photo"><img src="${PHOTO_BASE}${p.foto}.jpg" alt="" loading="lazy"></span>
+        <span class="bs-photo"><img src="${PHOTO_BASE}${p.foto}.webp" alt="" loading="lazy"></span>
         <span>
           <span class="bs-name">${esc(p.ad)}</span><br>
           <span class="bs-meta">${esc(cat.tab)} · ${esc(p.zorluk)} · ${esc(p.bilgi[5])}</span>

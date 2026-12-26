@@ -1,7 +1,7 @@
 // Tankled bitki listesi — Bitkiler sayfası ve bitki seçici bu dosyayı kullanır.
 /*
  * Bitki listesi.
- * - foto: assets/bitkiler/<foto>.jpg yüklendiğinde kartta otomatik görünür; yoksa yaprak çizimi gösterilir.
+ * - foto: assets/bitkiler/<foto>.webp yüklendiğinde kartta otomatik görünür; yoksa yaprak çizimi gösterilir.
  * - zorluk: 'Kolay' | 'Orta' | 'Zor'
  * - bilgi: kategorinin "facts" başlıklarıyla aynı sırada.
  * - zemin (yalnızca akvaryum bitkileri, bitki seçici için):

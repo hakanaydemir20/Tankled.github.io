@@ -427,7 +427,7 @@ def sayfa_gorselleri(s: dict) -> list:
     for sayfa in ("bitkiler", "baliklar"):
         if s["yol"] == f"{sayfa}/":
             veri = (KOK / f"assets/{sayfa}-data.js").read_text(encoding="utf-8")
-            ad += [f"assets/{sayfa}/{f}.jpg" for f in re.findall(r"foto: '([^']+)'", veri)]
+            ad += [f"assets/{sayfa}/{f}.webp" for f in re.findall(r"foto: '([^']+)'", veri)]
     return [a for a in dict.fromkeys(ad) if "logo" not in a and "/" in a and (KOK / a).exists()]
 
 
@@ -449,11 +449,11 @@ def gtm_isle(yol: Path) -> None:
     """Google Tag Manager kodunu <head> basina ve <body> hemen sonrasina ekler (tekrar calistirilinca yeniler)."""
     s = yol.read_text(encoding="utf-8")
     s = re.sub(r"\n?<!-- GTM -->.*?<!-- /GTM -->", "", s, flags=re.S)
-    bas = ("<!-- GTM -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
+    bas = ("<!-- GTM -->\n<script>window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
            "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
            "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
            "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
-           f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>\n<!-- /GTM -->")
+           f"}})(window,document,'script','dataLayer','{GTM_ID}')}},{{timeout:2000}})}});</script>\n<!-- /GTM -->")
     govde = (f'<!-- GTM --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
              'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- /GTM -->')
     s = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + bas, s, count=1)
@@ -474,6 +474,46 @@ def sabit_header_isle(yol: Path) -> None:
     yol.write_text(s, encoding="utf-8")
 
 
+FONT_ARALIK = {
+    "latin-ext": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF",
+    "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+}
+
+
+def hizlandir(yol: Path) -> None:
+    """Sayfa hizi: Poppins kendi sunucumuzdan, telefona 640px gorsel (srcset), hafif logo, kapak gorseline oncelik."""
+    if yol.name == "404.html":
+        return
+    s = yol.read_text(encoding="utf-8")
+    onek = "../" * (len(yol.relative_to(KOK).parts) - 1)
+    font = "<!-- FONT -->" + "".join(
+        f'<link rel="preload" href="{onek}assets/font/poppins-{w}-{a}.woff2" as="font" type="font/woff2" crossorigin />'
+        for w in (300, 700) for a in ("latin", "latin-ext")) + "<style>" + "".join(
+        f"@font-face{{font-family:Poppins;font-weight:{w};font-display:swap;src:url({onek}assets/font/poppins-{w}-{a}.woff2) format('woff2');unicode-range:{r}}}"
+        for w in (300, 400, 500, 600, 700, 800) for a, r in FONT_ARALIK.items()) + "</style><!-- /FONT -->"
+    s = re.sub(r"<!-- FONT -->.*?<!-- /FONT -->\n?", "", s, flags=re.S)
+    s = re.sub(r'<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>\n?', "", s)
+    s = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>\n?', "", s)
+    if "Poppins" in s:
+        s = s.replace("<style>", font + "\n<style>", 1) if "<style>" in s else s.replace("</head>", font + "\n</head>", 1)
+
+    def gorsel(m):
+        e = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", m.group(0))
+        e = re.sub(r'(\ssrc="[^"]*assets/logo)\.png"', r'\1.webp"', e)
+        k = re.search(r'\ssrc="([^"$]+)\.webp"', e)
+        g = re.search(r'\swidth="(\d+)"', e)
+        kapak = 'class="kapak"' in e
+        if kapak and "fetchpriority" not in e:
+            e = e.replace("<img", '<img fetchpriority="high"', 1)
+        if k and g and (yol.parent / f"{k.group(1)}-640.webp").exists():
+            boy = "760px" if kapak else "400px"
+            e = e.replace(k.group(0), f'{k.group(0)} srcset="{k.group(1)}-640.webp 640w, {k.group(1)}.webp {g.group(1)}w" '
+                                      f'sizes="(max-width:700px) 60vw, {boy}"', 1)
+        return e
+    s = re.sub(r"<img\b[^>]*>", gorsel, s)
+    yol.write_text(s, encoding="utf-8")
+
+
 if __name__ == "__main__":
     blog.uret()
     sayfalar.uret()
@@ -489,4 +529,5 @@ if __name__ == "__main__":
         if not any(p.startswith((".", "_")) or p == "ig" for p in html.relative_to(KOK).parts[:-1]):
             gtm_isle(html)
             sabit_header_isle(html)
+            hizlandir(html)
     print(f"{len(SAYFALAR)} sayfa, sitemap.xml ve robots.txt guncellendi -> {SITE}")
