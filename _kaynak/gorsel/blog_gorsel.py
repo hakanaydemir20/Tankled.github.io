@@ -88,6 +88,10 @@ SAHNE = {
         "camera about four metres back, 24mm wide-angle, the full console, a natural fir tree with small warm white fairy lights and a few cream and burgundy ornaments on one side, a linen sofa with a knitted throw on the other, a window with a blue snowy evening outside; "
         "on the console next to the product a few gifts wrapped in kraft paper with green ribbon and fir sprigs, pine cones and two candles kept well apart from it. Exactly one product in the scene, its LED glowing warm and clearly visible as the focal point near the centre, "
         "natural, elegant, uncluttered, warm wood and green palette"),
+    "yilbasi-dekorasyonu-fikirleri": (True, OLCEK + "used as a planted aquarium standing on a low walnut sideboard, in a WIDE establishing shot of a whole dining room decorated for New Year's Eve in the evening: "
+        "camera about four metres back, 24mm wide-angle; in the foreground right a long wooden dining table set for six with a cream linen runner, a low strip of fir branches and pine cones, white plates, burgundy napkins tied with twine and a few candles inside deep glass holders; "
+        "behind it the sideboard with exactly one product glowing warm as the clear focal point left of centre, beside it a large heavy ceramic vase with tall bare and fir branches carrying a few small ornaments instead of a Christmas tree; "
+        "simple kraft paper stars hanging in a window with a blue snowy evening outside. No fir tree. Candles far from the product. Natural, elegant, uncluttered, plenty of empty space, warm wood, deep green and burgundy palette"),
     "galeri/sahne-gekko-yuvasi": (True, OLCEK + "as a small dry habitat with bark, moss and a tiny leopard gecko inside, on a wooden shelf in a calm room"),
     # ana sayfa kullanim kartlari
     "kullanim/akvaryum": (True, "as a planted aquarium with a red betta fish, warm cozy living room background"),

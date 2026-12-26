@@ -139,7 +139,7 @@ YAZILAR = [
 
 <h2>5. Hediye olarak abajur</h2>
 <p>El yapımı, ahşap ve içinde yaşam olan bir abajur; ev hediyesi, yeni iş yeri ya da doğum günü için akılda kalıcı bir seçimdir. Yatak odasında kullanımı için <a href="../gece-lambasi-olarak-isikli-teraryum/">gece lambası olarak ışıklı teraryum</a> yazımıza bakın.</p>
-<p>Hediye arıyorsanız kime ne alınacağını <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> rehberimizde topladık.</p>
+<p>Hediye arıyorsanız kime ne alınacağını <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> rehberimizde topladık. Evi süslüyorsanız <a href="../yilbasi-dekorasyonu-fikirleri/">yılbaşı dekorasyonu fikirleri</a> yazımızda ışığın nasıl kullanılacağını anlattık.</p>
 """,
     },
     {
@@ -1264,14 +1264,141 @@ YAZILAR = [
 """,
     },
     {
-        "slug": "yilbasi-hediyesi-onerisi", "guncel": "2026-12-25", "ilgili": ['dekoratif-abajur-fikirleri', 'teraryum-nasil-yapilir', 'ahsap-akvaryum-fikirleri'],
+        "slug": "yilbasi-dekorasyonu-fikirleri", "guncel": "2026-12-26", "ilgili": ['yilbasi-hediyesi-onerisi', 'dekoratif-abajur-fikirleri', 'ahsap-akvaryum-fikirleri'],
+        "baslik": "Yılbaşı Dekorasyonu Fikirleri 2027: Ev ve Masa | Tankled",
+        "h1": "Yılbaşı dekorasyonu fikirleri 2027: salon, masa ve ağaçsız süsleme",
+        "aciklama": "Yılbaşı dekorasyonu için 2027 fikirleri: salon, masa, mutfak ve balkon süsleme, ağaçsız yılbaşı köşesi, kendin yap süsler, ışık seçimi ve güvenlik.",
+        "tarih": "2026-12-26",
+        "gorsel": "assets/blog/yilbasi-dekorasyonu-fikirleri.webp", "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": "Yılbaşı dekorasyonu yapılmış yemek odasında kurulu masa, çam dallı köşe ve ışığı yanan ahşap gövdeli Tankled akvaryum",
+        "etiketler": ["yılbaşı dekorasyonu", "yılbaşı masası", "ağaçsız yılbaşı süsleme"],
+        "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> Yılbaşı dekorasyonu için tek bir odak noktası seçin, tavan ışığı yerine iki üç sıcak tonlu küçük ışık yakın ve çam dalı, kozalak, kuru portakal gibi doğal parçalar ekleyin. Renkleri üçle sınırlayın: yeşil, ahşap tonu ve bir vurgu rengi. Ağaç şart değildir; vazoda birkaç büyük dal aynı işi görür.</p></div>
+<p><strong>Yılbaşı dekorasyonu</strong> için evi baştan sona süslemek gerekmez. Çoğu evde bir köşe, bir masa ve doğru ışık yeterlidir. Bu rehberde fikirleri oda oda ayırdık, evdeki malzemeyle yapılan süsleri ekledik ve hangisinin ne kadar sürdüğünü yazdık. Biz Ankara'da ahşap gövdeli akvaryum, teraryum ve aydınlatma üreten bir atölyeyiz; ışık ve ahşap kısmını kendi işimizden biliyoruz.</p>
+
+<h2>Oda oda yılbaşı dekorasyonu: hızlı tablo</h2>
+<div class="tablo"><table>
+<thead><tr><th>Nereye</th><th>Ne yapılır</th><th>Yaklaşık süre</th></tr></thead>
+<tbody>
+<tr><td>Salon</td><td>Konsolda tek odak: ışıklı bir parça, çam dalı, iki üç paket</td><td>30 dakika</td></tr>
+<tr><td>Yemek masası</td><td>Keten örtü, ortada alçak yeşillik, camda mumlar</td><td>20 dakika</td></tr>
+<tr><td>Mutfak</td><td>Rafa kuru portakal dizisi, kavanozda tarçın ve kozalak</td><td>15 dakika</td></tr>
+<tr><td>Antre ve kapı</td><td>Çam dalından kapı süsü, kurdele</td><td>30 dakika</td></tr>
+<tr><td>Balkon</td><td>Dış mekâna uygun ip ışık, saksıda çam dalları</td><td>20 dakika</td></tr>
+<tr><td>Yatak ve çocuk odası</td><td>Kısık sıcak ışık, kâğıt yıldızlar</td><td>20 dakika</td></tr>
+<tr><td>Ofis</td><td>Masa bitkisine küçük bir kurdele, ortak alanda tek köşe</td><td>15 dakika</td></tr>
+</tbody></table></div>
+
+<h2>2027'ye girerken öne çıkan yılbaşı konsepti ve renkler</h2>
+<p>Bu sezonun dekorasyon yazılarında üç şey sık geçiyor: iri kurdeleler, bordo ve orman yeşili gibi koyu tonlar, bir de doğal malzeme. Üçünü birden kullanmak zorunda değilsiniz. Evinizin rengine göre birini seçin:</p>
+<ul>
+  <li><strong>Doğal konsept:</strong> Ham ahşap, keten, çam dalı, krem mum. Açık renk mobilyalı evlere uyar.</li>
+  <li><strong>Klasik konsept:</strong> Koyu yeşil, bordo, az miktarda altın. Koyu ahşap ve deri koltukla iyi durur.</li>
+  <li><strong>Sade konsept:</strong> Beyaz, yeşil ve cam. Küçük evleri kalabalık göstermez.</li>
+</ul>
+<p>Rengi dağıtmanın kolay yolu, vurgu rengini odada üç kez tekrarlamaktır: masada peçete, dalda kurdele, koltukta yastık gibi.</p>
+
+<h2>Yılbaşı salon dekorasyonu: tek odak noktası kurun</h2>
+<p>Salona giren kişinin gözü önce tek bir yere gitsin. Konsol, kitaplık rafı ya da sehpa bunun için uygundur.</p>
+<ol>
+  <li><strong>Yüzeyi boşaltın:</strong> Günlük eşyayı kaldırın. Süs, dolu bir yüzeyde kaybolur.</li>
+  <li><strong>Işıklı bir parça koyun:</strong> <a href="../dekoratif-abajur-fikirleri/">Dekoratif bir abajur</a>, ışıklı teraryum ya da <a href="../ahsap-akvaryum-fikirleri/">ahşap gövdeli bir akvaryum</a> olabilir.</li>
+  <li><strong>Yüksekliği değiştirin:</strong> Bir yanına vazoda uzun dallar, diğer yanına alçak paketler yerleştirin.</li>
+  <li><strong>Boşluk bırakın:</strong> Yüzeyin üçte biri boş kalsın. Düzenli görüntüyü bu boşluk sağlar.</li>
+</ol>
+
+<h2>Yılbaşı masası nasıl hazırlanır?</h2>
+<p>Güzel bir <strong>yılbaşı masa dekorasyonu</strong> yemeğe ve sohbete engel olmaz. Ortadaki düzen göz hizasının altında kalmalı ki insanlar birbirini görebilsin.</p>
+<ul>
+  <li><strong>Zemin:</strong> Düz renk keten ya da pamuklu örtü. Örtü yoksa masanın ahşabını açıkta bırakın, ortaya bir yol serin.</li>
+  <li><strong>Orta düzen:</strong> Çam ya da okaliptüs dallarını masa boyunca ince bir şerit hâlinde yatırın, aralara kozalak koyun.</li>
+  <li><strong>Mum:</strong> Mumları derin cam bardaklara koyun ve dallardan ayrı tutun. Yoğun kokulu mum yemeğin tadını bastırır.</li>
+  <li><strong>Kişiye özel dokunuş:</strong> Peçeteyi ince bir iple bağlayın, araya biberiye dalı ve isim kartı sıkıştırın.</li>
+</ul>
+
+<h2>Ağaçsız yılbaşı süsleme: çam ağacı almadan ne yapılır?</h2>
+<p>Küçük evde, kedili evde ya da ağaç almak istemeyenler için bu seçenekler daha pratiktir:</p>
+<ul>
+  <li><strong>Vazoda dal:</strong> Üç dört büyük çam ya da kuru dalı ağır bir vazoya koyun, birkaç hafif süs asın.</li>
+  <li><strong>Duvarda ağaç:</strong> Uzundan kısaya beş altı dalı iple alt alta bağlayıp duvara asın.</li>
+  <li><strong>Kitap ağacı:</strong> Kitapları yukarı doğru küçülen halkalar hâlinde dizin.</li>
+  <li><strong>Işıklı köşe:</strong> Bir teraryumun ya da akvaryumun ışığı odağı kurar, yanına konan dallar da mevsimi hatırlatır.</li>
+</ul>
+<p>Dalı parktan ya da ormandan kesmeyin; çiçekçiler aralıkta kesilmiş dal satar, budama artıkları da iş görür.</p>
+
+<h2>Evde yılbaşı köşesi nasıl yapılır?</h2>
+<p><strong>Yılbaşı köşesi</strong> için bir metrekare yeter. Pencere önü, koltuk yanı ya da mutfak tezgâhının ucu uygundur.</p>
+<ul>
+  <li><strong>Okuma köşesi:</strong> Koltuk, örgü battaniye, yanda sıcak ışıklı lamba.</li>
+  <li><strong>Kahve köşesi:</strong> Tepside iki kupa, kavanozda tarçın çubuğu, küçük bir çam dalı.</li>
+  <li><strong>Fotoğraf köşesi:</strong> Düz bir duvar, önünde iki dal ve yandan gelen yumuşak ışık. Arkadan vuran güçlü ışık yüzleri karartır.</li>
+</ul>
+
+<h2>Kendin yap: yılbaşı süsleri evde nasıl yapılır?</h2>
+<h3>Kuru portakal süsü</h3>
+<p>Portakalı yarım santim kalınlığında dilimleyin, kâğıt havluyla kurulayın. Yağlı kâğıt üzerinde 90–100 derece fırında yaklaşık 3 saat, ara sıra çevirerek kurutun. Soğuyunca ip geçirip mutfak rafına ya da dala asın.</p>
+<h3>Çam dalından kapı süsü</h3>
+<p>Üç dört dalı sapından üst üste bağlayın, bağın üzerine geniş bir kurdele sarın, araya kozalak sıkıştırın. Baş aşağı asın. Halka çelenkten daha kolaydır, tel iskelet istemez.</p>
+<h3>Kâğıt yıldız</h3>
+<p>Kraft kâğıdını akordeon gibi katlayın, ortasından bağlayıp iki yana açın ve uçları yapıştırın. Farklı boylarda üç tanesi pencerede yan yana güzel durur.</p>
+<h3>Dekoratif hediye paketi</h3>
+<p>Kraft kâğıdı, pamuk ip ve bir biberiye dalı yeterlidir. Paketler yılbaşı gecesine kadar dekorun parçası olur. İçine ne koyacağınıza karar veremediyseniz <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> rehberimize bakın.</p>
+
+<h2>Yılbaşı ışıkları: hangi ton, nereye?</h2>
+<p>Yılbaşı havasını süsten çok ışık verir. Kutunun üzerindeki Kelvin değerine bakın:</p>
+<div class="tablo"><table>
+<thead><tr><th>Işık tonu</th><th>Etkisi</th><th>Nerede</th></tr></thead>
+<tbody>
+<tr><td>2700–3000K sıcak beyaz</td><td>Mum ışığına yakın, dinlendirici</td><td>Salon, masa, yatak odası</td></tr>
+<tr><td>4000–4500K nötr beyaz</td><td>Renkleri doğal gösterir</td><td>Mutfak, hazırlık alanı</td></tr>
+<tr><td>6500K gün ışığı</td><td>Canlı ama akşam için soğuk</td><td>Bitki ve akvaryum, gündüz</td></tr>
+</tbody></table></div>
+<p>Aynı odada sıcak ve soğuk beyazı karıştırmayın; dekor dağınık görünür. Tankled ürünlerinde üç ton da bulunur: gündüz bitkiler için 6500K, akşam misafir varken 3000K kullanabilirsiniz.</p>
+
+<h2>Akvaryum ve teraryum yılbaşı dekorunda nasıl kullanılır?</h2>
+<p>Işığı ve yeşili zaten içinde olduğu için fazla süse gerek kalmaz. Çevresini süsleyin, içini değil:</p>
+<ul>
+  <li>Suya süs, sim, boyalı kozalak ya da çam dalı koymayın. Su değerlerini bozabilir, balığa zarar verebilir.</li>
+  <li>Üzerine ip ışık sarmayın, fişi su sıçramayacak yerde tutun.</li>
+  <li>Dalları ve paketleri yanına koyun, mumu uzağa alın.</li>
+  <li>Gece ışığı saatlerce açık kalmasın; balıkların karanlığa ihtiyacı vardır. Yüksek müziği de akvaryumdan uzak tutun.</li>
+</ul>
+<p>Teraryumda küçük bir minyatür ev yeterlidir. Kurulum için <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> rehberimize bakın.</p>
+
+<h2>Balkon ve ofis için yılbaşı süsleme</h2>
+<p>Balkonda yalnızca dış mekâna uygun, IP44 ya da üstü korumalı ışık kullanın ve bağlantı yerini yağmurdan koruyun. Boş saksılara çam dalı saplamak, kış balkonunu canlandırmanın en ucuz yoludur.</p>
+<p>Ofiste herkesin masasını süslemek yerine giriş ya da mutfak gibi ortak bir yüzey seçin. Masalar için küçük bir bitki kalıcı bir çözümdür; <a href="../masa-ustu-bitki-saksisi-ofis/">masa üstü bitki saksısı</a> yazımızda ofis ışığına dayanan türler var.</p>
+
+<h2>Güvenlik: süslemeden önce beş kontrol</h2>
+<ul>
+  <li>Yanan mumu yalnız bırakmayın; daldan, perdeden ve kurdeleden uzak tutun.</li>
+  <li>Kablosu ezilmiş ya da duyu kırık ip ışığı kullanmayın.</li>
+  <li>Uzatma kablolarını birbirine eklemeyin, yatarken ışıkların fişini çekin.</li>
+  <li>Kuruyan çam dalı kolay tutuşur; iğneleri dökülmeye başlayınca kaldırın.</li>
+  <li>Kedi ve köpek varsa atatürk çiçeği, ökse otu ve ince metalik şeritleri ulaşamayacakları yere koyun.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Yılbaşı dekorasyonu ne zaman yapılır?</strong> Çoğu ev aralık ayının ilk yarısında süslenir ve süsler ocağın ilk haftasında kaldırılır. Son güne kaldıysanız ışık ve birkaç dalla bir saat içinde hazır olabilirsiniz.</p>
+<p><strong>Evde yılbaşı süslemesi en ucuz nasıl yapılır?</strong> Yeni süs almadan başlayın: tavan ışığını kapatıp evdeki lambaları kullanın, portakal kurutun, kraft kâğıdından yıldız yapın. Yalnızca birkaç çam dalı ve ip almanız yeterlidir.</p>
+<p><strong>Ağaçsız yılbaşı süslemesi nasıl olur?</strong> Ağır bir vazoya üç dört büyük dal koyup hafif süsler asın ya da dalları uzundan kısaya duvara dizin. Yanına sıcak tonlu bir lamba eklediğinizde köşe tamamlanır.</p>
+<p><strong>Yılbaşı masası nasıl süslenir?</strong> Düz renk bir örtü serin, ortaya göz hizasını geçmeyen ince bir yeşillik şeridi yapın, cam içinde mum ekleyin. Peçetelere biberiye dalı ve isim kartı koyun.</p>
+<p><strong>Yılbaşı dekorasyonunda hangi renkler kullanılır?</strong> Yeşil ve ahşap tonunun yanına tek bir vurgu rengi seçin. Bordo klasik ve sıcak, altın gösterişli, krem ise sade bir görünüm verir.</p>
+<p><strong>Küçük ev yılbaşına nasıl hazırlanır?</strong> Yerde yer kaplamayan çözümler seçin: duvara asılan dallar, pencerede kâğıt yıldızlar ve tek bir ışıklı köşe. Her yüzeyi süslemek küçük evi daha dar gösterir.</p>
+
+<h2>Yılbaşından sonra da kalan bir parça</h2>
+<p>Süsler ocakta kutuya girer, iyi bir ışık bütün yıl kalır. Tankled'ın doğal ahşaptan el yapımı akvaryum, <a href="../../teraryum/">teraryum</a> ve aydınlatma ürünlerinin her biri farklı damar taşır. Nereye koyacağınızı yazın, uygun modeli birlikte seçelim. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20evim%20i%C3%A7in%20%C4%B1%C5%9F%C4%B1kl%C4%B1%20ah%C5%9Fap%20modelleri%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a>.</p>
+""",
+    },
+    {
+        "slug": "yilbasi-hediyesi-onerisi", "guncel": "2026-12-25", "ilgili": ['yilbasi-dekorasyonu-fikirleri', 'dekoratif-abajur-fikirleri', 'teraryum-nasil-yapilir'],
         "baslik": "Yılbaşı Hediyesi Önerisi 2027: Kime Ne Alınır? | Tankled",
         "h1": "Yılbaşı hediyesi önerisi: kime ne alınır? 2027 için anlamlı ve el yapımı fikirler",
         "aciklama": "Yılbaşı hediyesi önerisi arayanlara 2027 rehberi: sevgiliye, kadına, erkeğe, arkadaşa ve iş yerine ne alınır, el yapımı fikirler ve yılbaşı dekorasyonu.",
         "tarih": "2026-12-25",
         "gorsel": "assets/blog/yilbasi-hediyesi-onerisi.webp", "gorsel_g": 1024, "gorsel_y": 768,
         "gorsel_alt": "Yılbaşı süslemeli salonda konsolun üzerinde ışığı yanan ahşap gövdeli Tankled akvaryum ve hediye paketleri",
-        "etiketler": ["yılbaşı hediyesi önerisi", "yılbaşı dekorasyon", "el yapımı yılbaşı hediyesi"],
+        "etiketler": ["yılbaşı hediyesi önerisi", "sevgiliye yılbaşı hediyesi", "el yapımı yılbaşı hediyesi"],
         "govde": """
 <div class="ozet"><p><strong>Kısa cevap:</strong> İyi bir yılbaşı hediyesi, kişinin her gün göreceği ve kullanacağı bir şeydir. Sevgiliye el yapımı bir ışık ya da teraryum, ev sahibine dekoratif bir parça, iş arkadaşına küçük bir masa bitkisi, çekilişe ise herkese uyan mum, kupa ya da mini saksı iyi seçimdir. Kararsızsanız az ama kişiye özel olanı alın.</p></div>
 <p><strong>Yılbaşı hediyesi önerisi</strong> arıyorsanız muhtemelen aynı yerde takıldınız: listeler uzun, önerilerin çoğu birbirine benziyor. Bu rehberde fikirleri kime alacağınıza göre ayırdık. Biz Ankara'da ahşap gövdeli akvaryum, teraryum ve aydınlatma üreten bir atölyeyiz; kendi ürünlerimizi de önerdik, ama her kişiye uyan hediye bizde değil. Onları da açıkça yazdık.</p>
@@ -1315,8 +1442,8 @@ YAZILAR = [
 </ol>
 <p>Yapay kar ve sim kullanmayın; bitkiye yapışır ve temizlenmez. Ayrıntılı anlatım <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> rehberimizde.</p>
 
-<h2>2027 için yılbaşı dekorasyon fikirleri</h2>
-<p>Bu sezonun dekorasyon yazılarında ortak bir yön var: parlak ve plastik yerine doğal yeşillik, ham ahşap ve sıcak ışık. Yeni süs almadan da uygulayabilirsiniz:</p>
+<h2>Hediyeyi evin yılbaşı dekoruna katın</h2>
+<p>Işıklı bir hediye, verildiği gün dekorun parçası olur. Birkaç kısa ipucu aşağıda; oda oda anlatım için <a href="../yilbasi-dekorasyonu-fikirleri/">yılbaşı dekorasyonu fikirleri</a> yazımıza bakın.</p>
 <ul>
   <li><strong>Işığı katmanlayın:</strong> Tavan ışığını kapatın; bir masa lambası, bir ip ışık ve birkaç mum kullanın. 3000K civarı sıcak ton yılbaşı havasını verir.</li>
   <li><strong>Gerçek yeşillik:</strong> Çam dalı, kozalak ve kuru portakal dilimi konsolda ya da masada yeter.</li>
