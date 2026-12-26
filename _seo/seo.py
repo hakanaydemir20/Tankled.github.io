@@ -9,6 +9,7 @@ yayinlanmaz.)
 """
 
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -172,7 +173,7 @@ def isletme() -> dict:
                        "teraryum ve paludaryum üreten atölye.",
         "url": url(""),
         "logo": url("assets/icon-512.png"),
-        "image": [url(KAPAK), url("assets/hero.webp")],
+        "image": [url(KAPAK), url("assets/el-yapimi-ahsap-akvaryum.webp")],
         "email": EPOSTA,
         "telephone": TELEFON,
         "address": {
@@ -221,7 +222,7 @@ def yapisal_veri(sayfa: dict) -> list[dict]:
                  "brand": {"@type": "Brand", "name": MARKA},
                  "manufacturer": {"@id": url("#isletme")},
                  "material": "Doğal çam ahşap / Endonezya ithal doğal desenli ağaç, cam",
-                 "image": [url("assets/galeri/urun-bicim-01-tam-onden.jpg"), url("assets/galeri/urun-bicim-02-sol-45.jpg")],
+                 "image": [url("assets/galeri/ahsap-betta-akvaryumu-onden.jpg"), url("assets/galeri/mobilyali-akvaryum-sol-capraz.jpg")],
                  "additionalProperty": [
                      {"@type": "PropertyValue", "name": "Ölçü", "value": "14 × 14 × 20 cm"},
                      {"@type": "PropertyValue", "name": "Aydınlatma", "value": "3000K / 4500K / 6500K LED"},
@@ -231,7 +232,7 @@ def yapisal_veri(sayfa: dict) -> list[dict]:
                                 "LED aydınlatmalı 25 × 25 × 30 cm el yapımı nano akvaryum.",
                  "brand": {"@type": "Brand", "name": MARKA},
                  "manufacturer": {"@id": url("#isletme")},
-                 "image": [url("assets/lagoon.webp")],
+                 "image": [url("assets/aquascape-koklu-nano-akvaryum.webp")],
                  "additionalProperty": [
                      {"@type": "PropertyValue", "name": "Ölçü", "value": "25 × 25 × 30 cm"},
                      {"@type": "PropertyValue", "name": "Aydınlatma", "value": "3000K / 4500K / 6500K LED"},
@@ -352,8 +353,8 @@ def ana_sayfa_bloklari() -> None:
         for y in blog.sirali()[:3])
     s = re.sub(r'(<!-- BLOG -->.*?<div class="blog-liste">\n).*?(\n    </div>)', lambda m: m.group(1) + kartlar + m.group(2), s, count=1, flags=re.S)
     # Kullanim alanlari kartlari: _kaynak/gorsel/blog_gorsel.py ile uretilen gorsel varsa onu kullan
-    for href, ad in [("betta-akvaryumu/", "akvaryum"), ("teraryum/", "teraryum"),
-                     ("blog/dekoratif-abajur-fikirleri/", "abajur"), ("blog/isikli-bitki-saksisi/", "bitki-saksisi")]:
+    for href, ad in [("betta-akvaryumu/", "ahsap-akvaryum-betta-baligi"), ("teraryum/", "isikli-ahsap-teraryum"),
+                     ("blog/dekoratif-abajur-fikirleri/", "ahsap-dekoratif-abajur"), ("blog/isikli-bitki-saksisi/", "isikli-bitki-saksisi-sukulent")]:
         if (KOK / "assets" / "kullanim" / f"{ad}.webp").exists():
             s = re.sub(rf'(<!-- KULLANIM -->.*?href="{re.escape(href)}"><img src=")[^"]*(" alt="[^"]*" width=")\d+(" height=")\d+',
                        rf'\g<1>assets/kullanim/{ad}.webp\g<2>1200\g<3>900', s, count=1, flags=re.S)
@@ -414,14 +415,31 @@ def son_degisim(s: dict) -> str:
     return y.get("guncel", y["tarih"]) if y else date.today().isoformat()
 
 
+def sayfa_gorselleri(s: dict) -> list:
+    """Sayfadaki gorseller (Google Gorseller icin site haritasina yazilir). JS ile cizilen listeler veri dosyasindan okunur."""
+    dosya = KOK / s["dosya"]
+    html = dosya.read_text(encoding="utf-8")
+    ad = [os.path.relpath((dosya.parent / g).resolve(), KOK.resolve())
+          for g in re.findall(r'<img[^>]*?\ssrc="([^"$:]+\.(?:webp|jpe?g|png))"', html)]
+    if s["yol"] == "":
+        ad += [f"assets/ozel/{k}/{f}" for liste, k in re.findall(r'"foto": \[([^\]]+)\], "k": "(bt\d+)"', html)
+               for f in re.findall(r'"([^"]+)"', liste)]
+    for sayfa in ("bitkiler", "baliklar"):
+        if s["yol"] == f"{sayfa}/":
+            veri = (KOK / f"assets/{sayfa}-data.js").read_text(encoding="utf-8")
+            ad += [f"assets/{sayfa}/{f}.jpg" for f in re.findall(r"foto: '([^']+)'", veri)]
+    return [a for a in dict.fromkeys(ad) if "logo" not in a and "/" in a and (KOK / a).exists()]
+
+
 def site_haritasi() -> None:
     ogeler = "".join(
         f"  <url><loc>{url(s['yol'])}</loc><lastmod>{son_degisim(s)}</lastmod>"
-        f"<changefreq>{s['siklik']}</changefreq><priority>{s['oncelik']}</priority></url>\n"
+        f"<changefreq>{s['siklik']}</changefreq><priority>{s['oncelik']}</priority>"
+        + "".join(f"<image:image><image:loc>{url(g)}</image:loc></image:image>" for g in sayfa_gorselleri(s)) + "</url>\n"
         for s in SAYFALAR)
     (KOK / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ogeler + "</urlset>\n",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ogeler + "</urlset>\n",
         encoding="utf-8")
     (KOK / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /ig/\n\n" f"Sitemap: {url('sitemap.xml')}\n", encoding="utf-8")

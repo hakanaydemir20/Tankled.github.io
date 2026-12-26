@@ -22,7 +22,7 @@ YAZILAR = [
         "aciklama": "Kapalı teraryum nasıl yapılır? Drenaj katmanı, aktif karbon, toprak, bitki seçimi ve nem "
                     "dengesiyle evde kendi kendine yaşayan bir teraryum kurun.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/g-gecko.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/orman-temali-nano-teraryum.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Ahşap gövdeli kapalı teraryum, orman zemini ve yosunlar",
         "etiketler": ["teraryum nasıl yapılır", "kapalı teraryum", "teraryum yapımı"],
         "govde": """
@@ -67,7 +67,7 @@ YAZILAR = [
         "aciklama": "Teraryum bitkileri hangileri? Kapalı ve açık teraryum için en uygun bitkiler, teraryum bakımı, "
                     "sulama, ışık, küf ve buğu sorunlarına çözümler.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/paludarium.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/ahsap-paludaryum-kaya-ve-kok-dekorlu.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Yosun ve tropikal bitkilerle dolu teraryum",
         "etiketler": ["teraryum bitkileri", "teraryum bakımı", "sukulent teraryum"],
         "govde": """
@@ -109,7 +109,7 @@ YAZILAR = [
         "aciklama": "Salon ve yatak odası için dekoratif abajur fikirleri: ahşap abajur, sıcak ışık tonu seçimi ve "
                     "içinde bitki ya da akvaryum olan yaşayan abajur tasarımı.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/galeri/urun-isik-3000k-45-derece.jpg", "gorsel_g": 750, "gorsel_y": 1000,
+        "gorsel": "assets/galeri/ahsap-akvaryum-3000k-sicak-isik.jpg", "gorsel_g": 750, "gorsel_y": 1000,
         "gorsel_alt": "3000K sıcak ışıkta ahşap gövdeli dekoratif abajur",
         "etiketler": ["dekoratif abajur", "ahşap abajur", "abajur modelleri"],
         "govde": """
@@ -121,7 +121,7 @@ YAZILAR = [
   <li><strong>4000–4500K (nötr beyaz):</strong> Okuma ve çalışma köşeleri için.</li>
   <li><strong>6500K (gün ışığı):</strong> Bitkiler için faydalı, ancak akşam saatlerinde soğuk ve uyarıcıdır.</li>
 </ul>
-<p>Birden fazla ton sunan bir abajur, gün içinde farklı ihtiyaçlara uyum sağlar.</p>
+<p>Birden fazla ton sunan bir abajur, gün içinde farklı ihtiyaçlara uyum sağlar. Tonların farkını <a href="../3-renk-abajur/">3 renk abajur</a> yazımızda anlattık.</p>
 
 <h2>2. Malzeme: ahşap abajurun sıcaklığı</h2>
 <p><strong>Ahşap abajur</strong>, metal ya da plastiğe göre çok daha sıcak bir görünüm verir ve doğal tonlu mobilyalarla kolayca uyum sağlar. Her ahşabın damar deseni farklı olduğu için iki ahşap abajur birbirinin aynısı olmaz; bu da onu seri üretim bir lambadan ayırır.</p>
@@ -149,14 +149,14 @@ YAZILAR = [
         "aciklama": "Yatak odası ve çocuk odası için dekoratif gece lambası fikirleri: sıcak ışıklı teraryum lamba, "
                     "ahşap gece lambası ve uykuya uygun ışık tonu seçimi.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/galeri/urun-isik-3000k-45-derece.jpg", "gorsel_g": 750, "gorsel_y": 1000,
+        "gorsel": "assets/galeri/ahsap-akvaryum-3000k-sicak-isik.jpg", "gorsel_g": 750, "gorsel_y": 1000,
         "gorsel_alt": "Sıcak ışıklı teraryum lamba yatak odasında gece lambası olarak",
         "etiketler": ["gece lambası", "dekoratif gece lambası", "teraryum lamba"],
         "govde": """
 <p>İyi bir <strong>gece lambası</strong>, karanlıkta yolunuzu bulmanızı sağlarken uykunuzu bölmeyecek kadar yumuşak olmalıdır. Sıradan bir priz lambası bu işi görür; ama yatak odasının dekorasyonuna hiçbir şey katmaz. İçinde bitkilerin ya da yosunların olduğu, ahşap gövdeli ışıklı bir <strong>teraryum lamba</strong> ise hem gece lambası hem de odanın en dikkat çeken objesi olabilir.</p>
 
 <h2>Uyku için doğru ışık tonu</h2>
-<p>Akşam saatlerinde mavi ağırlıklı soğuk ışık uyanıklığı artırabilir. Bu yüzden gece lambası olarak <strong>3000K ve altı sıcak beyaz</strong> tonları tercih edin ve ışığı doğrudan göze değil, çevreye yayılacak şekilde konumlandırın. Tankled ürünlerindeki 3000K ton, tam da bu kullanım için tasarlandı.</p>
+<p>Akşam saatlerinde mavi ağırlıklı soğuk ışık uyanıklığı artırabilir. Bu yüzden gece lambası olarak <strong>3000K ve altı sıcak beyaz</strong> tonları tercih edin ve ışığı doğrudan göze değil, çevreye yayılacak şekilde konumlandırın. Tankled ürünlerindeki 3000K ton, tam da bu kullanım için tasarlandı. Diğer tonlar için <a href="../3-renk-abajur/">3 renk lamba rehberimize</a> bakın.</p>
 
 <h2>Neden ışıklı teraryum?</h2>
 <ul>
@@ -182,7 +182,7 @@ YAZILAR = [
         "aciklama": "Işıklı bitki saksısı ile ışık almayan köşelerde bile sukulent ve kaktüs yetiştirin. Cam saksıda "
                     "drenaj, toprak, sulama ve LED ışık süresi rehberi.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/g-betta-bos.webp", "gorsel_g": 1086, "gorsel_y": 1448,
+        "gorsel": "assets/ahsap-betta-akvaryumu-bos.webp", "gorsel_g": 1086, "gorsel_y": 1448,
         "gorsel_alt": "Ahşap gövdeli ışıklı cam bitki saksısı",
         "etiketler": ["bitki saksısı", "sukulent saksısı", "ışıklı saksı"],
         "govde": """
@@ -221,7 +221,7 @@ YAZILAR = [
         "aciklama": "Ofis ve çalışma masası için masaüstü bitki saksısı fikirleri: az ışıkta yaşayan ofis bitkileri, "
                     "ışıklı saksı ile bakım ve kurumsal hediye önerileri.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/g-betta-studio.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/bitkili-akvaryum-mavi-betta-baligi.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Çalışma masasında ahşap gövdeli ışıklı bitki saksısı",
         "etiketler": ["masaüstü bitki saksısı", "ofis bitkileri", "masa bitkisi"],
         "govde": """
@@ -261,11 +261,11 @@ YAZILAR = [
         "aciklama": "Bitkili akvaryum kurulumu: zemin, ışık, gübre ve CO₂; yeni başlayanlar için en kolay akvaryum "
                     "bitkileri ve su bitkileri, yerleşim ve bakım ipuçları.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/planted.webp", "gorsel_g": 896, "gorsel_y": 1195,
+        "gorsel": "assets/bitkili-nano-akvaryum.webp", "gorsel_g": 896, "gorsel_y": 1195,
         "gorsel_alt": "Canlı akvaryum bitkileriyle kurulmuş bitkili akvaryum",
         "etiketler": ["bitkili akvaryum", "akvaryum bitkisi", "su bitkisi"],
         "govde": """
-<p><strong>Bitkili akvaryum</strong>, canlı akvaryum bitkilerinin balıklar kadar önemli olduğu, doğal bir su altı bahçesidir. Bitkiler yalnızca güzel görünmez: suyu temizler, oksijen üretir, yosunla besin için rekabet eder ve balıklara saklanma alanı sağlar. Bu rehberde bitkili akvaryumun nasıl kurulacağını ve hangi <strong>akvaryum bitkisi</strong>nin size uygun olduğunu adım adım anlatıyoruz.</p>
+<p><strong>Bitkili akvaryum</strong>, canlı akvaryum bitkilerinin balıklar kadar önemli olduğu, doğal bir su altı bahçesidir. Bitkiler yalnızca güzel görünmez: suyu temizler, oksijen üretir, yosunla besin için rekabet eder ve balıklara saklanma alanı sağlar. Bu rehberde bitkili akvaryumun nasıl kurulacağını ve hangi <strong>akvaryum bitkisi</strong>nin size uygun olduğunu adım adım anlatıyoruz. İlk akvaryumunuzsa önce <a href="../akvaryum-nasil-kurulur/">akvaryum nasıl kurulur</a> rehberini okuyun.</p>
 
 <h2>Low-tech mi, high-tech mi?</h2>
 <ul>
@@ -309,7 +309,7 @@ YAZILAR = [
         "aciklama": "Akvaryum filtresi türleri (sünger, iç, askı, dış filtre), akvaryum pompası ve hava motoru farkı, "
                     "doğru debi hesabı ve filtre bakımı rehberi.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/lagoon.webp", "gorsel_g": 896, "gorsel_y": 1195,
+        "gorsel": "assets/aquascape-koklu-nano-akvaryum.webp", "gorsel_g": 896, "gorsel_y": 1195,
         "gorsel_alt": "Temiz ve berrak sulu akvaryum",
         "etiketler": ["akvaryum filtresi", "akvaryum pompası", "akvaryum hava motoru"],
         "govde": """
@@ -350,7 +350,7 @@ YAZILAR = [
         "aciklama": "Akvaryum kumu, çakıl ve besinli akvaryum toprağı karşılaştırması: bitkili akvaryum, betta ve "
                     "karides için doğru zemin, kalınlık ve yıkama ipuçları.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/abyss.webp", "gorsel_g": 896, "gorsel_y": 1190,
+        "gorsel": "assets/ahsap-nano-akvaryum-ve-teraryum-ikili.webp", "gorsel_g": 896, "gorsel_y": 1190,
         "gorsel_alt": "Kum ve taş zeminli akvaryum düzeni",
         "etiketler": ["akvaryum kumu", "akvaryum zemini", "akvaryum toprağı"],
         "govde": """
@@ -390,7 +390,7 @@ YAZILAR = [
         "aciklama": "Akvaryum fiyatları 2026: hazır ve el yapımı akvaryum, mobilyalı akvaryum ve kurulum maliyetini "
                     "belirleyen ölçü, cam, malzeme ve ekipman kalemleri.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/g-betta-bright.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/bitkili-betta-akvaryumu-aydinlik-salon.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Aydınlık bir salonda ahşap gövdeli akvaryum",
         "etiketler": ["akvaryum fiyatları", "mobilyalı akvaryum fiyatları", "akvaryum maliyeti"],
         "govde": """
@@ -437,7 +437,7 @@ YAZILAR = [
         "aciklama": "Ankara'da akvaryum bakım hizmeti alırken nelere dikkat etmeli? Su değişimi, filtre ve cam "
                     "temizliği, bitki budama ve su testi: bakımın kapsamı ve sıklığı.",
         "tarih": "2026-10-26",
-        "gorsel": "assets/g-betta-studio.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/bitkili-akvaryum-mavi-betta-baligi.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Bakımlı, bitkili ahşap gövdeli akvaryum",
         "etiketler": ["akvaryum bakım hizmeti", "akvaryum bakımı Ankara", "akvaryum temizliği"],
         "govde": """
@@ -478,7 +478,7 @@ YAZILAR = [
         "aciklama": "Akvaryum sehpası ölçüleri nasıl belirlenir? Akvaryum ağırlığı, sehpa yüksekliği, taşıma "
                     "kapasitesi ve malzeme seçimi için pratik rehber.",
         "tarih": "2026-10-25",
-        "gorsel": "assets/g-crab.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/vampir-yengec-paludaryumu.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Ahşap gövde üzerinde paludaryum detayı",
         "etiketler": ["akvaryum sehpası", "akvaryum sehpası ölçüleri", "akvaryum dolabı"],
         "govde": """
@@ -515,7 +515,7 @@ YAZILAR = [
         "aciklama": "Ankara'da akvaryum mu arıyorsunuz? Ölçü, cam, aydınlatma, mobilyalı akvaryum ve kurulum "
                     "seçeneklerini karşılaştırın; Ostim atölyemizden ipuçları.",
         "tarih": "2026-10-27",
-        "gorsel": "assets/g-lineup.webp", "gorsel_g": 1122, "gorsel_y": 1402,
+        "gorsel": "assets/el-yapimi-akvaryum-koleksiyonu.webp", "gorsel_g": 1122, "gorsel_y": 1402,
         "gorsel_alt": "Ankara atölyesinde üretilen Tankled el yapımı akvaryum koleksiyonu",
         "etiketler": ["akvaryum Ankara", "Ankara akvaryumcu", "el yapımı akvaryum"],
         "govde": """
@@ -555,7 +555,7 @@ YAZILAR = [
         "aciklama": "Mobilyalı akvaryum; akvaryum ile dolap, sehpa ya da konsolu tek parça birleştirir. Çeşitleri, "
                     "avantajları, ölçü ve malzeme seçimi bu rehberde.",
         "tarih": "2026-10-24",
-        "gorsel": "assets/about.webp", "gorsel_g": 893, "gorsel_y": 1600,
+        "gorsel": "assets/kirmizi-betta-akvaryumu-salon-sehpasi.webp", "gorsel_g": 893, "gorsel_y": 1600,
         "gorsel_alt": "Ahşap gövdeli mobilyalı akvaryum bir yaşam alanında",
         "etiketler": ["mobilyalı akvaryum", "akvaryum mobilyası", "dekoratif akvaryum"],
         "govde": """
@@ -598,11 +598,11 @@ YAZILAR = [
         "aciklama": "Betta (beta) balığı için akvaryum kurulumu: hacim, sıcaklık, filtre, bitki seçimi ve su döngüsü. "
                     "Yeni başlayanlar için adım adım beta akvaryumu rehberi.",
         "tarih": "2026-10-20",
-        "gorsel": "assets/g-betta-cozy.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/betta-akvaryumu-oturma-odasi.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Bitkili betta akvaryumu sıcak ışıklı bir oturma odasında",
         "etiketler": ["betta akvaryumu", "beta balığı bakımı", "akvaryum kurulumu"],
         "govde": """
-<p>Betta (beta balığı ya da Siyam savaşçı balığı), renkleri ve uzun yüzgeçleriyle en sevilen akvaryum balıklarından biridir. Ancak "küçük bir kavanozda yaşar" efsanesi doğru değildir: sağlıklı bir betta için ısıtılmış, filtreli ve bitkili bir akvaryum gerekir. Bu rehberde bir <strong>betta akvaryumu</strong>nu baştan sona nasıl kuracağınızı adım adım anlatıyoruz.</p>
+<p>Betta (beta balığı ya da Siyam savaşçı balığı), renkleri ve uzun yüzgeçleriyle en sevilen akvaryum balıklarından biridir. Ancak "küçük bir kavanozda yaşar" efsanesi doğru değildir: sağlıklı bir betta için ısıtılmış, filtreli ve bitkili bir akvaryum gerekir. Bu rehberde bir <strong>betta akvaryumu</strong>nu baştan sona nasıl kuracağınızı adım adım anlatıyoruz. Genel kurulum adımları için <a href="../akvaryum-nasil-kurulur/">akvaryum nasıl kurulur</a> yazımıza bakın.</p>
 
 <h2>Betta için temel su değerleri</h2>
 <ul>
@@ -647,7 +647,7 @@ YAZILAR = [
         "aciklama": "Ahşap (tahta) akvaryum, akvaryum dolabı ve dekoratif akvaryum fikirleri: salon, çalışma odası "
                     "ve yatak odası için ilham veren yerleşim önerileri.",
         "tarih": "2026-10-16",
-        "gorsel": "assets/g-paludarium-stand.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/metal-ayakli-paludaryum.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Ahşap ve metal ayaklı dekoratif paludaryum",
         "etiketler": ["ahşap akvaryum", "dekoratif akvaryum", "akvaryum dekorasyonu"],
         "govde": """
@@ -686,7 +686,7 @@ YAZILAR = [
         "aciklama": "Nano akvaryum bakımı nasıl yapılır? Su değişimi, filtre temizliği, bitki budama ve yosun "
                     "kontrolü için kolay haftalık ve aylık bakım rutini.",
         "tarih": "2026-10-12",
-        "gorsel": "assets/g-betta-moss.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/yosunlu-betta-akvaryumu.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Yosun dekorlu bitkili nano akvaryum",
         "etiketler": ["nano akvaryum", "akvaryum bakımı", "low tech akvaryum"],
         "govde": """
@@ -731,7 +731,7 @@ YAZILAR = [
         "aciklama": "Evde balık beslemek için balık akvaryumu seçimi, su olgunlaştırma, akvaryum balıkları, yem, "
                     "filtre, motor ve ısıtıcı: adım adım başlangıç rehberi.",
         "tarih": "2026-10-29",
-        "gorsel": "assets/galeri/sahne-salon-kirmizi-betta.webp", "gorsel_g": 1100, "gorsel_y": 825,
+        "gorsel": "assets/galeri/bitkili-akvaryum-kirmizi-betta-salon.webp", "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Salonda ahşap gövdeli balık akvaryumunda kırmızı betta balığı",
         "etiketler": ["evde balık beslemek", "balık akvaryumu", "akvaryum balıkları"],
         "govde": """
@@ -780,7 +780,7 @@ YAZILAR = [
         "aciklama": "Akvaryum camı kaç mm olmalı? Cam akvaryum, akvaryum tankı ve akvaryum kasası seçerken cam "
                     "kalınlığı, silikon işçiliği, ölçü ve taşıyıcı gövde rehberi.",
         "tarih": "2026-10-29",
-        "gorsel": "assets/g-betta-bos.webp", "gorsel_g": 1086, "gorsel_y": 1448,
+        "gorsel": "assets/ahsap-betta-akvaryumu-bos.webp", "gorsel_g": 1086, "gorsel_y": 1448,
         "gorsel_alt": "Ahşap gövdeli boş cam akvaryum tankı",
         "etiketler": ["akvaryum camı", "akvaryum tankı", "cam akvaryum"],
         "govde": """
@@ -816,7 +816,7 @@ YAZILAR = [
         "aciklama": "Karides akvaryumu nasıl kurulur? Neocaridina (red cherry) ve amano karides için akvaryum boyutu, "
                     "su değerleri, filtre, bitki, yem ve üreme: adım adım rehber.",
         "tarih": "2026-10-29",
-        "gorsel": "assets/galeri/sahne-kitaplik-bitkili-akvaryum.webp", "gorsel_g": 1100, "gorsel_y": 825,
+        "gorsel": "assets/galeri/bitkili-ahsap-akvaryum-kitaplik.webp", "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Kitaplık rafında bitkili nano karides akvaryumu",
         "etiketler": ["karides akvaryumu", "neocaridina karides", "nano akvaryum"],
         "govde": """
@@ -860,7 +860,7 @@ YAZILAR = [
         "h1": "Eryaman akvaryum: Eryaman'da ahşap ve mobilyalı akvaryum, teslimat ve kurulum",
         "aciklama": "Eryaman akvaryum arayanlara: el yapımı ahşap ve mobilyalı akvaryum, betta ve nano akvaryum. Eryaman ve Etimesgut'a eve teslimat ve yerinde kurulum.",
         "tarih": "2026-10-31",
-        "gorsel": 'assets/galeri/sahne-salon-konsolu-betta.webp', "gorsel_g": 1100, "gorsel_y": 825,
+        "gorsel": 'assets/galeri/ahsap-akvaryum-salon-konsolu.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Eryaman'da bir salonda konsol üzerinde ahşap gövdeli akvaryum",
         "etiketler": ['eryaman akvaryum', 'etimesgut akvaryum', 'mobilyalı akvaryum'],
         "govde": """
@@ -902,7 +902,7 @@ YAZILAR = [
         "h1": "Batıkent akvaryum: Batıkent'te el yapımı ahşap akvaryum, teslimat ve kurulum",
         "aciklama": "Batıkent akvaryum: Ostim'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Batıkent'e eve teslimat, yerinde kurulum ve bakım desteği.",
         "tarih": "2026-10-31",
-        "gorsel": 'assets/galeri/sahne-aydinlik-salon-betta.webp', "gorsel_g": 1100, "gorsel_y": 825,
+        "gorsel": 'assets/galeri/kirmizi-betta-akvaryumu-aydinlik-salon.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Batıkent'te aydınlık bir salonda ahşap gövdeli betta akvaryumu",
         "etiketler": ['batıkent akvaryum', 'batıkent akvaryumcu', 'ahşap akvaryum'],
         "govde": """
@@ -945,7 +945,7 @@ YAZILAR = [
         "h1": 'Yenimahalle akvaryum: Ostim atölyemizden el yapımı akvaryum, teslimat ve kurulum',
         "aciklama": "Yenimahalle akvaryum: Ostim OSB'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Yenimahalle'ye eve teslimat ve yerinde kurulum.",
         "tarih": "2026-10-31",
-        "gorsel": 'assets/galeri/sahne-atolye-el-yapimi.webp', "gorsel_g": 1100, "gorsel_y": 825,
+        "gorsel": 'assets/galeri/el-yapimi-akvaryum-atolyesi.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Ostim Yenimahalle'deki atölyede el yapımı Tankled akvaryumlar",
         "etiketler": ['yenimahalle akvaryum', 'ostim akvaryum', 'el yapımı akvaryum'],
         "govde": """
@@ -983,7 +983,7 @@ YAZILAR = [
         "h1": "Sincan akvaryum: Sincan'da ahşap akvaryum, teraryum, teslimat ve kurulum",
         "aciklama": "Sincan akvaryum arayanlara: el yapımı ahşap akvaryum, betta akvaryumu, teraryum ve paludaryum. Sincan'a eve teslimat ve yerinde kurulum.",
         "tarih": "2026-10-31",
-        "gorsel": 'assets/galeri/sahne-ahsap-masa-teraryum.webp', "gorsel_g": 880, "gorsel_y": 1100,
+        "gorsel": 'assets/galeri/yosunlu-teraryum-ahsap-masa.webp', "gorsel_g": 880, "gorsel_y": 1100,
         "gorsel_alt": "Sincan'da ahşap masa üzerinde bitkili Tankled teraryum",
         "etiketler": ['sincan akvaryum', 'sincan akvaryumcu', 'teraryum'],
         "govde": """
@@ -1070,7 +1070,7 @@ YAZILAR = [
         "h1": 'Java yosunu ve akvaryum yosunu (moss) bitkisi: ekme, bağlama ve bakım rehberi',
         "aciklama": 'Java yosunu (moss bitkisi) nasıl ekilir ve bakılır? Akvaryum yosunu türleri, odun ve taşa bağlama, ışık, sıcaklık ve yosun duvarı. Low-tech rehber.',
         "tarih": "2026-11-03",
-        "gorsel": 'assets/g-betta-moss.webp', "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": 'assets/yosunlu-betta-akvaryumu.webp', "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": 'Yosunlu ahşap gövdeli akvaryumda betta balığı',
         "etiketler": ['java yosunu', 'moss bitkisi', 'akvaryum yosunu'],
         "govde": """
@@ -1116,7 +1116,7 @@ YAZILAR = [
         "h1": 'Japon balığı bakımı: japon balığı akvaryumu, su sıcaklığı, yem ve sık yapılan hatalar',
         "aciklama": 'Japon balığı bakımı: japon balığı fanusta yaşar mı, akvaryum kaç litre olmalı, su sıcaklığı, filtre, yem ve ömür. Yeni başlayanlar için rehber.',
         "tarih": "2026-11-05",
-        "gorsel": 'assets/abyss.webp', "gorsel_g": 896, "gorsel_y": 1190,
+        "gorsel": 'assets/ahsap-nano-akvaryum-ve-teraryum-ikili.webp', "gorsel_g": 896, "gorsel_y": 1190,
         "gorsel_alt": 'Ahşap gövdeli cam akvaryumlar',
         "etiketler": ['japon balığı', 'japon balığı bakımı', 'akvaryum balıkları'],
         "govde": """
@@ -1165,7 +1165,7 @@ YAZILAR = [
         "h1": 'Plati balığı bakımı: platy akvaryumu, beslenme, renkler ve üreme',
         "aciklama": 'Plati (platy) balığı bakımı: akvaryum kaç litre olmalı, su sıcaklığı, yem, uyumlu balıklar, renk çeşitleri, üreme ve yavru bakımı. Kolay başlangıç balığı.',
         "tarih": "2026-11-05",
-        "gorsel": 'assets/planted.webp', "gorsel_g": 896, "gorsel_y": 1195,
+        "gorsel": 'assets/bitkili-nano-akvaryum.webp', "gorsel_g": 896, "gorsel_y": 1195,
         "gorsel_alt": 'Bitkili ahşap gövdeli akvaryum',
         "etiketler": ['plati balığı', 'platy', 'canlı doğuran balıklar'],
         "govde": """
@@ -1353,7 +1353,7 @@ YAZILAR = [
 <tr><td>4000–4500K nötr beyaz</td><td>Renkleri doğal gösterir</td><td>Mutfak, hazırlık alanı</td></tr>
 <tr><td>6500K gün ışığı</td><td>Canlı ama akşam için soğuk</td><td>Bitki ve akvaryum, gündüz</td></tr>
 </tbody></table></div>
-<p>Aynı odada sıcak ve soğuk beyazı karıştırmayın; dekor dağınık görünür. Tankled ürünlerinde üç ton da bulunur: gündüz bitkiler için 6500K, akşam misafir varken 3000K kullanabilirsiniz.</p>
+<p>Aynı odada sıcak ve soğuk beyazı karıştırmayın; dekor dağınık görünür. Tankled ürünlerinde üç ton da bulunur: gündüz bitkiler için 6500K, akşam misafir varken 3000K kullanabilirsiniz. Oda oda ayrıntı: <a href="../3-renk-abajur/">3 renk abajur</a>.</p>
 
 <h2>Akvaryum ve teraryum yılbaşı dekorunda nasıl kullanılır?</h2>
 <p>Işığı ve yeşili zaten içinde olduğu için fazla süse gerek kalmaz. Çevresini süsleyin, içini değil:</p>
@@ -1391,11 +1391,11 @@ YAZILAR = [
 """,
     },
     {
-        "slug": "yilbasi-hediyesi-onerisi", "guncel": "2026-12-25", "ilgili": ['yilbasi-dekorasyonu-fikirleri', 'dekoratif-abajur-fikirleri', 'teraryum-nasil-yapilir'],
+        "slug": "yilbasi-hediyesi-onerisi", "guncel": "2026-12-26", "ilgili": ['yilbasi-dekorasyonu-fikirleri', 'dekoratif-abajur-fikirleri', 'teraryum-nasil-yapilir'],
         "baslik": "Yılbaşı Hediyesi Önerisi 2027: Kime Ne Alınır? | Tankled",
         "h1": "Yılbaşı hediyesi önerisi: kime ne alınır? 2027 için anlamlı ve el yapımı fikirler",
         "aciklama": "Yılbaşı hediyesi önerisi arayanlara 2027 rehberi: sevgiliye, kadına, erkeğe, arkadaşa ve iş yerine ne alınır, el yapımı fikirler ve yılbaşı dekorasyonu.",
-        "tarih": "2026-12-25",
+        "tarih": "2026-12-26",
         "gorsel": "assets/blog/yilbasi-hediyesi-onerisi.webp", "gorsel_g": 1024, "gorsel_y": 768,
         "gorsel_alt": "Yılbaşı süslemeli salonda konsolun üzerinde ışığı yanan ahşap gövdeli Tankled akvaryum ve hediye paketleri",
         "etiketler": ["yılbaşı hediyesi önerisi", "sevgiliye yılbaşı hediyesi", "el yapımı yılbaşı hediyesi"],
@@ -1474,6 +1474,180 @@ YAZILAR = [
 
 <h2>Tankled'dan yılbaşı hediyesi</h2>
 <p>Doğal ahşaptan el yapımı akvaryum, <a href="../../teraryum/">teraryum</a> ve aydınlatma ürünlerimizin her biri farklı damar taşır. Kime hediye alacağınızı ve nereye konacağını yazın, uygun ve hazır olan modeli birlikte seçelim. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20y%C4%B1lba%C5%9F%C4%B1%20hediyesi%20i%C3%A7in%20uygun%20modelleri%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">Yılbaşı hediyesi için WhatsApp'tan yazın</a>.</p>
+""",
+    },
+    {
+        "slug": "akvaryum-nasil-kurulur", "guncel": "2026-12-26", "ilgili": ['bitkili-akvaryum-kurulumu', 'akvaryum-filtresi-ve-pompasi', 'nano-akvaryum-bakimi'],
+        "baslik": "Akvaryum Nasıl Kurulur? 10 Adımda Kurulum | Tankled",
+        "h1": "Akvaryum nasıl kurulur? Yeni başlayanlar için 10 adımda akvaryum kurulumu",
+        "aciklama": "Akvaryum nasıl kurulur? Gerekli malzemeler, yer seçimi, zemin, su hazırlama, azot döngüsü ve balık ekleme: yeni başlayanlar için adım adım kurulum.",
+        "tarih": "2026-12-26",
+        "gorsel": "assets/blog/akvaryum-nasil-kurulur.webp", "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": "Masada akvaryum kurulumu: bitkili ahşap gövdeli akvaryuma sürahiyle su dolduruluyor, yanında çakıl, toprak, bitkiler ve sünger filtre",
+        "etiketler": ["akvaryum nasıl kurulur", "akvaryum kurulumu", "akvaryum malzemeleri"],
+        "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> Akvaryum kurmak için akvaryumu düz ve güneş almayan bir yere koyun, yıkanmış zemini serin, taş, kök ve bitkileri yerleştirin, suyu yavaşça doldurup su şartlandırıcı ekleyin, filtre ile ısıtıcıyı çalıştırın. Balığı hemen koymayın: suyun olgunlaşması genellikle 3–6 hafta sürer. Amonyak ve nitrit sıfır çıkınca balıkları azar azar ekleyin.</p></div>
+<p><strong>Akvaryum nasıl kurulur</strong> sorusunun zor kısmı kurulum değil, sabırdır. Akvaryumu bir öğleden sonrada kurarsınız; suyun balığa hazır olması ise haftalar alır. İlk akvaryumlarda yaşanan kayıpların çoğu bu bekleme atlandığı için olur. Bu rehber tatlı su akvaryumu içindir ve sıfırdan başlayanlara göre yazıldı.</p>
+
+<h2>Akvaryum kurulumu için gerekli malzemeler</h2>
+<div class="tablo"><table>
+<thead><tr><th>Malzeme</th><th>Ne işe yarar</th><th>Şart mı?</th></tr></thead>
+<tbody>
+<tr><td>Akvaryum ve düz bir zemin</td><td>Su litre başına yaklaşık 1 kg gelir</td><td>Evet</td></tr>
+<tr><td>Filtre</td><td>Suyu temizler, faydalı bakterilere yuva olur</td><td>Balık varsa evet</td></tr>
+<tr><td>Isıtıcı ve termometre</td><td>Suyu sabit sıcaklıkta tutar</td><td>Tropikal balıkta evet</td></tr>
+<tr><td>Kum, çakıl ya da bitki toprağı</td><td>Zemin ve bitki kökleri için</td><td>Evet</td></tr>
+<tr><td>Işık</td><td>Bitkilerin büyümesi ve görünüm</td><td>Bitki varsa evet</td></tr>
+<tr><td>Su şartlandırıcı</td><td>Musluk suyundaki kloru giderir</td><td>Evet</td></tr>
+<tr><td>Test kiti</td><td>Amonyak, nitrit ve nitratı ölçer</td><td>Çok önerilir</td></tr>
+<tr><td>Kova ve sifon hortumu</td><td>Su değişimi; yalnızca akvaryuma ayrılmalı</td><td>Evet</td></tr>
+<tr><td>Taş, kök ve canlı bitki</td><td>Saklanma alanı ve su dengesi</td><td>Önerilir</td></tr>
+</tbody></table></div>
+<p>Her parçanın nasıl seçileceğini <a href="../../malzemeler/">akvaryum malzemeleri rehberimizde</a>, bütçeyi <a href="../akvaryum-fiyatlari/">akvaryum fiyatları</a> yazımızda anlattık.</p>
+
+<h2>Kaç litrelik akvaryumla başlamalı?</h2>
+<p>Büyük akvaryum daha zor değil, daha kolaydır: su çoğaldıkça sıcaklık ve değerler yavaş değişir, hata affeder.</p>
+<ul>
+  <li><strong>10 litreden küçük:</strong> Bitki, yosun ve karides için güzel bir masaüstü köşesidir. Balık konacaksa çok sık su değişimi ve yakın takip ister.</li>
+  <li><strong>20–40 litre:</strong> Tek betta ya da birkaç küçük balık. Küçük evler için dengeli bir başlangıç.</li>
+  <li><strong>60 litre ve üzeri:</strong> Küçük sürü balıkları için rahat ve en kararlı seçenek.</li>
+</ul>
+<p>Litreyi bulmak için en × boy × yüksekliği santimetre olarak çarpıp 1000'e bölün. Ağırlık ve cam kalınlığı için <a href="../../akvaryum-olustur/">3D akvaryum tasarım aracımızı</a> kullanabilirsiniz.</p>
+
+<h2>10 adımda akvaryum kurulumu</h2>
+<h3>1. Yeri seçin</h3>
+<p>Akvaryum nereye konur? Doğrudan güneş almayan, kaloriferden uzak, prize yakın, düz ve sağlam bir yüzeye. Güneş yosun yapar, kalorifer sıcaklığı oynatır. Dolu akvaryum taşınmaz, bu yüzden yere baştan karar verin. Büyük boylar için <a href="../akvaryum-sehpasi-olculeri/">akvaryum sehpası ölçüleri</a> yazımıza bakın.</p>
+<h3>2. Akvaryumu temizleyin ve sızdırmazlığı deneyin</h3>
+<p>Camı yalnızca suyla ve temiz bir bezle silin; deterjan ve cam sil kullanmayın. Bir miktar su koyup birkaç saat bekleyin, köşelerde sızıntı olmadığından emin olun.</p>
+<h3>3. Zemini yıkayıp serin</h3>
+<p>Kum ve çakılı su berrak akana kadar durulayın. Bitki toprağı yıkanmaz. Önde 3–4 cm, arkada 5–6 cm olacak şekilde eğimli serin; bu eğim derinlik hissi verir. Seçim için <a href="../akvaryum-kumu-ve-zemin/">akvaryum kumu ve zemin</a> rehberimiz var.</p>
+<h3>4. Taş ve kökleri yerleştirin</h3>
+<p>Ağır taşları zemine gömerek oturtun ki devrilmesin. Kökler ilk günlerde yüzebilir ve suyu çay rengine boyayabilir; bu zararsızdır, su değişimiyle azalır.</p>
+<h3>5. Bitkileri dikin</h3>
+<p>Zemini nemlendirip bitkileri cımbızla dikin. Anubias, java eğreltisi ve java yosunu gibi kolay türlerle başlayın. Anubiasın kalın gövdesini toprağa gömmeyin, taşa ya da köke bağlayın. Ayrıntı: <a href="../bitkili-akvaryum-kurulumu/">bitkili akvaryum kurulumu</a>.</p>
+<h3>6. Suyu yavaşça doldurun</h3>
+<p>Zeminin üzerine bir tabak koyup suyu onun üzerine dökün; toprak dağılmaz, su daha az bulanır. Üstte birkaç santim boşluk bırakın.</p>
+<h3>7. Su şartlandırıcı ekleyin</h3>
+<p>Akvaryum suyu nasıl hazırlanır? Musluk suyuna, şişedeki ölçüye göre su şartlandırıcı ekleyerek. Suyu bir gün dinlendirmek klorun bir kısmını uçurur, ama şebekede kloramin varsa işe yaramaz. Şartlandırıcı ikisini de giderir.</p>
+<h3>8. Filtre ve ısıtıcıyı takın</h3>
+<p>Önce suya yerleştirin, sonra fişe takın. Isıtıcıyı su akışının olduğu yere koyun, çalıştırmadan önce 15–20 dakika suda bekletin. Çoğu tropikal balık için 24–26 °C uygundur. Filtre sürekli çalışır, gece kapatılmaz. Doğru modeli <a href="../akvaryum-filtresi-ve-pompasi/">akvaryum filtresi ve pompası</a> yazımızda bulabilirsiniz.</p>
+<h3>9. Azot döngüsünü bekleyin</h3>
+<p>Balık atığı amonyak üretir. Faydalı bakteriler amonyağı önce nitrite, sonra çok daha az zararlı nitrata çevirir. Bu bakterilerin çoğalması genellikle 3–6 hafta sürer; bol canlı bitki ve çalışan bir akvaryumdan alınan filtre malzemesi süreyi kısaltabilir. Hazır bakteri kültürü yardımcı olabilir, beklemenin yerini tutmaz. Bakterilerin beslenmesi için birkaç günde bir çok az yem atabilirsiniz.</p>
+<h3>10. Balıkları azar azar ekleyin</h3>
+<p>Amonyak ve nitrit üst üste birkaç ölçümde sıfırsa akvaryum hazırdır. Önce iki üç balık koyun, bir iki hafta sonra devam edin. Poşeti 15–20 dakika suda yüzdürün, içine azar azar akvaryum suyu ekleyin, balığı kepçeyle alın; poşetin suyunu akvaryuma dökmeyin.</p>
+
+<h2>Yeni kurulan akvaryumda hafta hafta ne olur?</h2>
+<div class="tablo"><table>
+<thead><tr><th>Zaman</th><th>Ne görürsünüz</th><th>Ne yapmalı</th></tr></thead>
+<tbody>
+<tr><td>1–3. gün</td><td>Toz bulanıklığı, köklerde beyaz tabaka</td><td>Bekleyin, filtreyi kapatmayın</td></tr>
+<tr><td>1. hafta</td><td>Sütümsü bulanıklık, bitkilerde yaprak dökümü</td><td>Işığı 6 saatte tutun, ölü yaprağı alın</td></tr>
+<tr><td>2–4. hafta</td><td>Kahverengi yosun, nitrit yükselir</td><td>Haftada bir ölçün</td></tr>
+<tr><td>3–6. hafta</td><td>Amonyak ve nitrit sıfıra iner</td><td>Su değişimi yapın, ilk balıkları ekleyin</td></tr>
+</tbody></table></div>
+
+<h2>Küçük akvaryum nasıl kurulur?</h2>
+<p>Adımlar aynıdır, ölçü küçülür. Zemini ince tutun, küçük bir sünger filtre seçin, yavaş büyüyen bitkiler kullanın. Suyu daha sık ama az miktarda değiştirin, çünkü küçük hacimde değerler hızlı oynar. Bakım düzeni için <a href="../nano-akvaryum-bakimi/">nano akvaryum bakımı</a>, tek balık için <a href="../betta-akvaryumu-kurulumu/">betta akvaryumu kurulumu</a> yazımıza bakın. Filtresiz bir düzen istiyorsanız <a href="../filtresiz-akvaryum-walstad/">Walstad yöntemi</a> ayrı bir yaklaşımdır.</p>
+
+<h2>Akvaryum kurarken en sık yapılan 7 hata</h2>
+<ul>
+  <li>Balığı kurulum günü koymak.</li>
+  <li>Bir seferde çok balık almak.</li>
+  <li>Filtre süngerini musluk suyuyla yıkamak. Klor bakterileri öldürür; akvaryumdan aldığınız suyla çalkalayın.</li>
+  <li>Bulanık suyu görüp suyun tamamını değiştirmek.</li>
+  <li>Işığı bütün gün açık bırakmak. Günde 6–8 saat yeter.</li>
+  <li>Fazla yem vermek. Yem 2–3 dakikada bitmeli.</li>
+  <li>Birbirine uymayan türleri aynı suya koymak. Eşleştirme için <a href="../../baliklar/">akvaryum balıkları rehberimize</a> bakın.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Yeni kurulan akvaryuma balık ne zaman konur?</strong> Genellikle 3–6 hafta sonra. Belirleyici olan takvim değil ölçümdür: amonyak ve nitrit birkaç ölçüm üst üste sıfırsa balık eklenebilir.</p>
+<p><strong>Akvaryum suyu kaç gün dinlenmeli?</strong> Su şartlandırıcı kullanıyorsanız dinlendirmeniz gerekmez. Kullanmıyorsanız en az 24 saat ağzı açık bekletin; ancak bu yöntem kloramini gidermez.</p>
+<p><strong>Yeni kurulan akvaryum neden bulanık olur?</strong> İlk günlerde zemin tozundan, ilk haftada bakteri çoğalmasından. İkisi de genellikle birkaç gün içinde kendiliğinden geçer; suyun tamamını değiştirmeyin.</p>
+<p><strong>Akvaryum suyu kaç derece olmalı?</strong> Çoğu tropikal balık için 24–26 °C. Japon balığı daha serin suyu sever, genellikle ısıtıcı istemez.</p>
+<p><strong>Akvaryuma kaç balık konur?</strong> Balığın yetişkin boyuna, atığına ve filtreye göre değişir. 20 litrede tek betta ya da birkaç küçük balık iyi bir üst sınırdır. Emin değilseniz az koyun.</p>
+<p><strong>Akvaryum suyu ne sıklıkla değiştirilir?</strong> Haftada bir, suyun %20–30'u. Yeni suyun sıcaklığı akvaryumunkine yakın olsun ve şartlandırıcı eklenmiş olsun.</p>
+<p><strong>Akvaryum kurmak kaç saat sürer?</strong> Küçük bir akvaryumda malzemeler hazırsa 1–3 saat. Suyun olgunlaşması ise haftalar sürer.</p>
+
+<h2>Kurulumla uğraşmak istemiyorsanız</h2>
+<p>Tankled'da doğal ahşap gövdeli akvaryumları elde üretiyoruz, Ankara'da eve teslim edip yerinde kuruyoruz. Zemin ve bitki yerleşimini biz yaparız, ilk haftalarda ne yapacağınızı anlatırız. Süreci <a href="../eryaman-akvaryum-kurulumu/">yerinde kurulum örneğimizde</a> görebilirsiniz. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20akvaryum%20kurulumu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Akvaryum kurulumu için WhatsApp'tan yazın</a>.</p>
+""",
+    },
+    {
+        "slug": "3-renk-abajur", "guncel": "2026-12-26", "ilgili": ['dekoratif-abajur-fikirleri', 'gece-lambasi-olarak-isikli-teraryum', 'isikli-bitki-saksisi'],
+        "baslik": "3 Renk Abajur ve 3 Renk Lamba: Hangi Işık Nerede? | Tankled",
+        "h1": "3 renk abajur: 3 renk lambada sarı, beyaz ve gün ışığı nerede kullanılır?",
+        "aciklama": "3 renk abajur nedir? 3 renk lambada 3000K sarı, 4500K doğal beyaz ve 6500K gün ışığı farkı; yatak odası, salon ve çalışma masası için doğru ışık.",
+        "tarih": "2026-12-26",
+        "gorsel": "assets/blog/3-renk-abajur.webp", "gorsel_g": 1024, "gorsel_y": 768,
+        "gorsel_alt": "3 renk abajur: konsolda yan yana üç ahşap Tankled lamba, soldan sağa 3000K sarı, 4500K doğal beyaz ve 6500K gün ışığı",
+        "etiketler": ["3 renk abajur", "3 renk lamba", "3 renk masa lambası"],
+        "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> 3 renk abajur, aynı lambada üç beyaz ışık tonu sunar: 3000K sarı (sıcak beyaz), 4000–4500K doğal beyaz ve 6500K gün ışığı. Akşam ve yatak odasında 3000K, okuma ve günlük işlerde 4500K, gündüz çalışırken ve bitkiler için 6500K kullanın. Tek lamba, günün üç farklı saatine uyar.</p></div>
+<p><strong>3 renk abajur</strong> denince akla kırmızı, yeşil, mavi gelebilir. Aydınlatmada "3 renk" bunu anlatmaz; beyazın üç tonunu anlatır. Kutuda "3 renk ışık", "CCT" ya da "3000K / 4000K / 6500K" yazıyorsa aynı özellikten söz ediliyordur. Bu yazıda her tonun nerede işe yaradığını ve <strong>3 renk lamba</strong> alırken nelere bakacağınızı anlatıyoruz.</p>
+
+<h2>3 renk lambanın ışık tonları: Kelvin tablosu</h2>
+<p>Işık rengi Kelvin (K) ile ölçülür. Sayı küçüldükçe ışık sarıya, büyüdükçe maviye yaklaşır. Kelvin parlaklığı göstermez; parlaklık lümenle ölçülür.</p>
+<div class="tablo"><table>
+<thead><tr><th>Ton</th><th>Bilinen adı</th><th>Nasıl görünür</th><th>Ne zaman</th></tr></thead>
+<tbody>
+<tr><td>2700–3000K</td><td>Sarı ışık, sıcak beyaz, gün batımı</td><td>Mum ışığına yakın</td><td>Akşam, dinlenme, misafir</td></tr>
+<tr><td>4000–4500K</td><td>Doğal beyaz, ılık beyaz, nötr</td><td>Ne sarı ne mavi</td><td>Okuma, yemek, günlük iş</td></tr>
+<tr><td>6000–6500K</td><td>Gün ışığı, soğuk beyaz</td><td>Hafif mavimsi, parlak</td><td>Gündüz çalışma, bitki, akvaryum</td></tr>
+</tbody></table></div>
+<p>Üretici adları karışıktır: "ılık beyaz" bir markada 3000K, diğerinde 4000K olabilir. Ada değil, Kelvin değerine bakın.</p>
+
+<h2>Sarı ışık, beyaz ışık ve gün ışığı farkı</h2>
+<ul>
+  <li><strong>Sarı ışık (3000K)</strong> ahşabı, teni ve sıcak renkleri güzel gösterir. Odayı daha yakın ve sakin hissettirir.</li>
+  <li><strong>Doğal beyaz (4500K)</strong> renkleri en az değiştiren tondur. Kitap okurken kâğıt ne sararır ne mavileşir.</li>
+  <li><strong>Gün ışığı (6500K)</strong> ayrıntıyı öne çıkarır. Akşam geç saatte uyarıcı gelebilir; mavi ağırlıklı ışık uykuya geçişi zorlaştırabilir.</li>
+</ul>
+
+<h2>Hangi odada hangi ışık rengi?</h2>
+<h3>Yatak odası ışık rengi ne olmalı?</h3>
+<p>3000K ve altı. Abajuru komodine, ışığı göze değil duvara gelecek şekilde koyun. Gece lambası olarak kullanacaksanız <a href="../gece-lambasi-olarak-isikli-teraryum/">ışıklı teraryum gece lambası</a> yazımıza bakın.</p>
+<h3>Salon ışık rengi nasıl olmalı?</h3>
+<p>Akşam 3000K, gündüz ya da misafirsiz saatlerde 4500K. Aynı odadaki lambaları aynı tona ayarlayın; sarı ve mavi ışık yan yana dağınık görünür.</p>
+<h3>Çalışma ve okuma köşesi</h3>
+<p>Kitap için 4500K, ekran başında gündüz 4500–6500K. Akşam çalışıyorsanız 6500K yerine 4500K'de kalın.</p>
+<h3>Bitki ve akvaryum yanında</h3>
+<p>Bitkiler için 6500K iyi bir seçimdir. Akşam aynı lambayı 3000K'ye alınca bitki ışığı abajura dönüşür. Bunu <a href="../isikli-bitki-saksisi/">ışıklı bitki saksısı</a> yazımızda ayrıntılı anlattık.</p>
+
+<h2>3 renk abajur gün içinde nasıl kullanılır?</h2>
+<ol>
+  <li><strong>Sabah ve gündüz, 6500K:</strong> Oda karanlıksa güne parlak bir ışıkla başlayın.</li>
+  <li><strong>Akşamüstü, 4500K:</strong> Yemek, ödev, okuma.</li>
+  <li><strong>Akşam, 3000K:</strong> Tavan ışığını kapatın, yalnızca abajuru yakın.</li>
+</ol>
+
+<h2>3 renk masa lambası alırken nelere bakmalı?</h2>
+<ul>
+  <li><strong>Kelvin değerleri:</strong> Üç ton açıkça yazıyor mu? "3 renk" yazıp değer vermeyen üründen emin olamazsınız.</li>
+  <li><strong>Renksel geriverim (CRI):</strong> 80 yeterli, 90 ve üzeri renkleri daha doğru gösterir.</li>
+  <li><strong>Parlaklık ayarı:</strong> Üç ton, kısılabilir ışık demek değildir. İkisi ayrı özelliktir.</li>
+  <li><strong>Ton nasıl değişiyor:</strong> Düğme, dokunma ya da aç-kapa. Başucunda kolay ulaşılan düğme rahattır.</li>
+  <li><strong>Son ayarı hatırlama:</strong> Her açılışta 6500K ile başlayan lamba gece rahatsız eder.</li>
+  <li><strong>Kamaşma:</strong> Işık kaynağı otururken doğrudan görünmemeli.</li>
+</ul>
+
+<h2>Evdeki abajuru 3 renk yapmak mümkün mü?</h2>
+<p>Çoğu zaman evet. Duya uygun (genellikle E27 ya da E14) bir "3 renk LED ampul" takmanız yeterlidir. Bu ampullerin çoğu anahtarı kısa süre kapatıp açınca bir sonraki tona geçer. Abajurun üzerinde yazan en yüksek watt değerini aşmayın ve ampulü elektrik kapalıyken değiştirin.</p>
+
+<h2>Tankled: aynı gövdede 3 renk abajur, teraryum ve akvaryum</h2>
+<p>Tankled'ın ahşap gövdeli ürünlerinde LED aydınlatma üç tonludur: 3000K, 4500K ve 6500K. Cam hazneye birkaç taş ve biraz yosun koyduğunuzda ürün dekoratif bir <strong>ahşap abajur</strong> olur. Bitki dikerseniz ışıklı teraryuma, su ve bitkiyle kurarsanız akvaryuma dönüşür. Gövde doğal ahşaptır, elde yapılır ve her birinin damarı farklıdır. Yukarıdaki görselde aynı ürünü üç ışık tonunda yan yana görebilirsiniz.</p>
+<p>Yerleştirme fikirleri için <a href="../dekoratif-abajur-fikirleri/">dekoratif abajur fikirleri</a>, tüm sahneler için <a href="../../galeri/">galeri</a> sayfamıza bakın.</p>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>3 renk abajur ne demek?</strong> Aynı lambanın üç farklı beyaz tonunda yanabilmesi demektir: sarı (yaklaşık 3000K), doğal beyaz (4000–4500K) ve gün ışığı (6500K). Kırmızı, yeşil, mavi gibi renkli ışık anlamına gelmez.</p>
+<p><strong>3 renk lamba nasıl renk değiştirir?</strong> Modele göre düğmeyle, dokunmayla, kumandayla ya da anahtarı kısa süre kapatıp açarak. Kullanma kılavuzunda "CCT" ya da "ışık rengi" başlığına bakın.</p>
+<p><strong>Sarı ışık mı beyaz ışık mı gözü yorar?</strong> Gözü yoran çoğunlukla renk değil, yetersiz ya da fazla parlaklık, titreşim ve doğrudan göze gelen ışıktır. Okurken 4000–4500K çoğu kişiye rahat gelir.</p>
+<p><strong>Sarı ışık mı beyaz ışık mı daha çok elektrik yakar?</strong> Tüketimi renk değil watt belirler. Aynı watt değerindeki LED, hangi tonda yanarsa yansın yaklaşık aynı elektriği harcar.</p>
+<p><strong>Abajur ampulü sarı mı beyaz mı olmalı?</strong> Akşam kullanılan abajurda sarı, yani 2700–3000K. Okuma için de kullanacaksanız 3 renk ampul ya da 3 renk lamba daha esnektir.</p>
+<p><strong>4000K ile 4500K arasında fark var mı?</strong> Gözle zor ayırt edilir. İkisi de doğal beyaz sayılır.</p>
+
+<h2>Size uygun lambayı birlikte seçelim</h2>
+<p>Lambayı nereye koyacağınızı ve ne için kullanacağınızı yazın, uygun ve hazır olan modeli birlikte belirleyelim. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%203%20renk%20%C4%B1%C5%9F%C4%B1kl%C4%B1%20ah%C5%9Fap%20abajur%20modellerini%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">3 renk abajur için WhatsApp'tan yazın</a>.</p>
 """,
     },
     {

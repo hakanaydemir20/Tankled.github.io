@@ -21,7 +21,7 @@ import blog  # noqa: E402
 MODEL = "gemini-3.1-flash-image"
 # Urunu her acidan dogru cizsin diye birden fazla gercek urun fotografi gonderilir
 REFERANSLAR = [SITE / "assets/galeri" / ad for ad in (
-    "urun-bicim-01-tam-onden.jpg", "urun-bicim-02-sol-45.jpg", "urun-isik-3000k-45-derece.jpg")]
+    "ahsap-betta-akvaryumu-onden.jpg", "mobilyali-akvaryum-sol-capraz.jpg", "ahsap-akvaryum-3000k-sicak-isik.jpg")]
 URUN = ("Keep the product from the reference photo exactly as it is: a small handmade square glass tank "
         "with a natural solid wood base and a wooden top cap with an integrated LED light. Do not change its "
         "shape, proportions or materials and do not add any logo or text to it. ")
@@ -70,13 +70,13 @@ SAHNE = {
     "ahsap-akvaryum-fikirleri": (True, "on a wooden bookshelf among books and ceramics as a decorative planted aquarium, Scandinavian interior"),
     "nano-akvaryum-bakimi": (True, "as a nano aquarium with shrimp and moss on a kitchen counter, a small water jug and fish food beside it"),
     # galeri sahneleri (assets/galeri/<ad>.webp) -> uretildikten sonra galeri/index.html'e kart olarak eklenir
-    "galeri/sahne-balkon-bitkili": (True, OLCEK + "as a planted aquarium on a small teak side table on a sunny city balcony with potted herbs, golden hour light"),
-    "galeri/sahne-mutfak-tezgahi": (True, OLCEK + "as an illuminated herb and moss planter on a white marble kitchen counter beside a cutting board and a bowl of lemons, morning light"),
-    "galeri/sahne-otel-resepsiyonu": (True, OLCEK + "as a decorative planted aquarium on a boutique hotel reception desk with brass details, warm elegant lighting"),
-    "galeri/sahne-magaza-vitrini": (True, OLCEK + "as a display piece with a single succulent on a minimalist boutique shop shelf next to ceramics, soft spotlight"),
-    "galeri/sahne-restoran-masasi": (True, OLCEK + "as a glowing table lamp with smooth stones inside on a restaurant table set for dinner, candle-like warm ambience"),
-    "galeri/sahne-toplanti-odasi": (True, OLCEK + "as a planted betta aquarium on a long oak meeting table in a bright modern office meeting room, notebooks and glasses of water"),
-    "galeri/sahne-bahce-masasi": (True, OLCEK + "as a moss terrarium on a weathered wooden garden table outdoors, lush greenery softly blurred, soft overcast light"),
+    "galeri/bitkili-akvaryum-balkon": (True, OLCEK + "as a planted aquarium on a small teak side table on a sunny city balcony with potted herbs, golden hour light"),
+    "galeri/isikli-bitki-saksisi-mutfak": (True, OLCEK + "as an illuminated herb and moss planter on a white marble kitchen counter beside a cutting board and a bowl of lemons, morning light"),
+    "galeri/bitkili-akvaryum-otel-resepsiyonu": (True, OLCEK + "as a decorative planted aquarium on a boutique hotel reception desk with brass details, warm elegant lighting"),
+    "galeri/isikli-sukulent-saksisi-vitrin": (True, OLCEK + "as a display piece with a single succulent on a minimalist boutique shop shelf next to ceramics, soft spotlight"),
+    "galeri/dekoratif-ahsap-abajur-restoran": (True, OLCEK + "as a glowing table lamp with smooth stones inside on a restaurant table set for dinner, candle-like warm ambience"),
+    "galeri/bitkili-akvaryum-toplanti-odasi": (True, OLCEK + "as a planted betta aquarium on a long oak meeting table in a bright modern office meeting room, notebooks and glasses of water"),
+    "galeri/ahsap-teraryum-bahce-masasi": (True, OLCEK + "as a moss terrarium on a weathered wooden garden table outdoors, lush greenery softly blurred, soft overcast light"),
     "eryaman-akvaryum-kurulumu": (True, OLCEK + "being set up at home in a bright modern apartment living room: a technician's hands are placing a small green aquatic plant into the tank with long aquascaping tweezers; the tank is half filled with clear water over dark aquasoil with a piece of driftwood; on the light wood console next to it there is a small bag of aquarium substrate, a glass of water, a water conditioner bottle and a few potted plants; natural daylight, realistic installation moment"),
     "filtresiz-akvaryum-walstad": (False, "a filterless Walstad-method low-tech planted aquarium on a light oak sideboard: a simple rectangular glass tank seen straight from the front, slightly low angle, "
         "with two clearly visible thin substrate layers through the front glass, a dark brown organic soil layer at the bottom and an even fine light sand cap on top; densely planted from day one with stem plants, vallisneria and cryptocoryne, "
@@ -92,13 +92,19 @@ SAHNE = {
         "camera about four metres back, 24mm wide-angle; in the foreground right a long wooden dining table set for six with a cream linen runner, a low strip of fir branches and pine cones, white plates, burgundy napkins tied with twine and a few candles inside deep glass holders; "
         "behind it the sideboard with exactly one product glowing warm as the clear focal point left of centre, beside it a large heavy ceramic vase with tall bare and fir branches carrying a few small ornaments instead of a Christmas tree; "
         "simple kraft paper stars hanging in a window with a blue snowy evening outside. No fir tree. Candles far from the product. Natural, elegant, uncluttered, plenty of empty space, warm wood, deep green and burgundy palette"),
-    "galeri/sahne-gekko-yuvasi": (True, OLCEK + "as a small dry habitat with bark, moss and a tiny leopard gecko inside, on a wooden shelf in a calm room"),
+    "akvaryum-nasil-kurulur": (True, OLCEK + "being set up as a first aquarium, half filled with clear water, with dark aqua soil sloping up to the back, a few stones, a small piece of driftwood and freshly planted green plants, no fish yet, LED on. WIDE establishing shot, camera about three metres back, 24mm wide-angle: "
+        "a long light oak table in a bright calm living room in daylight, the product as the clear focal point near the centre; laid out neatly around it with plenty of space: a glass jug of water, a bowl of rinsed pebbles, a bowl of dark soil, small potted aquarium plants in a tray, long tweezers, a small sponge filter, a glass thermometer and a folded towel. "
+        "A person seen only from the shoulders down, face out of frame, pours water slowly from a second jug onto a small plate inside the tank. Exactly one aquarium in the scene"),
+    "3-renk-abajur": (True, OLCEK + "shown as a decorative table lamp THREE times: exactly three identical copies stand in a row, evenly spaced, on one long walnut console in a WIDE straight-on interior shot of a calm living room in the evening, 28mm lens, camera about two and a half metres back. "
+        "Inside each only a few smooth stones and a small tuft of moss, no water, no fish. The ONLY difference between them is the colour of their LED light, clearly visible on the wall behind each one: the LEFT lamp glows warm amber-white like candlelight (3000K), the MIDDLE lamp glows neutral soft white (4500K), the RIGHT lamp glows cool bluish daylight white (6500K). "
+        "Each lamp casts its own pool of light on the plain light plaster wall, the rest of the room is dim. No other lamps, no candles, no windows. Exactly three products, tidy, elegant, uncluttered"),
+    "galeri/gekko-teraryumu": (True, OLCEK + "as a small dry habitat with bark, moss and a tiny leopard gecko inside, on a wooden shelf in a calm room"),
     # ana sayfa kullanim kartlari
-    "kullanim/akvaryum": (True, "as a planted aquarium with a red betta fish, warm cozy living room background"),
-    "kullanim/teraryum": (True, "as a closed forest terrarium with moss, ferns and a small piece of wood, condensation on the glass"),
-    "kullanim/abajur": (True, OLCEK + "as a glowing decorative table lamp in the evening: warm 3000K light pools on a walnut side table "
+    "kullanim/ahsap-akvaryum-betta-baligi": (True, "as a planted aquarium with a red betta fish, warm cozy living room background"),
+    "kullanim/isikli-ahsap-teraryum": (True, "as a closed forest terrarium with moss, ferns and a small piece of wood, condensation on the glass"),
+    "kullanim/ahsap-dekoratif-abajur": (True, OLCEK + "as a glowing decorative table lamp in the evening: warm 3000K light pools on a walnut side table "
         "and the wall, only a few smooth stones and a tuft of moss inside, tidy and elegant, cozy living room softly blurred"),
-    "kullanim/bitki-saksisi": (True, OLCEK + "as a bright illuminated planter with three echeveria succulents on white pebbles, LED on, "
+    "kullanim/isikli-bitki-saksisi-sukulent": (True, OLCEK + "as a bright illuminated planter with three echeveria succulents on white pebbles, LED on, "
         "on a light oak desk in bright daylight, clean minimal styling"),
 }
 

@@ -32,19 +32,19 @@ YORUMLAR = []
 
 # Hizmet sayfalarindaki foto galerileri (assets/ altindaki gercek urun fotograflari)
 GALERI_MOBILYALI = [
-    ("assets/galeri/urun-isik-3000k-45-derece.jpg", "Mobilyalı akvaryum 3000K sıcak ışıkta, bitkili kurulum"),
-    ("assets/galeri/urun-bicim-02-sol-45.jpg", "Ahşap gövdeli akvaryum sol çapraz açı"),
-    ("assets/galeri/urun-detay-11-ahsap-damari-arka.jpg", "Doğal masif ahşap gövdenin damar dokusu"),
-    ("assets/galeri/urun-bicim-09-ust-kapak-tepeden.jpg", "Sürgülü buhar kapağı, tepeden görünüm"),
-    ("assets/galeri/urun-isik-6500k-onden.jpg", "6500K gün ışığında taş düzenli kurulum"),
-    ("assets/galeri/urun-bicim-06-tam-arka.jpg", "Ahşap gövdenin arka görünümü"),
+    ("assets/galeri/ahsap-akvaryum-3000k-sicak-isik.jpg", "Mobilyalı akvaryum 3000K sıcak ışıkta, bitkili kurulum"),
+    ("assets/galeri/mobilyali-akvaryum-sol-capraz.jpg", "Ahşap gövdeli akvaryum sol çapraz açı"),
+    ("assets/galeri/ahsap-akvaryum-dogal-agac-damari.jpg", "Doğal masif ahşap gövdenin damar dokusu"),
+    ("assets/galeri/ahsap-akvaryum-kapagi.jpg", "Sürgülü buhar kapağı, tepeden görünüm"),
+    ("assets/galeri/ahsap-akvaryum-6500k-gun-isigi.jpg", "6500K gün ışığında taş düzenli kurulum"),
+    ("assets/galeri/ahsap-akvaryum-arka-panel.jpg", "Ahşap gövdenin arka görünümü"),
 ]
 GALERI_BETTA = [
-    ("assets/galeri/urun-bicim-01-tam-onden.jpg", "Betta Serisi önden görünüm"),
-    ("assets/galeri/urun-isik-4500k-onden.jpg", "Betta Serisi 4500K nötr ışık"),
-    ("assets/galeri/urun-isik-6500k-onden.jpg", "Betta Serisi 6500K gün ışığı"),
-    ("assets/galeri/urun-bicim-04-tam-sag-yan.jpg", "Betta Serisi yan profil ve ışık düğmesi"),
-    ("assets/galeri/urun-bicim-07-yuksekten-45.jpg", "Betta Serisi yukarıdan çapraz açı"),
+    ("assets/galeri/ahsap-betta-akvaryumu-onden.jpg", "Betta Serisi önden görünüm"),
+    ("assets/galeri/ahsap-akvaryum-4500k-notr-isik.jpg", "Betta Serisi 4500K nötr ışık"),
+    ("assets/galeri/ahsap-akvaryum-6500k-gun-isigi.jpg", "Betta Serisi 6500K gün ışığı"),
+    ("assets/galeri/bitkili-ahsap-akvaryum-yandan.jpg", "Betta Serisi yan profil ve ışık düğmesi"),
+    ("assets/galeri/tas-dekorlu-ahsap-akvaryum-yukaridan.jpg", "Betta Serisi yukarıdan çapraz açı"),
 ]
 
 
@@ -87,7 +87,7 @@ SAYFALAR = [
         "aciklama": "Ankara Ostim atölyemizde doğal masif ahşaptan mobilyalı akvaryum üretiyoruz: konsol, sehpa, "
                     "TV ünitesi ve masaüstü modeller, ölçüye özel tasarım.",
         "h1": "Mobilyalı akvaryum: Ankara'da el yapımı, ahşap gövdeli",
-        "gorsel": "assets/about.webp", "gorsel_g": 893, "gorsel_y": 1600,
+        "gorsel": "assets/kirmizi-betta-akvaryumu-salon-sehpasi.webp", "gorsel_g": 893, "gorsel_y": 1600,
         "gorsel_alt": "Doğal masif ahşap gövdeli mobilyalı akvaryum salonda",
         "govde": """
 <p>Tankled <strong>mobilyalı akvaryum</strong>ları, cam hazne ile ahşap gövdenin baştan birlikte tasarlandığı, Ankara Ostim'deki atölyemizde elde üretilen akvaryumlardır. Akvaryum, salonunuzda teknik bir cihaz gibi değil; konsolunuz, sehpanız ya da kitaplığınızla aynı dili konuşan bir mobilya gibi durur.</p>
@@ -131,7 +131,7 @@ FOTO_MOBILYALI
         "aciklama": "Ankara'da özel ölçü akvaryum yaptırın: nişe, konsola ya da TV ünitesine tam oturan, masif "
                     "ahşap gövdeli el yapımı akvaryum. Adım adım sipariş süreci.",
         "h1": "Özel ölçü akvaryum: evinize göre tasarlanır, Ankara'da üretilir",
-        "gorsel": "assets/galeri/urun-bicim-10-uzaktan-tam-govde.jpg", "gorsel_g": 750, "gorsel_y": 1000,
+        "gorsel": "assets/galeri/ozel-olcu-ahsap-akvaryum.jpg", "gorsel_g": 750, "gorsel_y": 1000,
         "gorsel_alt": "Ölçüye özel üretilmiş ahşap gövdeli akvaryum tam görünüm",
         "govde": """
 <p>Hazır akvaryumlar çoğu zaman evinizdeki boşluğa ya da mobilyalarınıza tam uymaz. <strong>Özel ölçü akvaryum</strong> ise duvar nişine, TV ünitesine, konsolun üstüne ya da bir köşeye santimi santimine oturacak şekilde tasarlanır. Tankled olarak tüm akvaryumlarımızı Ankara Ostim'deki atölyemizde elde üretiyoruz; bu yüzden ölçü, ahşap, ışık ve kapak detaylarını size göre değiştirebiliyoruz.</p>
@@ -167,7 +167,7 @@ FOTO_MOBILYALI
         "aciklama": "Betta (beta) akvaryumu: Tankled Betta Serisi 14 × 14 × 20 cm, doğal ahşap gövde, buhar kapağı ve "
                     "üç ışık tonlu LED. Ankara'da el yapımı beta balığı akvaryumu.",
         "h1": "Betta (beta) akvaryumu: Tankled Betta Serisi",
-        "gorsel": "assets/g-betta-cozy.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/betta-akvaryumu-oturma-odasi.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Tankled Betta Serisi betta akvaryumu oturma odasında",
         "govde": """
 <p><strong>Betta Serisi</strong>, betta (beta) balığı için tasarladığımız, Ankara'daki atölyemizde doğal masif ahşaptan elde üretilen kompakt bir akvaryumdur. Çalışma masası, komodin ya da kitaplık rafı için idealdir; akşamları sıcak ışığıyla bir abajur gibi, gündüz gün ışığı tonuyla bitkili bir mini doğa gibi görünür.</p>
@@ -216,7 +216,7 @@ FOTO_BETTA
         "aciklama": "Ankara'da el yapımı teraryum (terraryum): doğal ahşap gövdeli, ışıklı ve kapaklı teraryumlar. "
                     "Bitki teraryumu ve gecko gibi egzotik hayvanlar için yaşam alanı.",
         "h1": "Teraryum: Ankara'da el yapımı, ahşap gövdeli",
-        "gorsel": "assets/g-gecko.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/orman-temali-nano-teraryum.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Orman temalı ahşap gövdeli teraryum",
         "govde": """
 <p><strong>Teraryum</strong> (terraryum), bitkilerin ya da küçük kara hayvanlarının yaşadığı, camla çevrili bir mini ekosistemdir. Tankled teraryumları, akvaryumlarımızla aynı doğal masif ahşap gövde ve LED aydınlatmayla Ankara Ostim'deki atölyemizde elde üretilir.</p>
@@ -245,7 +245,7 @@ FOTO_BETTA
         "aciklama": "Su ve kara bölümü bir arada: Ankara'da el yapımı paludaryum. Yengeç, karides ve bitkiler "
                     "için ahşap gövdeli, ışıklı paludaryum kurulumları.",
         "h1": "Paludaryum: su ve karanın bir arada olduğu yaşam alanı",
-        "gorsel": "assets/g-paludarium-open.webp", "gorsel_g": 1195, "gorsel_y": 1600,
+        "gorsel": "assets/on-acilir-camli-paludaryum.webp", "gorsel_g": 1195, "gorsel_y": 1600,
         "gorsel_alt": "Ön açılır camlı el yapımı paludaryum",
         "govde": """
 <p><strong>Paludaryum</strong>, bir bölümü su, bir bölümü kara olan; akvaryum ile teraryumu birleştiren yaşam alanıdır. Nehir kıyısı, bataklık ya da yağmur ormanı zemini gibi doğal ortamları evinize taşır. Tankled paludaryumları Ankara Ostim'deki atölyemizde elde üretilir.</p>
@@ -277,7 +277,7 @@ FOTO_BETTA
         "aciklama": "Tankled, Ankara Ostim'de doğal masif ahşaptan mobilyalı akvaryum, teraryum ve paludaryum "
                     "üreten bir el yapımı akvaryum atölyesidir. Hikayemiz ve yaklaşımımız.",
         "h1": "Hakkımızda: Ankara'da el yapımı akvaryum atölyesi",
-        "gorsel": "assets/g-lineup.webp", "gorsel_g": 1122, "gorsel_y": 1402,
+        "gorsel": "assets/el-yapimi-akvaryum-koleksiyonu.webp", "gorsel_g": 1122, "gorsel_y": 1402,
         "gorsel_alt": "Tankled atölyesinde üretilen akvaryum koleksiyonu",
         "govde": """
 <p>Tankled, bir akvaryumun yalnızca bir cam kap değil; mekânın ruhunu değiştiren, yaşayan bir tasarım nesnesi olabileceği inancıyla doğdu. <strong>Ankara Ostim</strong>'deki atölyemizde akvaryum, teraryum ve paludaryumları doğal masif ahşaptan, elde ve tek tek üretiyoruz.</p>
