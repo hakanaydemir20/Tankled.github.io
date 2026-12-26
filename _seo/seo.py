@@ -500,6 +500,8 @@ def hizlandir(yol: Path) -> None:
     def gorsel(m):
         e = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", m.group(0))
         e = re.sub(r'(\ssrc="[^"]*assets/logo)\.png"', r'\1.webp"', e)
+        if "assets/logo.webp" in e and "width=" not in e:
+            e = e.replace("<img", '<img width="164" height="64"', 1)
         k = re.search(r'\ssrc="([^"$]+)\.webp"', e)
         g = re.search(r'\swidth="(\d+)"', e)
         kapak = 'class="kapak"' in e
