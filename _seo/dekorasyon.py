@@ -88,7 +88,7 @@ URUNLER = [
         "malzeme": "4 mm cam, plastik çerçeve",
         "kategori": "Teraryum",
         "etiket": "Yeni",
-        "aciklama": "İnce siyah çerçevesi ve dört yanı cam gövdesiyle bitkileri öne çıkaran sade bir teraryum. Kapağı nemi içeride "
+        "aciklama": "İnce siyah çerçevesi ve cam gövdesiyle bitkileri öne çıkaran sade bir teraryum. Kapağı nemi içeride "
                     "tutar, derin tabanı toprak ve drenaj katmanına yer bırakır.",
         "ozellikler": [
             ("Cam", "4 mm"),
