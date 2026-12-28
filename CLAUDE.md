@@ -35,9 +35,9 @@ Google Search Console: alan adı mülkü sc-domain:tankled.com.tr doğrulandı (
 DirectAdmin DNS'te; SİLME), sitemap.xml gönderildi, ana sayfa için dizine ekleme istendi (2026-10-29).
 Hosting güncel (2026-10-29, SEO anahtar kelime güncellemesi dahil).
 Hosting güncel (2026-11-21): son yükleme GTM-PR932KHM dahil.
-Hosting güncel (2026-12-26): demo ile aynı, commit fa2e490; sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/ yüklenmez).
+Hosting güncel (2026-12-29): demo ile aynı, commit d9d4885 (121 dosya canlıda birebir doğrulandı); sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/, *.md yüklenmez). Önce assets, sonra sayfalar, en son .htaccess.
 Zip'te .htaccess varsa onu en son aç. Google bildirimleri Hakan Aydemir'in Chrome profilinden yapılır (kullanıcı kararı); günde ~10 dizine ekleme isteği kotası var.
-Dizine ekleme isteği bekleyen (2026-12-27'den sonra): blog/3-renk-abajur, eryaman-akvaryum, sincan-akvaryum, yenimahalle-akvaryum, batikent-akvaryum.
+Dizine ekleme istendi (2026-12-29): akvaryum-dekorasyonu, akvaryum-olustur, blog/eryaman-, sincan-, yenimahalle-, batikent-akvaryum. blog/3-renk-abajur zaten dizinde. Bekleyen yok.
 Görsel adları anahtar kelimeli (Google Görseller): yeni görsele de böyle ad ver, ad değiştirirsen .htaccess'e 301 ekle. sitemap.xml görselleri de listeler (seo.py sayfa_gorselleri).
 Hız (2026-12-26): seo.py `hizlandir` Poppins'i assets/font'tan yükler, kapak görseline öncelik ve srcset verir. 800px'ten geniş her yeni görselin yanına <ad>-640.webp koy.
 Bitki/balık fotoğrafları .webp. GTM sayfa yüklendikten sonra çalışır.
@@ -65,7 +65,7 @@ akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → U
 Ana sayfada "En sevilenler" altındaki mini dekorasyon kartlarını (<!-- DEKOR --> bloğu) seo.py üretir; satılan ürün orada çıkmaz, kart dekorasyon sayfasında ürün penceresini açar (kullanıcı isteği 2026-12-29).
 Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık ve kök için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor. Plastik çerçeveli teraryum: 4 mm cam (kullanıcı bilgisi), ölçüleri bilinmiyor. Minyatür sera: 30 cm uzunluk, 25 cm yükseklik, pleksiglas (kullanıcı metni; hazır bir model açıklamasından, tasarım lisansı soruldu). Kök totem: ölçü bilinmiyor, "plastik" fotoğraftan varsayıldı. Plastik ağaç: malzeme, kullanım ve ölçü kullanıcıdan teyit bekliyor (akvaryum yazılmadı). Plastik kayalar: farklı ölçü ve kombinasyonlarda (kullanıcı bilgisi); akvaryumda kullanım teyit bekliyor; asker figürlü kare bilerek kırpıldı.
 Başlıklar: her ürünün iki kelimelik marka ismi ("isim": Orman Sığınağı, Cam Vadi…) + altında ne olduğu ("ad"); yeni üründe de böyle (kullanıcı isteği 2026-12-29).
-Canlıya YÜKLENMEDİ; kullanıcı onaylayınca hosting'e yükle ve Google'a bildir.
+Canlıda (2026-12-29); site haritası Google'a yeniden gönderildi.
 
 ### 8. Lighthouse (2026-12-29)
 50 sayfanın hepsi tarandı ve düzeltildi. Bozmamak için: küçük yazı kontrastı en az 4,5:1 olsun (--green #52704f, --muted #5f6a58, --sand-deep #7a683b; yeşil üstünde --sand-pale / --on-green-muted), WhatsApp yeşili üstünde koyu yazı; her sayfada tek <main>, başlıklar sırayla (h2→h3), metin içi bağlantı altı çizili.
