@@ -87,7 +87,7 @@ SSS = [
 ]
 
 CSS = """
-  .dekor{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,250px));justify-content:center;gap:16px;margin:34px 0 0}
+  .dekor{display:grid;grid-template-columns:repeat(auto-fit,250px);justify-content:center;gap:16px;margin:34px 0 0}
   .mini{background:#fff;border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 14px 30px -26px rgba(51,73,47,.6);
     display:flex;flex-direction:column;transition:transform .4s var(--ease)}
   .mini:hover{transform:translateY(-4px)}
@@ -118,6 +118,8 @@ CSS = """
   .kapat{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);
     color:var(--green-dark);font-size:22px;line-height:1;cursor:pointer}
   .bilgi{max-width:760px;margin:52px auto 0}
+  @media(max-width:560px){.dekor{grid-template-columns:repeat(2,1fr);gap:12px} .mini .ic{padding:12px 11px 13px} .mini h2{font-size:14px}
+    .mini .wa{font-size:12px;padding:9px 6px} dialog .ic{padding:18px 18px 22px} dialog img{max-height:38vh}}
 """
 
 JS = """<script>
