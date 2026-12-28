@@ -60,7 +60,7 @@ Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorsell
 
 ### 7. Dekorasyon satış sayfası (2026-12-28)
 akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → URUNLER; yeni ürün = listeye kayıt + assets/dekorasyon/<ad>.webp ve <ad>-640.webp, sonra seo.py.
-Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık ve kök için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor. Plastik çerçeveli teraryum: 4 mm cam (kullanıcı bilgisi), ölçüleri bilinmiyor. Minyatür sera: 30 cm uzunluk, 25 cm yükseklik, pleksiglas (kullanıcı metni; hazır bir model açıklamasından, tasarım lisansı soruldu).
+Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık ve kök için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor. Plastik çerçeveli teraryum: 4 mm cam (kullanıcı bilgisi), ölçüleri bilinmiyor. Minyatür sera: 30 cm uzunluk, 25 cm yükseklik, pleksiglas (kullanıcı metni; hazır bir model açıklamasından, tasarım lisansı soruldu). Kök totem: ölçü bilinmiyor, "plastik" fotoğraftan varsayıldı.
 Canlıya YÜKLENMEDİ; kullanıcı onaylayınca hosting'e yükle ve Google'a bildir.
 
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)

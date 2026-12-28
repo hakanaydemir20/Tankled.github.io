@@ -126,6 +126,29 @@ URUNLER = [
             ("Not", "görseldeki bitkiler ve saksılar ürüne dahil değildir"),
         ],
     },
+    {
+        "slug": "dogal-gorunumlu-kok-totem",
+        "ad": "Doğal Görünümlü Kök Totem",
+        "ozet": "Teraryum ve aquascape için oyuklu, dikey kök dekoru",
+        "gorsel": "assets/dekorasyon/dogal-gorunumlu-kok-totem-teraryum-dekoru.webp",
+        "gorsel_g": 1322, "gorsel_y": 1008,
+        "gorsel_alt": "Doğal görünümlü kök totem: oyuklu, dikey driftwood tarzı teraryum ve aquascape dekoru",
+        "fotolar": [
+            ("assets/dekorasyon/oyuklu-kok-totem-yakin-plan.webp", 1322, 1008, "Oyuklu kök totem, yakın plan: kıvrımlı kök dokusu ve boşluklar"),
+        ],
+        "malzeme": "Plastik",
+        "etiket": "Yeni",
+        "aciklama": "Suyun yıllarca yonttuğu bir kökü andıran, yukarı doğru incelen heykelsi bir dekor. Yumuşak kıvrımların "
+                    "arasındaki boşluklar ışığı ve gölgeyi içinden geçirir; küçük bir kuruluma bile masalsı bir orman havası verir.",
+        "ozellikler": [
+            ("Kullanım", "teraryum, aquascape ve diorama"),
+            ("Malzeme", "plastik"),
+            ("Biçim", "dikey, içi boşluklu kök formu"),
+            ("Görünüm", "kahverengi ağaç tonu, aşınmış kök dokusu"),
+            ("Ölçü", "ölçü bilgisi için WhatsApp'tan yazın"),
+            ("Not", "görseldeki bitki, kök, kum ve taşlar ürüne dahil değildir"),
+        ],
+    },
 ]
 
 SSS = [
