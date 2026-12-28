@@ -3,6 +3,7 @@
 
 Gorsel: assets/dekorasyon/<anahtar-kelimeli-ad>.webp ve yanina <ad>-640.webp (640px'ten genisse).
 Ek fotograflar "fotolar" alanina yazilir; ayrinti penceresinde kucuk resim olarak cikar.
+"isim": iki kelimelik, dogadan gelen marka ismi (kullanici istegi 2026-12-29); "ad": ne oldugu (arama kelimesi).
 Fiyat yazilmaz (kullanici karari): siparis WhatsApp'tan alinir. Satilan urun silinmez: "satildi": True.
 """
 
@@ -20,6 +21,7 @@ KISA = "Dekorasyon"
 URUNLER = [
     {
         "slug": "dogal-gorunumlu-plastik-kutuk",
+        "isim": "Orman Sığınağı",
         "ad": "Doğal Görünümlü Plastik Kütük",
         "ozet": "Akvaryum ve teraryum için oyuklu kök dekoru",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kutuk-akvaryum-dekoru.webp",
@@ -38,6 +40,7 @@ URUNLER = [
     },
     {
         "slug": "dogal-gorunumlu-plastik-kayalik",
+        "isim": "Gizli Mağara",
         "ad": "Doğal Görünümlü Plastik Kayalık",
         "ozet": "Akvaryum ve teraryum için mağaralı kaya dekoru",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kayalik-akvaryum-dekoru.webp",
@@ -56,6 +59,7 @@ URUNLER = [
     },
     {
         "slug": "dogal-gorunumlu-plastik-kok",
+        "isim": "Orman Geçidi",
         "ad": "Doğal Görünümlü Plastik Kök",
         "ozet": "Akvaryum ve teraryum için kemerli kök dekoru",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kok-akvaryum-dekoru.webp",
@@ -75,6 +79,7 @@ URUNLER = [
     },
     {
         "slug": "plastik-cerceveli-teraryum",
+        "isim": "Cam Vadi",
         "ad": "Plastik Çerçeveli Teraryum",
         "ozet": "4 mm camlı, siyah çerçeveli kapaklı teraryum",
         "gorsel": "assets/dekorasyon/plastik-cerceveli-teraryum-4mm-cam.webp",
@@ -100,6 +105,7 @@ URUNLER = [
     },
     {
         "slug": "minyatur-ic-mekan-serasi",
+        "isim": "Kış Bahçesi",
         "ad": "Minyatür İç Mekân Serası",
         "ozet": "Küçük bitkiler ve çelikler için masaüstü mini sera",
         "gorsel": "assets/dekorasyon/minyatur-ic-mekan-serasi-mini-sera.webp",
@@ -128,6 +134,7 @@ URUNLER = [
     },
     {
         "slug": "dogal-gorunumlu-kok-totem",
+        "isim": "Kadim Totem",
         "ad": "Doğal Görünümlü Kök Totem",
         "ozet": "Teraryum ve aquascape için oyuklu, dikey kök dekoru",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-kok-totem-teraryum-dekoru.webp",
@@ -151,6 +158,7 @@ URUNLER = [
     },
     {
         "slug": "dogal-gorunumlu-plastik-agac",
+        "isim": "Bilge Ağaç",
         "ad": "Doğal Görünümlü Plastik Ağaç",
         "ozet": "Teraryum ve diorama için bonsai formlu ağaç dekoru",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-agac-teraryum-dekoru.webp",
@@ -170,6 +178,7 @@ URUNLER = [
     },
     {
         "slug": "dogal-gorunumlu-plastik-kayalar",
+        "isim": "Sisli Doruklar",
         "ad": "Doğal Görünümlü Plastik Kayalar",
         "ozet": "Farklı ölçü ve kombinasyonlarda sivri kaya dekorları",
         "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kayalar-teraryum-dekoru.webp",
@@ -222,7 +231,8 @@ CSS = """
     color:var(--green-dark);font:600 11px/1.6 'Poppins',sans-serif}
   .mini.satildi img{filter:grayscale(.6);opacity:.75}
   .mini .ic{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .mini h2{font-size:15.5px;line-height:1.3}
+  .mini h2{font-size:18px;line-height:1.25}
+  h2 small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:0;color:#7d6a3c}
   .mini p{color:var(--muted);font-size:12.5px;line-height:1.55}
   .mini .alt{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:7px}
   .mini .detay{border:0;background:none;padding:6px 0;font:500 13px 'Poppins',sans-serif;color:var(--green-deep);cursor:pointer;
@@ -236,7 +246,8 @@ CSS = """
   dialog::backdrop{background:rgba(30,44,28,.62)}
   dialog img{width:100%;max-height:52vh;object-fit:cover}
   dialog .ic{padding:22px 24px 26px}
-  dialog h2{font-size:22px;margin-bottom:8px}
+  dialog h2{font-size:26px;margin-bottom:10px}
+  dialog h2 small{font-size:14px}
   dialog ul{list-style:none;margin:16px 0 20px;display:grid;gap:7px;font-size:15px}
   dialog li b{font-weight:600;color:var(--green-dark)}
   dialog .wa{max-width:340px;font-size:14px;min-height:46px}
@@ -249,7 +260,7 @@ CSS = """
   .kucukler button:focus-visible{outline:2px solid var(--green-deep);outline-offset:2px}
   .kucukler img{aspect-ratio:1;object-fit:cover;max-height:none}
   .bilgi{max-width:760px;margin:52px auto 0}
-  @media(max-width:560px){.dekor{grid-template-columns:repeat(2,1fr);gap:12px} .mini .ic{padding:12px 11px 13px} .mini h2{font-size:14px}
+  @media(max-width:560px){.dekor{grid-template-columns:repeat(2,1fr);gap:12px} .mini .ic{padding:12px 11px 13px} .mini h2{font-size:16px} .mini h2 small{font-size:11.5px}
     .mini .wa{font-size:12px;padding:9px 6px} dialog .ic{padding:18px 18px 22px} dialog img{max-height:38vh}
     .coklu .buyuk{height:38vh} .kucukler{padding:10px 18px 0}}
 """
@@ -265,7 +276,12 @@ document.querySelectorAll('.kucukler button').forEach(b=>b.addEventListener('cli
 
 def _wa(u: dict) -> str:
     olcu = "" if u.get("sabit_olcu") else " İstediğim ölçü: "
-    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {u['ad']} sipariş vermek istiyorum.{olcu}", safe="")
+    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {u['isim']} ({u['ad']}) sipariş vermek istiyorum.{olcu}", safe="")
+
+
+def _baslik(u: dict) -> str:
+    """Marka ismi + ne oldugu (arama motorlari ve musteri icin ayni baslikta)."""
+    return f"{u['isim']} <small>{u['ad']}</small>"
 
 
 def _fotolar(u: dict) -> list:
@@ -282,9 +298,9 @@ def _kart(u: dict, sira: int) -> str:
     rozet = "Satıldı" if u.get("satildi") else u.get("etiket", "")
     rozet = f'<span class="rozet">{rozet}</span>' if rozet else ""
     return f"""      <div class="mini{' satildi' if u.get('satildi') else ''}" id="{u['slug']}">
-        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
+        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{u['isim']}, {u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
         <div class="ic">
-          <h2>{u['ad']}</h2>
+          <h2>{_baslik(u)}</h2>
           <p>{u['ozet']}</p>
           <div class="alt">
             <button class="detay" type="button" data-ac="d-{u['slug']}">Ayrıntılar</button>
@@ -304,7 +320,7 @@ def _pencere(u: dict) -> str:
       <button class="kapat" type="button" aria-label="Kapat">×</button>
       {_img(fotolar[0], True, "buyuk")}{kucukler}
       <div class="ic">
-        <h2 id="b-{u['slug']}">{u['ad']}</h2>
+        <h2 id="b-{u['slug']}">{_baslik(u)}</h2>
         <p>{u['aciklama']}</p>
         <ul>{ozellik}</ul>
         <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
@@ -315,7 +331,7 @@ def _pencere(u: dict) -> str:
 def yapisal(url, marka: str) -> dict:
     """CollectionPage + urun listesi + sik sorulanlar (seo.py yapisal_veri kullanir)."""
     urunler = [{"@type": "ListItem", "position": i, "item": {
-        "@type": "Product", "@id": url(f"{YOL}#{u['slug']}"), "url": url(f"{YOL}#{u['slug']}"), "name": u["ad"],
+        "@type": "Product", "@id": url(f"{YOL}#{u['slug']}"), "url": url(f"{YOL}#{u['slug']}"), "name": f"{u['isim']} – {u['ad']}",
         "description": u["aciklama"], "image": [url(f[0]) for f in _fotolar(u)], "material": u["malzeme"],
         "category": u.get("kategori", "Akvaryum dekoru"), "brand": {"@type": "Brand", "name": marka},
         "additionalProperty": [{"@type": "PropertyValue", "name": a, "value": b} for a, b in u["ozellikler"]]}}
