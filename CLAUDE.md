@@ -55,7 +55,8 @@ Fotoğraflar eğimi düzeltilmiş; yedek: ../yedekler/ozel-betta-bt1-bt13-2026-1
 ### 6. Günlük Instagram blog gönderisi (2026-12-26)
 ../tankled-otomasyon botu her gün 18:00-20:50 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
 Metinler: ../tankled-otomasyon/icerik/blog_gonderileri.yaml; görseller: ig/blog/<slug>.jpg (araclar/blog_gorselleri.py yapar, SİLME).
-Yeni blog yazınca listeye ekle, betiği çalıştır, ig/blog'u push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir.
+Hikaye (2026-12-28): gönderiden 3–8 dk sonra aynı görsel + aynı alıntı dikey hikaye olur; görseller ig/hikaye/<slug>-<alıntı sırası>.jpg (araclar/hikaye_gorselleri.py yapar, SİLME). Kapatma: HIKAYE_GUNLUK=0.
+Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorselleri, hikaye_gorselleri), ig/'i push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir.
 
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)
 - Atölye: Ostim OSB, 100. Yıl Blv., 06374 Yenimahalle/Ankara (Google profiliyle aynı) · Pzt–Cmt 10:00–16:00, Pazar kapalı · Tel: +90 531 217 2006 · tankledaquarium@gmail.com
