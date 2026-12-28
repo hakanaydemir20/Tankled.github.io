@@ -186,7 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .product-body{padding:22px 24px;flex:1;display:flex;flex-direction:column}
   /* Kart detaylari: kapali gelir, butonla acilir. Biri acikken yandaki kartlar uzamaz. */
   .product-grid:has(.detay[open]){align-items:start}
-  .detay{margin:auto 0 16px}
+  .detay{margin:auto 0 0}
   .detay summary{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:100px;border:1.5px solid var(--green);color:var(--green-dark);font:600 13px 'Poppins',sans-serif;cursor:pointer;list-style:none;transition:background .3s,color .3s}
   .detay summary::-webkit-details-marker{display:none}
   .detay summary::after{content:'+';font-size:17px;line-height:1}
@@ -196,8 +196,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .detay .kapa,.detay[open] .ac{display:none}
   .detay[open] .kapa{display:inline}
   .detay[open] summary{margin-bottom:16px}
-  .detay .specs{margin-bottom:4px}
-  .product-body h3{font-size:22px;color:var(--green-dark);margin-bottom:4px}
+  .product-body h3{font-size:22px;color:var(--green-dark);margin-bottom:14px}
   .product-body p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
   .product-body .story{font-size:12.5px;color:var(--green);font-style:italic;line-height:1.6;margin-bottom:16px;
     padding-left:12px;border-left:2px solid var(--sand)}
@@ -209,9 +208,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .product-meta .price{font-family:'Poppins';font-weight:700;font-size:18px;color:var(--green)}
   .product-meta a.price{font-size:15px;text-decoration:none}
   .product-meta a.price:hover{text-decoration:underline}
-  .add-btn{width:46px;height:46px;border-radius:14px;background:var(--green);color:var(--cream);border:none;cursor:pointer;
-    display:grid;place-items:center;transition:all .3s}
-  .add-btn:hover{background:var(--sand);color:var(--green-dark);transform:rotate(90deg)}
   .slayt img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform .7s var(--ease)}
   .ozel-tikla{cursor:pointer}
   .ozel-slogan{font-family:'Poppins',sans-serif;font-weight:800;font-size:19px !important;line-height:1.25;color:var(--green-dark) !important;margin:2px 0 8px !important;letter-spacing:-.01em}
@@ -472,10 +468,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>Betta Serisi</h3>
-          <p>Masanızda durdukça gözünüzü alamayacağınız, içine dalıp gittiğiniz minik bir doğa. Bir kez gördüğünüzde "bu benim evimde olmalı" dedirten parça.</p>
-          <p class="stok-not"><b>Stoktaki ürünler tükendi.</b> Özel siparişle, adetli olarak üretiyoruz.</p>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p>Masanızda durdukça gözünüzü alamayacağınız, içine dalıp gittiğiniz minik bir doğa. Bir kez gördüğünüzde "bu benim evimde olmalı" dedirten parça.</p>
+            <p class="stok-not"><b>Stoktaki ürünler tükendi.</b> Özel siparişle, adetli olarak üretiyoruz.</p>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>Cam ölçüleri:</b> 14 × 14 × 20 cm</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>Betta Serisi:</b> eşsiz doğal çam ahşap</span></li>
@@ -486,11 +482,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c4-1 12-1 16 0M5 14c3.5-.8 10.5-.8 14 0"/><path d="M6 10h12l-1 8H7z"/></svg><span><b>Doğal masif ahşap</b>, doğal tik yağı ile korumalı</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span><b>220V</b> fiş ile çalışır</span></li>
             </ul>
+            <div class="product-meta">
+              <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20Betta%20Serisi%20i%C3%A7in%20%C3%B6zel%20sipari%C5%9Fle%20adetli%20%C3%BCretim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Adetli özel sipariş için WhatsApp'tan ulaşın</a>
+            </div>
           </details>
-          <div class="product-meta">
-            <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20Betta%20Serisi%20i%C3%A7in%20%C3%B6zel%20sipari%C5%9Fle%20adetli%20%C3%BCretim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Adetli özel sipariş için WhatsApp'tan ulaşın</a>
-            <button class="add-btn" aria-label="Ekle"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
       <article class="product-card reveal ozel-tikla" data-cat="akvaryum" id="ozel-betta-kart" tabindex="0" aria-label="Özel Betta Serisi: stoktaki modelleri gör">
@@ -504,21 +499,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>Özel Betta Serisi</h3>
-          <p class="ozel-slogan">Rengini ve desenini <em>siz seçin.</em></p>
-          <p>Endonezya'dan ithal, doğal desenli ağaçtan üretilen betta akvaryumları. Her gövdenin damarı ve rengi farklı; aynısından ikincisi yok.</p>
-          <button type="button" class="ozel-btn" data-ozel-ac>Stoktaki modelleri gör →</button>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p class="ozel-slogan">Rengini ve desenini <em>siz seçin.</em></p>
+            <p>Endonezya'dan ithal, doğal desenli ağaçtan üretilen betta akvaryumları. Her gövdenin damarı ve rengi farklı; aynısından ikincisi yok.</p>
+            <button type="button" class="ozel-btn" data-ozel-ac>Stoktaki modelleri gör →</button>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>Cam ölçüleri:</b> 14 × 14 × 20 cm</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c4-1 12-1 16 0M5 14c3.5-.8 10.5-.8 14 0"/><path d="M6 10h12l-1 8H7z"/></svg><span><b>Endonezya ithal ağaç</b>, her parça tek</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l-1.5-1.5M19.5 19.5 18 18"/><circle cx="12" cy="12" r="4"/></svg><span><b>3 renk LED:</b> 3000K · 4500K · 6500K</span></li>
             </ul>
+            <div class="product-meta">
+              <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20%C3%96zel%20Betta%20Serisi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+            </div>
           </details>
-          <div class="product-meta">
-            <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20%C3%96zel%20Betta%20Serisi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
-            <button class="add-btn" type="button" aria-label="Stoktaki modelleri gör" data-ozel-ac><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
       <article class="product-card reveal" data-cat="akvaryum aquascape">
@@ -531,9 +525,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>Nano Serisi</h3>
-          <p>Bir kez bakınca gözünüzü ayıramayacağınız, odanın en çok konuşulan köşesi. Misafirleriniz "bunu nereden aldın?" diye soracak.</p>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p>Bir kez bakınca gözünüzü ayıramayacağınız, odanın en çok konuşulan köşesi. Misafirleriniz "bunu nereden aldın?" diye soracak.</p>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>Cam ölçüleri:</b> 25 × 25 × 30 cm</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 8 6 4h12l2 4M5 8v12h14V8"/></svg><span><b>Menteşeli üst açılır kapak</b></span></li>
@@ -543,11 +537,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c4-1 12-1 16 0M5 14c3.5-.8 10.5-.8 14 0"/><path d="M6 10h12l-1 8H7z"/></svg><span><b>Doğal masif ahşap</b>, doğal tik yağı ile korumalı</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span><b>220V</b> fiş ile çalışır</span></li>
             </ul>
+            <div class="product-meta">
+              <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+            </div>
           </details>
-          <div class="product-meta">
-            <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
-            <button class="add-btn" aria-label="Ekle"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
       <article class="product-card reveal" data-cat="terraryum aquascape">
@@ -559,9 +552,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>Paludarium Serisi</h3>
-          <p>Evinizin içinde küçük bir yağmur ormanı — her bakışta yeni bir detay, her gün biraz daha canlı. Görenin "keşke benim de olsa" dediği, tablo gibi bir parça.</p>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p>Evinizin içinde küçük bir yağmur ormanı — her bakışta yeni bir detay, her gün biraz daha canlı. Görenin "keşke benim de olsa" dediği, tablo gibi bir parça.</p>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>Boyutlar:</b> 45 × 30 × 60 cm</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14h16M4 14c2-3 14-3 16 0M5 14v5h14v-5"/></svg><span><b>Su yüksekliği:</b> 20 cm</span></li>
@@ -570,11 +563,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10h12l-1 8H7z"/><path d="M4 18c4-1 12-1 16 0"/></svg><span><b>Doğal masif ahşap</b> + metal ayaklı sehpa</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 11h16M7 4v14M11 4v14M15 4v14"/></svg><span><b>Üst buhar camı</b> ve havalandırma teli</span></li>
             </ul>
+            <div class="product-meta">
+              <span class="price">Talep üzerine</span>
+            </div>
           </details>
-          <div class="product-meta">
-            <span class="price">Talep üzerine</span>
-            <button class="add-btn" aria-label="Ekle"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
       <article class="product-card reveal" data-cat="aydinlatma">
@@ -586,9 +578,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>Aydınlatma Barı</h3>
-          <p>İnce alüminyum gövdeli LED akvaryum aydınlatması; akvaryumunuzun üzerinde zarif bir çizgi gibi durur. Bitkileriniz ışığını, gözünüz sade tasarımını sever.</p>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p>İnce alüminyum gövdeli LED akvaryum aydınlatması; akvaryumunuzun üzerinde zarif bir çizgi gibi durur. Bitkileriniz ışığını, gözünüz sade tasarımını sever.</p>
             <p class="story">6500K gün ışığı tonu, bitkilerin ihtiyaç duyduğu ışığı verirken suyu ve renkleri doğal gösterir. Göze batmayan ince profili, akvaryumun kendisini ön plana çıkarır.</p>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18v4H3z"/></svg><span><b>Alüminyum gövde</b></span></li>
@@ -596,11 +588,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16"/><path d="M4 9v6M20 9v6"/></svg><span><b>İnce ve şık tasarım</b></span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg><span><b>30–40 cm</b> boyutu stokta</span></li>
             </ul>
+            <div class="product-meta">
+              <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20akvaryum%20ayd%C4%B1nlatma%20bar%C4%B1%20i%C3%A7in%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+            </div>
           </details>
-          <div class="product-meta">
-            <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20akvaryum%20ayd%C4%B1nlatma%20bar%C4%B1%20i%C3%A7in%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
-            <button class="add-btn" aria-label="Ekle"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
       <article class="product-card reveal" data-cat="aydinlatma">
@@ -612,19 +603,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="product-body">
           <h3>İmza Avize</h3>
-          <p>Tankled yaşam tarzı ortamınıza doğallıkla uyum sağlar. Akvaryumdan daha fazlası: aydınlatma ürünleri.</p>
           <details class="detay">
             <summary><span class="ac">Detaylar</span><span class="kapa">Detayları gizle</span></summary>
+            <p>Tankled yaşam tarzı ortamınıza doğallıkla uyum sağlar. Akvaryumdan daha fazlası: aydınlatma ürünleri.</p>
             <ul class="specs">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c4-1 12-1 16 0M5 14c3.5-.8 10.5-.8 14 0"/><path d="M6 10h12l-1 8H7z"/></svg><span><b>Doğal çam ahşap</b> gövde</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l-1.5-1.5M19.5 19.5 18 18"/><circle cx="12" cy="12" r="4"/></svg><span><b>3 renk ışık</b>, dimlenebilir</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M12 6v2M10 12h4"/></svg><span><b>Uzaktan kumandalı</b></span></li>
             </ul>
+            <div class="product-meta">
+              <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20imza%20avize%20i%C3%A7in%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+            </div>
           </details>
-          <div class="product-meta">
-            <a class="price" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20imza%20avize%20i%C3%A7in%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
-            <button class="add-btn" aria-label="Ekle"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          </div>
         </div>
       </article>
     </div>

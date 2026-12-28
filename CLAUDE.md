@@ -52,7 +52,7 @@ Betta Serisi (çam) stokta tükendi (2026-12-25): kartta SOLD OUT mührü + "öz
 assets/ozel/btN/ozel-ahsap-betta-akvaryumu-btN-XX.webp (büyük) ve assets/ozel/btN/k/ (küçük, aynı ad). Kart slaytında 5 Gemini sahnesi (assets/ozel/ahsap-betta-akvaryumu-*.webp).
 Fotoğraflar eğimi düzeltilmiş; yedek: ../yedekler/ozel-betta-bt1-bt13-2026-11-05.zip.
 
-Ana sayfa "En sevilenler" kartları: özellikler <details class="detay"> içinde kapalı gelir, "Detaylar" butonuyla açılır (kullanıcı isteği 2026-12-29).
+Ana sayfa "En sevilenler" kartları: kartta yalnız fotoğraf + başlık + "Detaylar" butonu görünür; tanıtım, stok notu, özellikler ve WhatsApp bağlantısı <details class="detay"> içinde (kullanıcı isteği 2026-12-29).
 
 ### 6. Günlük Instagram blog gönderisi (2026-12-26)
 ../tankled-otomasyon botu her gün 18:00-20:50 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
