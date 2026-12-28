@@ -519,9 +519,10 @@ def hizlandir(yol: Path) -> None:
         if kapak and "fetchpriority" not in e:
             e = e.replace("<img", '<img fetchpriority="high"', 1)
         if k and g and (yol.parent / f"{k.group(1)}-640.webp").exists():
-            boy = "760px" if kapak else "400px"
+            olcu = ("min(860px, 95vw)" if 'class="buyuk"' in e else  # dekorasyon ayrinti penceresi
+                    "(max-width:700px) 60vw, " + ("760px" if kapak else "400px"))
             e = e.replace(k.group(0), f'{k.group(0)} srcset="{k.group(1)}-640.webp 640w, {k.group(1)}.webp {g.group(1)}w" '
-                                      f'sizes="(max-width:700px) 60vw, {boy}"', 1)
+                                      f'sizes="{olcu}"', 1)
         return e
     s = re.sub(r"<img\b[^>]*>", gorsel, s)
     yol.write_text(s, encoding="utf-8")

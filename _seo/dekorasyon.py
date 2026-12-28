@@ -1,7 +1,8 @@
 """Dekorasyon satis sayfasi: mini urun kartlari. Yeni urun icin URUNLER listesine bir kayit ekleyip
 `python3 -B _seo/seo.py` calistirin.
 
-Gorsel: assets/dekorasyon/<anahtar-kelimeli-ad>.webp ve yanina <ad>-640.webp.
+Gorsel: assets/dekorasyon/<anahtar-kelimeli-ad>.webp ve yanina <ad>-640.webp (640px'ten genisse).
+Ek fotograflar "fotolar" alanina yazilir; ayrinti penceresinde kucuk resim olarak cikar.
 Fiyat yazilmaz (kullanici karari): siparis WhatsApp'tan alinir. Satilan urun silinmez: "satildi": True.
 """
 
@@ -10,9 +11,9 @@ from urllib.parse import quote
 import blog
 
 YOL = "akvaryum-dekorasyonu/"
-BASLIK = "Akvaryum Dekorasyonu: Kök, Kütük ve Kayalık | Tankled"
-ACIKLAMA = ("Akvaryum ve teraryum dekorasyon ürünleri: doğal görünümlü plastik kök, kütük ve kayalık, "
-            "istediğiniz ölçüde. "
+BASLIK = "Akvaryum ve Teraryum Dekorasyonu, Dekor Ürünleri | Tankled"
+ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük, kayalık "
+            "ve 4 mm camlı plastik çerçeveli teraryum. "
             "Türkiye'nin 81 iline kargo.")
 KISA = "Dekorasyon"
 
@@ -72,6 +73,31 @@ URUNLER = [
             ("Not", "görseldeki bitki, kum ve taşlar ürüne dahil değildir"),
         ],
     },
+    {
+        "slug": "plastik-cerceveli-teraryum",
+        "ad": "Plastik Çerçeveli Teraryum",
+        "ozet": "4 mm camlı, siyah çerçeveli kapaklı teraryum",
+        "gorsel": "assets/dekorasyon/plastik-cerceveli-teraryum-4mm-cam.webp",
+        "gorsel_g": 1304, "gorsel_y": 794,
+        "gorsel_alt": "Plastik çerçeveli teraryum: 4 mm camlı, siyah çerçeveli iki boy teraryum bitkilerle",
+        "fotolar": [
+            ("assets/dekorasyon/plastik-cerceveli-teraryum-onden.webp", 1318, 816, "Siyah plastik çerçeveli cam teraryum, önden görünüm"),
+            ("assets/dekorasyon/plastik-cerceveli-teraryum-capraz.webp", 1318, 1008, "Plastik çerçeveli cam teraryum, çapraz açı ve cam kapak"),
+            ("assets/dekorasyon/plastik-cerceveli-teraryum-kapakli.webp", 612, 986, "Kapaklı cam teraryum, rafta iki farklı boy"),
+        ],
+        "malzeme": "4 mm cam, plastik çerçeve",
+        "kategori": "Teraryum",
+        "etiket": "Yeni",
+        "aciklama": "İnce siyah çerçevesi ve dört yanı cam gövdesiyle bitkileri öne çıkaran sade bir teraryum. Kapağı nemi içeride "
+                    "tutar, derin tabanı toprak ve drenaj katmanına yer bırakır.",
+        "ozellikler": [
+            ("Cam", "4 mm"),
+            ("Çerçeve", "siyah plastik"),
+            ("Kullanım", "bitkili teraryum"),
+            ("Ölçü", "farklı boylarda; ölçü bilgisi için WhatsApp'tan yazın"),
+            ("Not", "görseldeki bitki, toprak ve taşlar ürüne dahil değildir"),
+        ],
+    },
 ]
 
 SSS = [
@@ -82,7 +108,9 @@ SSS = [
     ("Doğal kök mü, plastik kök mü?",
      "Doğal kök zamanla yumuşar ve suya çay rengi veren tanen salar. Plastik kök çürümez, tanen salmaz ve biçimi değişmez. "
      "Doğal kökün her parçası ise kendine özgüdür; seçim tamamen zevkinize kalmış."),
-    ("Akvaryuma koymadan önce ne yapmalıyım?",
+    ("Plastik çerçeveli teraryumun camı kaç mm?",
+     "Cam kalınlığı 4 mm'dir. Çerçevesi siyah plastiktir ve üstü kapaklıdır."),
+    ("Dekoru akvaryuma koymadan önce ne yapmalıyım?",
      "Yeni bir dekoru akvaryuma koymadan önce deterjan kullanmadan ılık suyla durulayın."),
 ]
 
@@ -117,14 +145,24 @@ CSS = """
   dialog .wa{max-width:340px;font-size:14px;min-height:46px}
   .kapat{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);
     color:var(--green-dark);font-size:22px;line-height:1;cursor:pointer}
+  .coklu .buyuk{object-fit:contain;height:52vh;background:#ece8df}
+  .kucukler{display:flex;gap:8px;padding:12px 24px 0}
+  .kucukler button{flex:0 1 84px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer}
+  .kucukler button[aria-pressed=true]{border-color:var(--green)}
+  .kucukler button:focus-visible{outline:2px solid var(--green-deep);outline-offset:2px}
+  .kucukler img{aspect-ratio:1;object-fit:cover;max-height:none}
   .bilgi{max-width:760px;margin:52px auto 0}
   @media(max-width:560px){.dekor{grid-template-columns:repeat(2,1fr);gap:12px} .mini .ic{padding:12px 11px 13px} .mini h2{font-size:14px}
-    .mini .wa{font-size:12px;padding:9px 6px} dialog .ic{padding:18px 18px 22px} dialog img{max-height:38vh}}
+    .mini .wa{font-size:12px;padding:9px 6px} dialog .ic{padding:18px 18px 22px} dialog img{max-height:38vh}
+    .coklu .buyuk{height:38vh} .kucukler{padding:10px 18px 0}}
 """
 
 JS = """<script>
 document.querySelectorAll('[data-ac]').forEach(d=>d.addEventListener('click',()=>document.getElementById(d.dataset.ac).showModal()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.kapat'))d.close()}));
+document.querySelectorAll('.kucukler button').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.querySelector('img'),g=b.closest('dialog').querySelector('.buyuk');g.removeAttribute('srcset');g.src=k.getAttribute('src');g.alt=k.alt;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 </script>"""
 
 
@@ -132,8 +170,13 @@ def _wa(ad: str) -> str:
     return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {ad} sipariş vermek istiyorum. İstediğim ölçü: ", safe="")
 
 
-def _img(u: dict, tembel: bool) -> str:
-    return (f'<img src="../{u["gorsel"]}" alt="{u["gorsel_alt"]}" width="{u["gorsel_g"]}" height="{u["gorsel_y"]}"'
+def _fotolar(u: dict) -> list:
+    return [(u["gorsel"], u["gorsel_g"], u["gorsel_y"], u["gorsel_alt"])] + u.get("fotolar", [])
+
+
+def _img(foto: tuple, tembel: bool, sinif: str = "") -> str:
+    yol, g, y, alt = foto
+    return (f'<img{sinif and f" class={chr(34)}{sinif}{chr(34)}"} src="../{yol}" alt="{alt}" width="{g}" height="{y}"'
             + (' loading="lazy"' if tembel else "") + " />")
 
 
@@ -141,7 +184,7 @@ def _kart(u: dict, sira: int) -> str:
     rozet = "Satıldı" if u.get("satildi") else u.get("etiket", "")
     rozet = f'<span class="rozet">{rozet}</span>' if rozet else ""
     return f"""      <div class="mini{' satildi' if u.get('satildi') else ''}" id="{u['slug']}">
-        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(u, sira > 3)}{rozet}</button>
+        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
         <div class="ic">
           <h2>{u['ad']}</h2>
           <p>{u['ozet']}</p>
@@ -155,9 +198,13 @@ def _kart(u: dict, sira: int) -> str:
 
 def _pencere(u: dict) -> str:
     ozellik = "".join(f"<li><b>{a}:</b> {b}</li>" for a, b in u["ozellikler"])
-    return f"""    <dialog id="d-{u['slug']}" aria-labelledby="b-{u['slug']}">
+    fotolar = _fotolar(u)
+    kucukler = "" if len(fotolar) == 1 else '\n      <div class="kucukler">' + "".join(
+        f'<button type="button" aria-label="Fotoğraf {i}" aria-pressed="{"true" if i == 1 else "false"}">{_img(f, True)}</button>'
+        for i, f in enumerate(fotolar, 1)) + "</div>"
+    return f"""    <dialog id="d-{u['slug']}"{' class="coklu"' if kucukler else ''} aria-labelledby="b-{u['slug']}">
       <button class="kapat" type="button" aria-label="Kapat">×</button>
-      {_img(u, True)}
+      {_img(fotolar[0], True, "buyuk")}{kucukler}
       <div class="ic">
         <h2 id="b-{u['slug']}">{u['ad']}</h2>
         <p>{u['aciklama']}</p>
@@ -171,8 +218,8 @@ def yapisal(url, marka: str) -> dict:
     """CollectionPage + urun listesi + sik sorulanlar (seo.py yapisal_veri kullanir)."""
     urunler = [{"@type": "ListItem", "position": i, "item": {
         "@type": "Product", "@id": url(f"{YOL}#{u['slug']}"), "url": url(f"{YOL}#{u['slug']}"), "name": u["ad"],
-        "description": u["aciklama"], "image": [url(u["gorsel"])], "material": u["malzeme"],
-        "category": "Akvaryum dekoru", "brand": {"@type": "Brand", "name": marka},
+        "description": u["aciklama"], "image": [url(f[0]) for f in _fotolar(u)], "material": u["malzeme"],
+        "category": u.get("kategori", "Akvaryum dekoru"), "brand": {"@type": "Brand", "name": marka},
         "additionalProperty": [{"@type": "PropertyValue", "name": a, "value": b} for a, b in u["ozellikler"]]}}
         for i, u in enumerate(URUNLER, 1)]
     return {"@context": "https://schema.org", "@graph": [
