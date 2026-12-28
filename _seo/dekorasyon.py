@@ -12,8 +12,8 @@ import blog
 
 YOL = "akvaryum-dekorasyonu/"
 BASLIK = "Akvaryum ve Teraryum Dekorasyonu, Dekor Ürünleri | Tankled"
-ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük, kayalık "
-            "ve 4 mm camlı plastik çerçeveli teraryum. "
+ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük ve kayalık, "
+            "4 mm camlı teraryum, minyatür sera. "
             "Türkiye'nin 81 iline kargo.")
 KISA = "Dekorasyon"
 
@@ -98,6 +98,34 @@ URUNLER = [
             ("Not", "görseldeki bitki, toprak ve taşlar ürüne dahil değildir"),
         ],
     },
+    {
+        "slug": "minyatur-ic-mekan-serasi",
+        "ad": "Minyatür İç Mekân Serası",
+        "ozet": "Küçük bitkiler ve çelikler için masaüstü mini sera",
+        "gorsel": "assets/dekorasyon/minyatur-ic-mekan-serasi-mini-sera.webp",
+        "gorsel_g": 1318, "gorsel_y": 1008,
+        "gorsel_alt": "Minyatür iç mekân serası: pleksiglas panelli, açılır çatı pencereli masaüstü mini sera",
+        "fotolar": [
+            ("assets/dekorasyon/minyatur-sera-bitkili.webp", 1318, 1008, "İçinde saksı bitkileri ve çelikler olan mini sera, pencere kenarında"),
+            ("assets/dekorasyon/minyatur-sera-acilir-cati-penceresi.webp", 758, 978, "Mini seranın destek çubuklu açılır çatı penceresi"),
+            ("assets/dekorasyon/minyatur-sera-ahsap-gorunumlu-taban.webp", 758, 978, "Mini seranın ahşap görünümlü tabanı, yakın plan"),
+        ],
+        "malzeme": "Pleksiglas, ahşap görünümlü taban",
+        "kategori": "Mini sera",
+        "etiket": "Yeni",
+        "sabit_olcu": True,
+        "aciklama": "Pencerenizin önünde küçük bir kış bahçesi. Pleksiglas panelleri gün ışığını içeri alır, çatıdaki küçük pencere "
+                    "aralandığında bitkileriniz nefes alır. Yeni köklenen çelikler ve minik saksılar, ahşap görünümlü tabanın "
+                    "üzerinde kendi köşesini bulur.",
+        "ozellikler": [
+            ("Ölçü", "uzunluk 30 cm, yükseklik 25 cm"),
+            ("Paneller", "pleksiglas"),
+            ("Taban", "ahşap görünümlü"),
+            ("Havalandırma", "destek çubuklu, açılır çatı penceresi"),
+            ("Kullanım", "küçük iç mekân bitkileri ve köklenen çelikler"),
+            ("Not", "görseldeki bitkiler ve saksılar ürüne dahil değildir"),
+        ],
+    },
 ]
 
 SSS = [
@@ -110,6 +138,9 @@ SSS = [
      "Doğal kökün her parçası ise kendine özgüdür; seçim tamamen zevkinize kalmış."),
     ("Plastik çerçeveli teraryumun camı kaç mm?",
      "Cam kalınlığı 4 mm'dir. Çerçevesi siyah plastiktir ve üstü kapaklıdır."),
+    ("Mini sera ne işe yarar?",
+     "Mini sera, küçük iç mekân bitkilerini ve köklenmekte olan çelikleri ışık alan, daha nemli ve korunaklı bir ortamda bir arada tutar. "
+     "İçeride nem fazla biriktiğinde çatı penceresini aralamanız yeterlidir."),
     ("Dekoru akvaryuma koymadan önce ne yapmalıyım?",
      "Yeni bir dekoru akvaryuma koymadan önce deterjan kullanmadan ılık suyla durulayın."),
 ]
@@ -166,8 +197,9 @@ document.querySelectorAll('.kucukler button').forEach(b=>b.addEventListener('cli
 </script>"""
 
 
-def _wa(ad: str) -> str:
-    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {ad} sipariş vermek istiyorum. İstediğim ölçü: ", safe="")
+def _wa(u: dict) -> str:
+    olcu = "" if u.get("sabit_olcu") else " İstediğim ölçü: "
+    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {u['ad']} sipariş vermek istiyorum.{olcu}", safe="")
 
 
 def _fotolar(u: dict) -> list:
@@ -190,7 +222,7 @@ def _kart(u: dict, sira: int) -> str:
           <p>{u['ozet']}</p>
           <div class="alt">
             <button class="detay" type="button" data-ac="d-{u['slug']}">Ayrıntılar</button>
-            <a class="wa" href="{_wa(u['ad'])}" target="_blank" rel="noopener">WhatsApp'tan sipariş</a>
+            <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">WhatsApp'tan sipariş</a>
           </div>
         </div>
       </div>"""
@@ -209,7 +241,7 @@ def _pencere(u: dict) -> str:
         <h2 id="b-{u['slug']}">{u['ad']}</h2>
         <p>{u['aciklama']}</p>
         <ul>{ozellik}</ul>
-        <a class="wa" href="{_wa(u['ad'])}" target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+        <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
       </div>
     </dialog>"""
 
@@ -238,7 +270,7 @@ def uret() -> None:
     <div class="intro">
       <span class="eyebrow">Dekorasyon</span>
       <h1>Akvaryum ve teraryum dekorasyonu</h1>
-      <p>Akvaryumunuza ve teraryumunuza doğal bir görünüm katan dekor ürünleri. Beğendiğiniz ürünün ölçüsünü yazın, siparişinizi WhatsApp'tan alalım.</p>
+      <p>Akvaryumunuza, teraryumunuza ve bitkilerinize doğal bir köşe açan ürünler. Beğendiğinizi seçin, siparişinizi WhatsApp'tan alalım.</p>
     </div>
     <div class="dekor">
 {kartlar}
