@@ -58,6 +58,11 @@ Metinler: ../tankled-otomasyon/icerik/blog_gonderileri.yaml; görseller: ig/blog
 Hikaye (2026-12-28): gönderiden 3–8 dk sonra aynı görsel + aynı alıntı dikey hikaye olur; görseller ig/hikaye/<slug>-<alıntı sırası>.jpg (araclar/hikaye_gorselleri.py yapar, SİLME). Kapatma: HIKAYE_GUNLUK=0.
 Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorselleri, hikaye_gorselleri), ig/'i push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir.
 
+### 7. Dekorasyon satış sayfası (2026-12-28)
+akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → URUNLER; yeni ürün = listeye kayıt + assets/dekorasyon/<ad>.webp ve <ad>-640.webp, sonra seo.py.
+Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor.
+Canlıya YÜKLENMEDİ; kullanıcı onaylayınca hosting'e yükle ve Google'a bildir.
+
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)
 - Atölye: Ostim OSB, 100. Yıl Blv., 06374 Yenimahalle/Ankara (Google profiliyle aynı) · Pzt–Cmt 10:00–16:00, Pazar kapalı · Tel: +90 531 217 2006 · tankledaquarium@gmail.com
 - Betta Serisi (doğal çam ahşap), Özel Betta Serisi (Endonezya ithal ağaç), Nano Serisi. SİTEDE FİYAT YAZILMAZ (kullanıcı kararı 2026-10-28): "Sipariş için WhatsApp'tan ulaşın" denir; yapısal veride de fiyat yok

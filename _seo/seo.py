@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import Path
 
 import blog
+import dekorasyon
 import sayfalar
 
 # ----------------------------------------------------------------- ayarlar
@@ -73,6 +74,12 @@ SAYFALAR = [
     },
 ]
 
+SAYFALAR.append({
+    "dosya": f"{dekorasyon.YOL}index.html", "yol": dekorasyon.YOL, "oncelik": "0.9", "siklik": "weekly",
+    "baslik": dekorasyon.BASLIK, "aciklama": dekorasyon.ACIKLAMA, "tur": "dekorasyon",
+    "kapak": tuple(dekorasyon.URUNLER[0][k] for k in ("gorsel", "gorsel_g", "gorsel_y")),
+    "kirinti": [(dekorasyon.KISA, dekorasyon.YOL)],
+})
 for _s in sayfalar.SAYFALAR:
     SAYFALAR.append({
         "dosya": f"{_s['yol']}index.html", "yol": _s["yol"],
@@ -265,6 +272,8 @@ def yapisal_veri(sayfa: dict) -> list[dict]:
                 {"@type": "FAQPage", "@id": url(sayfa["yol"] + "#sss"), "mainEntity": [
                     {"@type": "Question", "name": s, "acceptedAnswer": {"@type": "Answer", "text": c}}
                     for s, c in blog.sss(y)]}]}
+    elif sayfa.get("tur") == "dekorasyon":
+        ekstra = dekorasyon.yapisal(url, MARKA)
     elif sayfa.get("tur") == "hizmet":
         ekstra = {"@context": "https://schema.org", "@type": "Service", "name": sayfa["sayfa"]["hizmet"],
                   "serviceType": sayfa["sayfa"]["hizmet"], "description": sayfa["aciklama"], "url": url(sayfa["yol"]),
@@ -289,6 +298,8 @@ def blok(sayfa: dict, onek: str) -> str:
     kapak, kapak_g, kapak_y = KAPAK, 1200, 630
     if sayfa.get("tur") == "yazi" and "guncel" in sayfa["yazi"]:
         kapak, kapak_g, kapak_y = (sayfa["yazi"][k] for k in ("gorsel", "gorsel_g", "gorsel_y"))
+    if "kapak" in sayfa:
+        kapak, kapak_g, kapak_y = sayfa["kapak"]
     satirlar = [
         "<!-- SEO -->",
         f'<link rel="canonical" href="{adres}" />',
@@ -387,7 +398,7 @@ def sss_bolumu() -> None:
     yol.write_text(s, encoding="utf-8")
 
 
-ALT_BAGLANTILAR = [("Ana sayfa", ""), ("Mobilyalı Akvaryum", "mobilyali-akvaryum/"), ("Hakkımızda", "hakkimizda/"), ("İletişim", "iletisim/"), ("Galeri", "galeri/"), ("Bitkiler", "bitkiler/"), ("Balıklar", "baliklar/"),
+ALT_BAGLANTILAR = [("Ana sayfa", ""), ("Mobilyalı Akvaryum", "mobilyali-akvaryum/"), ("Dekorasyon", dekorasyon.YOL), ("Hakkımızda", "hakkimizda/"), ("İletişim", "iletisim/"), ("Galeri", "galeri/"), ("Bitkiler", "bitkiler/"), ("Balıklar", "baliklar/"),
                    ("Malzemeler", "malzemeler/"), ("3D Tasarım", "akvaryum-olustur/"), ("Blog", "blog/"), ("Instagram", INSTAGRAM)]
 
 
@@ -519,6 +530,7 @@ def hizlandir(yol: Path) -> None:
 if __name__ == "__main__":
     blog.uret()
     sayfalar.uret()
+    dekorasyon.uret()
     for s in SAYFALAR:
         sayfa_isle(s)
         alt_bilgi(s)
