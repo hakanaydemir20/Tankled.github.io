@@ -10,7 +10,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SimplexNoise } from 'three/addons/math/SimplexNoise.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ---------- Yardımcılar ---------- */
 
@@ -75,6 +75,7 @@ function normalFromCanvas(src, strength = 2) {
 const U = {
   uTime: { value: 0 },
   uWaterTop: { value: 30 },
+  uYari: { value: new THREE.Vector2(1e4, 1e4) }, // camın iç yarı ölçüsü (x, z): yapraklar bunun dışına taşmaz
   uFloor: { value: 0 },
   uCaustic: { value: 0.32 },
   uLightView: { value: new THREE.Vector3(0, 1, 0) },
@@ -96,7 +97,7 @@ float tkCaustic(vec2 p, float t) {
   return clamp(pow(abs(c), 8.0), 0.0, 1.0);
 }`;
 
-// opts: { caustics, sway, translucent, gradient: [c0, c1] }
+// opts: { caustics, sway: true (boya göre) | 'yaprak' (yalnız yaprak ucu), translucent, gradient: [c0, c1] }
 function underwater(mat, opts = {}) {
   const { caustics = true, sway = false, translucent = false, gradient = null } = opts;
   const c0 = gradient ? new THREE.Color(gradient[0]) : null, c1 = gradient ? new THREE.Color(gradient[1]) : null;
@@ -104,10 +105,10 @@ function underwater(mat, opts = {}) {
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     if (gradient) { sh.uniforms.c0 = { value: c0 }; sh.uniforms.c1 = { value: c1 }; }
-    const defs = `${caustics ? '#define TK_CAUSTICS\n' : ''}${sway ? '#define TK_SWAY\n' : ''}${translucent ? '#define TK_TRANSLUCENT\n' : ''}${gradient ? '#define TK_GRADIENT\n' : ''}`;
+    const defs = `${caustics ? '#define TK_CAUSTICS\n' : ''}${sway ? '#define TK_SWAY\n' : ''}${sway === 'yaprak' ? '#define TK_SWAY_YAPRAK\n' : ''}${translucent ? '#define TK_TRANSLUCENT\n' : ''}${gradient ? '#define TK_GRADIENT\n' : ''}`;
     sh.vertexShader = defs + sh.vertexShader
       .replace('#include <common>', `#include <common>
-uniform float uTime; uniform float uFloor; uniform float uSway;
+uniform float uTime; uniform float uFloor; uniform float uSway; uniform vec2 uYari;
 varying vec3 vWPos;
 #ifdef TK_GRADIENT
 attribute vec3 t; varying float vT;
@@ -124,9 +125,15 @@ tkW = instanceMatrix * tkW;
 tkW = modelMatrix * tkW;
 #ifdef TK_SWAY
 float tkH = max(0.0, tkW.y - uFloor);
+#ifdef TK_SWAY_YAPRAK
+float tkS = t.x * t.x * uSway * 160.0;
+#else
 float tkS = tkH * tkH * uSway;
+#endif
 tkW.x += sin(uTime * 1.1 + tkW.x * 0.12 + tkW.z * 0.07) * tkS;
 tkW.z += cos(uTime * 0.9 + tkW.z * 0.15 + tkW.x * 0.05) * tkS * 0.7;
+vec2 tkQ = max(abs(tkW.xz) - (uYari - 2.0), 0.0); // son 2 cm'de yumuşakça cama yaslanır
+tkW.xz -= sign(tkW.xz) * (tkQ - 1.8 * (1.0 - exp(-tkQ / 1.8)));
 #endif
 vWPos = tkW.xyz;
 vec4 mvPosition = viewMatrix * tkW;
@@ -242,6 +249,88 @@ function grainTextures(key) {
   return res;
 }
 
+/* ---------- Hazır 3D modeller ---------- */
+
+// Blender ile üretilen taş, kök, dekor ürünü ve balıklar (kaynak: _kaynak/blender/dekor).
+// Yalnızca sahnede kullanılanlar indirilir. Taş/kök inene kadar (ya da inemezse) aşağıdaki kodla çizilen hali görünür.
+const MODEL_KLASOR = new URL('modeller/sahne/', import.meta.url).href;
+const modelYukleyici = new GLTFLoader();
+const hazirModel = new Map(); // ad -> işlenmiş model | null (yüklenemedi)
+const istekler = new Map();   // ad -> Promise
+function modelYukle(ad) {
+  if (!istekler.has(ad)) {
+    istekler.set(ad, modelYukleyici.loadAsync(`${MODEL_KLASOR}${ad}.glb?v=1`)
+      .then(ad.startsWith('balik-') ? balikModeliIsle : sabitModelIsle)
+      .catch(e => { console.warn(`3D model yüklenemedi (${ad}):`, e); istekler.delete(ad); return null; })
+      .then(m => { hazirModel.set(ad, m); return m; }));
+  }
+  return istekler.get(ad);
+}
+
+// Sıkıştırılmış (tamsayı) köşeleri santimetreye çevirir
+function duzGeometri(mesh) {
+  const g = new THREE.BufferGeometry();
+  for (const [ad, a] of Object.entries(mesh.geometry.attributes)) {
+    const d = new Float32Array(a.count * a.itemSize);
+    for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) d[i * a.itemSize + k] = a.getComponent(i, k);
+    g.setAttribute(ad === 'uv1' ? 'esnek' : ad, new THREE.BufferAttribute(d, a.itemSize));
+  }
+  g.setIndex(mesh.geometry.index);
+  g.applyMatrix4(mesh.matrixWorld);
+  g.computeBoundingBox();
+  g.userData.shared = true;
+  return g;
+}
+
+function sabitModelIsle(gltf) {
+  const parcalar = [];
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const geo = duzGeometri(o), mat = underwater(o.material.clone(), { caustics: true });
+    mat.userData.shared = true;
+    mat.envMapIntensity = 0.9;
+    parcalar.push({ geo, mat, ornek: yuzeyNoktalari(geo, 900, rng(11)), boy: geo.boundingBox.getSize(new THREE.Vector3()) });
+  });
+  return { parcalar };
+}
+
+// Yüzeyden alanla orantılı rastgele noktalar: yosun, epifit bitkiler ve balıkların engelden kaçması için
+function yuzeyNoktalari(geo, adet, r) {
+  const p = geo.attributes.position, ix = geo.index, n = ix.count / 3, birikim = new Float32Array(n);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const ucgen = i => { a.fromBufferAttribute(p, ix.getX(i * 3)); b.fromBufferAttribute(p, ix.getX(i * 3 + 1)); c.fromBufferAttribute(p, ix.getX(i * 3 + 2)); };
+  let t = 0;
+  for (let i = 0; i < n; i++) { ucgen(i); t += b.sub(a).cross(c.sub(a)).length(); birikim[i] = t; }
+  const cikti = [];
+  for (let k = 0; k < adet; k++) {
+    const h = r() * t;
+    let lo = 0, hi = n - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (birikim[m] < h) lo = m + 1; else hi = m; }
+    ucgen(lo);
+    let u = r(), v = r();
+    if (u + v > 1) { u = 1 - u; v = 1 - v; }
+    const nokta = a.clone().addScaledVector(b.clone().sub(a), u).addScaledVector(c.clone().sub(a), v);
+    cikti.push({ p: nokta, n: b.sub(a).cross(c.sub(a)).normalize().clone() });
+  }
+  return cikti;
+}
+
+// Birbirinden en uzak noktaları seçer (ilk nokta: en yüksek olan)
+function uzakNoktalar(liste, adet) {
+  if (!liste.length) return [];
+  const sec = [liste.reduce((m, s) => (s.p.y > m.p.y ? s : m))], uz = liste.map(s => s.p.distanceToSquared(sec[0].p));
+  while (sec.length < Math.min(adet, liste.length)) {
+    let j = 0;
+    uz.forEach((d, i) => { if (d > uz[j]) j = i; });
+    sec.push(liste[j]);
+    liste.forEach((s, i) => { uz[i] = Math.min(uz[i], s.p.distanceToSquared(liste[j].p)); });
+  }
+  return sec;
+}
+
+const modelAdi = def => `${def.tur === 'dekor' ? 'dekor' : def.tur}-${def.id.replace(/^dekor-/, '')}`;
+
 /* ---------- Taş ve kökler ---------- */
 
 // Akvaryumcularda satılan taş ve kök türleri. "not": suya etkisi (satıcı ve hobi bilgisine göre genel davranış)
@@ -272,6 +361,19 @@ export const HARDSCAPE = [
     aciklama: 'Çok koyu, sert, ağır ve kıvrımlı kök; uzun ömürlü.', not: 'Az tanen salar; hemen batar.' },
   { id: 'manzanita', tur: 'odun', ad: 'Manzanita dalı', renk: '#7a4533',
     aciklama: 'Kızıl kabuklu, pürüzsüz ve ağaç gibi dallanan dal.', not: 'İlk haftalarda yüzebilir; tanen salımı azdır.' },
+  // Tankled dekorasyon ürünleri (akvaryum-dekorasyonu/ sayfasındaki kartlar). urun: karttaki bağlantı
+  { id: 'dekor-kutuk', tur: 'dekor', ad: 'Orman Sığınağı', alt: 'Doğal görünümlü kütük', renk: '#8a4a2a', urun: 'dogal-gorunumlu-plastik-kutuk',
+    aciklama: 'İçi oyuk, pencereli kütük; balıklara saklanma yeri olur.' },
+  { id: 'dekor-kayalik', tur: 'dekor', ad: 'Gizli Mağara', alt: 'Doğal görünümlü kayalık', renk: '#4c5257', urun: 'dogal-gorunumlu-plastik-kayalik',
+    aciklama: 'Katmanlı kayalardan oluşan, altından geçilebilen mağara.' },
+  { id: 'dekor-kok', tur: 'dekor', ad: 'Orman Geçidi', alt: 'Doğal görünümlü kök', renk: '#7a5a3c', urun: 'dogal-gorunumlu-plastik-kok',
+    aciklama: 'Kemer biçiminde kök; balıklar altından yüzerek geçer.' },
+  { id: 'dekor-totem', tur: 'dekor', ad: 'Kadim Totem', alt: 'Doğal görünümlü kök totem', renk: '#b39468', urun: 'dogal-gorunumlu-kok-totem',
+    aciklama: 'Yukarı doğru daralan, delikli kök kulesi.' },
+  { id: 'dekor-agac', tur: 'dekor', ad: 'Bilge Ağaç', alt: 'Doğal görünümlü ağaç', renk: '#4c2814', urun: 'dogal-gorunumlu-plastik-agac',
+    aciklama: 'Kalın gövdeli, dalları yukarı açılan yaşlı ağaç.' },
+  { id: 'dekor-kayalar', tur: 'dekor', ad: 'Sisli Doruklar', alt: 'Doğal görünümlü kayalar', renk: '#5a656e', urun: 'dogal-gorunumlu-plastik-kayalar',
+    aciklama: 'Farklı boyda sivri kayalardan dağ silueti.' },
 ];
 
 const simplex = new SimplexNoise({ random: rng(4242) });
@@ -467,26 +569,27 @@ function buildWood(stil, I, r, color) {
 
 /* ---------- Bitki modelleri ---------- */
 
-// tip: rozet | serit | govde | hali | yosun | yuzen | top
+// tip: rozet | serit | govde | hali | yosun | yuzen | top · bicim: yaprak şekli · sapO: yaprak sapının oranı
+// damar: tuysu | paralel | ag · tuy: ince parçalı yaprağın saydamlık dokusu
 // taban: 'tas' | 'kutuk' → epifit bitkiler taş ya da kütük üzerinde; akvaryumda taş/kök varsa onların üzerine tutturulur
 const BITKI_3D = {
-  'anubias-nana':        { tip: 'rozet', adet: 9, boy: [4, 7], en: 0.55, egim: [35, 70], renk: '#2f5a2c', uc: '#3f7036', taban: 'tas' },
-  'anubias-barteri':     { tip: 'rozet', adet: 9, boy: [10, 16], en: 0.5, egim: [25, 60], renk: '#2f5a2c', uc: '#3f7036', taban: 'tas' },
-  'anubias-coffeefolia': { tip: 'rozet', adet: 9, boy: [8, 12], en: 0.5, egim: [30, 60], renk: '#34552c', uc: '#7a4a2b', taban: 'tas' },
-  'java-egreltisi':      { tip: 'rozet', adet: 11, boy: [12, 20], en: 0.17, egim: [10, 40], renk: '#3a6630', uc: '#5b8a3f', taban: 'kutuk' },
-  'bolbitis':            { tip: 'rozet', adet: 10, boy: [10, 16], en: 0.32, egim: [20, 55], renk: '#23462a', uc: '#2f5a33', taban: 'kutuk' },
+  'anubias-nana':        { tip: 'rozet', adet: 9, boy: [4, 7], en: 0.55, egim: [35, 70], renk: '#2f5a2c', uc: '#3f7036', taban: 'tas', bicim: 'oval', sapO: 0.3, parlak: 0.32 },
+  'anubias-barteri':     { tip: 'rozet', adet: 9, boy: [10, 16], en: 0.5, egim: [25, 60], renk: '#2f5a2c', uc: '#3f7036', taban: 'tas', bicim: 'kalp', sapO: 0.4, parlak: 0.32 },
+  'anubias-coffeefolia': { tip: 'rozet', adet: 9, boy: [8, 12], en: 0.5, egim: [30, 60], renk: '#34552c', uc: '#7a4a2b', taban: 'tas', bicim: 'oval', sapO: 0.32, dalga: 0.035, dalgaSik: 6, parlak: 0.32 },
+  'java-egreltisi':      { tip: 'rozet', adet: 11, boy: [12, 20], en: 0.17, egim: [10, 40], renk: '#3a6630', uc: '#5b8a3f', taban: 'kutuk', bicim: 'mizrak', sapO: 0.1, damar: 'ag', dalga: 0.018 },
+  'bolbitis':            { tip: 'rozet', adet: 10, boy: [10, 16], en: 0.32, egim: [20, 55], renk: '#23462a', uc: '#2f5a33', taban: 'kutuk', bicim: 'tam', tuy: 'egrelti', sapO: 0.2 },
   'java-yosunu':         { tip: 'yosun', boy: [3, 5], renk: '#3e6b2e', uc: '#5a8a3a', taban: 'kutuk' },
   'christmas-yosunu':    { tip: 'yosun', boy: [3, 5], renk: '#355f2a', uc: '#4f8036', taban: 'kutuk' },
-  'cryptocoryne-wendtii':{ tip: 'rozet', adet: 12, boy: [7, 11], en: 0.3, egim: [20, 55], renk: '#55572c', uc: '#7a4a2a', dalga: true },
-  'bucephalandra':       { tip: 'rozet', adet: 10, boy: [3, 5], en: 0.4, egim: [30, 65], renk: '#34493a', uc: '#6b3f52', taban: 'tas' },
-  'amazon-kilicotu':     { tip: 'rozet', adet: 14, boy: [20, 34], en: 0.22, egim: [15, 50], renk: '#3f7a36', uc: '#5a9446' },
+  'cryptocoryne-wendtii':{ tip: 'rozet', adet: 12, boy: [7, 11], en: 0.3, egim: [20, 55], renk: '#55572c', uc: '#7a4a2a', dalga: true, sapO: 0.28, dalgaSik: 6 },
+  'bucephalandra':       { tip: 'rozet', adet: 10, boy: [3, 5], en: 0.4, egim: [30, 65], renk: '#34493a', uc: '#6b3f52', taban: 'tas', bicim: 'oval', sapO: 0.18, dalga: 0.02, parlak: 0.28 },
+  'amazon-kilicotu':     { tip: 'rozet', adet: 14, boy: [20, 34], en: 0.22, egim: [15, 50], renk: '#3f7a36', uc: '#5a9446', sapO: 0.34, damar: 'paralel' },
   'vallisneria':         { tip: 'serit', adet: 12, boy: [30, 55], en: 1.0, renk: '#4f8a3a', uc: '#76a84e' },
   'aponogeton':          { tip: 'serit', adet: 9, boy: [25, 42], en: 1.6, dalga: true, renk: '#4f873a', uc: '#79a652' },
-  'limnophila-sessiliflora': { tip: 'govde', sap: 6, boy: [28, 40], ara: 1.1, yaprak: 8, yBoy: 2.2, yEn: 0.09, renk: '#6fa243', uc: '#8cc04f' },
-  'hygrophila-polysperma':   { tip: 'govde', sap: 5, boy: [25, 35], ara: 1.4, yaprak: 2, yBoy: 2.6, yEn: 0.42, renk: '#5f8f3d', uc: '#8aa84a' },
-  'hygrophila-difformis':    { tip: 'govde', sap: 5, boy: [20, 30], ara: 1.6, yaprak: 2, yBoy: 3.2, yEn: 0.55, renk: '#6c9d44', uc: '#86b451' },
-  'egeria-densa':            { tip: 'govde', sap: 6, boy: [30, 50], ara: 0.7, yaprak: 4, yBoy: 1.8, yEn: 0.2, renk: '#447d36', uc: '#5f9c43' },
-  'hornwort':                { tip: 'govde', sap: 5, boy: [30, 50], ara: 1.0, yaprak: 8, yBoy: 2.0, yEn: 0.06, renk: '#355f2c', uc: '#4c7c37' },
+  'limnophila-sessiliflora': { tip: 'govde', sap: 6, boy: [28, 40], ara: 1.1, yaprak: 8, yBoy: 2.2, yEn: 0.09, renk: '#6fa243', uc: '#8cc04f', tuy: 'tuy', tuyEn: 0.95 },
+  'hygrophila-polysperma':   { tip: 'govde', sap: 5, boy: [25, 35], ara: 1.4, yaprak: 2, yBoy: 2.6, yEn: 0.42, renk: '#5f8f3d', uc: '#8aa84a', bicim: 'mizrak' },
+  'hygrophila-difformis':    { tip: 'govde', sap: 5, boy: [20, 30], ara: 1.6, yaprak: 2, yBoy: 3.2, yEn: 0.55, renk: '#6c9d44', uc: '#86b451', tuy: 'egrelti', tuyEn: 0.8 },
+  'egeria-densa':            { tip: 'govde', sap: 6, boy: [30, 50], ara: 0.7, yaprak: 4, yBoy: 1.8, yEn: 0.2, renk: '#447d36', uc: '#5f9c43', bicim: 'serit', kivrim: 1.6 },
+  'hornwort':                { tip: 'govde', sap: 5, boy: [30, 50], ara: 1.0, yaprak: 8, yBoy: 2.0, yEn: 0.06, renk: '#355f2c', uc: '#4c7c37', tuy: 'tuy', tuyEn: 0.55 },
   'salvinia':            { tip: 'yuzen', yaprak: 22, yBoy: 0.9, yuvarlak: 0.75, renk: '#6f9c3f', uc: '#86b24c' },
   'limnobium':           { tip: 'yuzen', yaprak: 10, yBoy: 1.6, yuvarlak: 1, kok: true, renk: '#4f8a3a', uc: '#5f9c43' },
   'marimo':              { tip: 'top', boy: [2, 3], renk: '#3a7430' },
@@ -496,18 +599,18 @@ const BITKI_3D = {
   'utricularia-graminifolia': { tip: 'hali', yBoy: 1.2, yuvarlak: 0.12, yukseklik: 2.2, renk: '#6cbf4a', uc: '#8bd765' },
   'riccia':              { tip: 'yosun', boy: [2, 3.5], renk: '#7ec84c', uc: '#9ade64', taban: 'tas' },
   'cuce-saz':            { tip: 'serit', adet: 45, boy: [3, 6], en: 0.12, yayilim: 2.2, renk: '#5aa33e', uc: '#86c45a' },
-  'staurogyne-repens':   { tip: 'govde', sap: 7, boy: [4, 6], ara: 0.6, yaprak: 2, yBoy: 1.5, yEn: 0.4, yayilim: 2.5, renk: '#4f9a3a', uc: '#6db64b' },
-  'pogostemon-helferi':  { tip: 'rozet', adet: 16, boy: [3, 5], en: 0.2, egim: [55, 85], renk: '#5d8f36', uc: '#79aa45', dalga: true },
-  'hydrocotyle-tripartita': { tip: 'hali', yBoy: 0.55, yuvarlak: 1, yukseklik: 3, renk: '#5fae40', uc: '#7ac650' },
+  'staurogyne-repens':   { tip: 'govde', sap: 7, boy: [4, 6], ara: 0.6, yaprak: 2, yBoy: 1.5, yEn: 0.4, yayilim: 2.5, renk: '#4f9a3a', uc: '#6db64b', bicim: 'mizrak' },
+  'pogostemon-helferi':  { tip: 'rozet', adet: 16, boy: [3, 5], en: 0.2, egim: [55, 85], renk: '#5d8f36', uc: '#79aa45', dalga: true, bicim: 'serit', dalgaSik: 7 },
+  'hydrocotyle-tripartita': { tip: 'hali', yBoy: 0.55, yuvarlak: 1, yukseklik: 3, renk: '#5fae40', uc: '#7ac650', lob: 3 },
   'hemianthus-micranthemoides': { tip: 'govde', sap: 8, boy: [15, 25], ara: 0.6, yaprak: 3, yBoy: 0.7, yEn: 0.45, renk: '#6cb143', uc: '#8ccc58' },
-  'rotala-rotundifolia': { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.9, yaprak: 2, yBoy: 1.3, yEn: 0.35, renk: '#6f9d45', uc: '#d9707a' },
-  'rotala-hra':          { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.9, yaprak: 2, yBoy: 1.3, yEn: 0.35, renk: '#b86a3a', uc: '#e0553b' },
-  'rotala-wallichii':    { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.8, yaprak: 8, yBoy: 1.3, yEn: 0.06, renk: '#a0606b', uc: '#e46a8a' },
-  'ludwigia-repens':     { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.4, yaprak: 2, yBoy: 2.2, yEn: 0.55, renk: '#7d3b32', uc: '#b0463b' },
-  'ludwigia-palustris':  { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.4, yaprak: 2, yBoy: 2.0, yEn: 0.5, renk: '#6e7a3a', uc: '#b04a3b' },
-  'alternanthera-mini':  { tip: 'govde', sap: 6, boy: [6, 10], ara: 0.7, yaprak: 2, yBoy: 1.5, yEn: 0.4, renk: '#6f2233', uc: '#9b2e45' },
-  'bacopa-caroliniana':  { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.3, yaprak: 2, yBoy: 2.0, yEn: 0.5, renk: '#6f9a4a', uc: '#b07a4a' },
-  'cabomba':             { tip: 'govde', sap: 6, boy: [28, 40], ara: 1.1, yaprak: 10, yBoy: 2.0, yEn: 0.05, renk: '#72a646', uc: '#8cc056' },
+  'rotala-rotundifolia': { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.9, yaprak: 2, yBoy: 1.3, yEn: 0.35, renk: '#6f9d45', uc: '#d9707a', bicim: 'oval' },
+  'rotala-hra':          { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.9, yaprak: 2, yBoy: 1.3, yEn: 0.35, renk: '#b86a3a', uc: '#e0553b', bicim: 'mizrak' },
+  'rotala-wallichii':    { tip: 'govde', sap: 7, boy: [22, 32], ara: 0.8, yaprak: 8, yBoy: 1.3, yEn: 0.06, renk: '#a0606b', uc: '#e46a8a', tuy: 'tuy', tuyEn: 0.4 },
+  'ludwigia-repens':     { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.4, yaprak: 2, yBoy: 2.2, yEn: 0.55, renk: '#7d3b32', uc: '#b0463b', bicim: 'mizrak' },
+  'ludwigia-palustris':  { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.4, yaprak: 2, yBoy: 2.0, yEn: 0.5, renk: '#6e7a3a', uc: '#b04a3b', bicim: 'mizrak' },
+  'alternanthera-mini':  { tip: 'govde', sap: 6, boy: [6, 10], ara: 0.7, yaprak: 2, yBoy: 1.5, yEn: 0.4, renk: '#6f2233', uc: '#9b2e45', bicim: 'mizrak', dalga: true },
+  'bacopa-caroliniana':  { tip: 'govde', sap: 5, boy: [22, 32], ara: 1.3, yaprak: 2, yBoy: 2.0, yEn: 0.5, renk: '#6f9a4a', uc: '#b07a4a', bicim: 'kasik', kalin: 0.2 },
+  'cabomba':             { tip: 'govde', sap: 6, boy: [28, 40], ara: 1.1, yaprak: 10, yBoy: 2.0, yEn: 0.05, renk: '#72a646', uc: '#8cc056', tuy: 'tuy', tuyEn: 1.05 },
 };
 
 // Yerleşim bilgisinden (ör. "Orta / arka") akvaryumdaki derinlik aralığını çıkarır: 0 = ön cam, 1 = arka cam
@@ -521,72 +624,173 @@ function zone(yerlesim) {
   return { z: [Math.min(...parts.map(p => bands[p][0])), Math.max(...parts.map(p => bands[p][1]))] };
 }
 
-// Yaprak damar dokusu (gri tonlu; bitki rengiyle çarpılır)
-let leafTex = null;
-function leafTexture() {
-  if (leafTex) return leafTex;
-  leafTex = canvasTexture(128, 256, (x, w, h) => {
-    const g = x.createLinearGradient(0, 0, w, 0);
-    g.addColorStop(0, '#9c9c9c'); g.addColorStop(0.2, '#dcdcdc'); g.addColorStop(0.5, '#f2f2f2'); g.addColorStop(0.8, '#dcdcdc'); g.addColorStop(1, '#9c9c9c');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 3;
-    x.beginPath(); x.moveTo(w / 2, h); x.lineTo(w / 2, 0); x.stroke();
-    x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.3;
-    for (let y = h - 14; y > 10; y -= 17) {
-      for (const s of [-1, 1]) {
-        x.beginPath(); x.moveTo(w / 2, y);
-        x.quadraticCurveTo(w / 2 + s * w * 0.25, y - 10, w / 2 + s * w * 0.48, y - 30); x.stroke();
-      }
+// Yaprak damar dokusu (açık gri; bitki rengiyle çarpılır) + aynı damarlardan kabartma.
+// tur: tuysu (anubias, kripto) | paralel (kılıç otu, vallisneria) | ag (java eğreltisi)
+const damarBellek = new Map();
+function damarDokusu(tur) {
+  if (damarBellek.has(tur)) return damarBellek.get(tur);
+  const w = 128, h = 256, r = rng(9), yuk = document.createElement('canvas');
+  yuk.width = w; yuk.height = h;
+  const y = yuk.getContext('2d');
+  y.fillStyle = '#707070'; y.fillRect(0, 0, w, h);
+  const map = canvasTexture(w, h, x => {
+    x.fillStyle = '#c4cbb8'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) {   // hücre öbekleri: açık ve koyu lekeler
+      const px = r() * w, py = r() * h, rad = 8 + r() * 26, g = x.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, r() > 0.5 ? 'rgba(236,240,205,.22)' : 'rgba(70,84,60,.2)'); g.addColorStop(1, 'rgba(120,130,110,0)');
+      x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2);
     }
-    const r = rng(9);
-    for (let i = 0; i < 700; i++) { x.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '0,0,0'},.06)`; x.fillRect(r() * w, r() * h, 2, 2); }
+    for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(${r() > 0.5 ? '255,255,235' : '30,40,25'},.07)`; x.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    const damar = (yol, kalin, guc) => {
+      x.strokeStyle = `rgba(250,250,214,${guc})`; x.lineWidth = kalin; x.beginPath(); yol(x); x.stroke();
+      y.strokeStyle = `rgba(220,220,220,${Math.min(1, guc * 1.3)})`; y.lineWidth = kalin * 1.4; y.beginPath(); yol(y); y.stroke();
+    };
+    if (tur === 'paralel') {
+      for (let k = -4; k <= 4; k++) damar(c => { for (let i = 0; i <= 24; i++) { const t = i / 24; c.lineTo(w / 2 + k * w * 0.115 * Math.pow(Math.sin(Math.PI * clamp(t, 0.02, 0.98)), 0.5), h * (1 - t)); } }, k ? 1.4 : 3.4, k ? 0.45 : 0.85);
+      for (let i = 0; i < 40; i++) { const yy = h * i / 40; damar(c => { c.moveTo(w * 0.05, yy - 5); c.lineTo(w * 0.5, yy + 5); c.lineTo(w * 0.95, yy - 5); }, 0.8, 0.16); }
+    } else if (tur === 'ag') {
+      for (let i = 0; i < 26; i++) for (const s of [-1, 1]) { const yy = h * i / 24 + r() * 6; damar(c => { c.moveTo(w / 2, yy); c.bezierCurveTo(w / 2 + s * w * 0.15, yy - 14, w / 2 + s * w * 0.3, yy + 6 * r(), w / 2 + s * w * 0.5, yy - 16 - r() * 10); }, 1.1, 0.34); }
+      for (const s of [-1, 1]) for (let k = 1; k <= 4; k++) damar(c => { for (let i = 0; i <= 30; i++) c.lineTo(w / 2 + s * w * 0.11 * k + Math.sin(i * 1.7 + k * 2) * 3, h * i / 30); }, 0.9, 0.24);
+      damar(c => { c.moveTo(w / 2, h); c.lineTo(w / 2, 0); }, 4.5, 0.55);
+    } else {
+      for (let i = 0; i < 13; i++) for (const s of [-1, 1]) { const yy = h * (1 - i / 13) - 4; damar(c => { c.moveTo(w / 2, yy); c.quadraticCurveTo(w / 2 + s * w * 0.26, yy - 10, w / 2 + s * w * 0.5, yy - 38); }, 1.5, 0.42); }
+      for (let i = 0; i < 26; i++) for (const s of [-1, 1]) { const yy = h * (1 - i / 26); damar(c => { c.moveTo(w / 2, yy); c.quadraticCurveTo(w / 2 + s * w * 0.26, yy - 8, w / 2 + s * w * 0.5, yy - 34); }, 0.7, 0.2); }
+      damar(c => { c.moveTo(w / 2, h); c.lineTo(w / 2, 0); }, 3.6, 0.9);
+    }
+    const g = x.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, 'rgba(30,40,25,.42)'); g.addColorStop(0.14, 'rgba(30,40,25,0)'); g.addColorStop(0.86, 'rgba(30,40,25,0)'); g.addColorStop(1, 'rgba(30,40,25,.42)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
   }, { repeat: false });
-  return leafTex;
+  const res = { map, normal: normalFromCanvas(yuk, 1.5) };
+  damarBellek.set(tur, res);
+  return res;
 }
 
-// Yaprak geometrisi: taban (0,0,0), uç +y yönünde; kıvrım +z yönüne
+// Saydamlık dokusu: ince parçalı yapraklar. tur: tuy (limnophila, cabomba) | egrelti (bolbitis) | yosun | kok
+const tuyBellek = new Map();
+function tuyDokusu(tur) {
+  if (tuyBellek.has(tur)) return tuyBellek.get(tur);
+  const t = canvasTexture(128, 256, (x, w, h) => {
+    const r = rng(hashStr(tur));
+    x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = x.fillStyle = '#fff'; x.lineCap = 'round';
+    const cizgi = (kalin, ...n) => { x.lineWidth = kalin; x.beginPath(); x.moveTo(n[0], n[1]); x.quadraticCurveTo(n[2], n[3], n[4], n[5]); x.stroke(); };
+    cizgi(tur === 'egrelti' ? 9 : 7, w / 2, h, w / 2 + 3, h / 2, w / 2, 8);
+    if (tur === 'tuy' || tur === 'kok') {
+      const n = tur === 'kok' ? 22 : 11;
+      for (let i = 0; i < n; i++) for (const s of [-1, 1]) {
+        const k = (i + 0.6) / n, yy = h * (1 - k * 0.92), b = w * 0.47 * Math.pow(Math.sin(Math.PI * (0.12 + 0.8 * k)), 0.6) * (0.85 + r() * 0.25), e = tur === 'kok' ? 0.25 : 0.75;
+        cizgi(tur === 'kok' ? 3 : 5.5, w / 2, yy, w / 2 + s * b * 0.5, yy - b * e * 0.3, w / 2 + s * b, yy - b * e);
+        if (tur === 'tuy') { cizgi(4.5, w / 2 + s * b * 0.45, yy - b * 0.22, w / 2 + s * b * 0.6, yy - b * 0.6, w / 2 + s * b * 0.62, yy - b * 0.95); cizgi(4, w / 2 + s * b * 0.55, yy - b * 0.3, w / 2 + s * b * 0.8, yy - b * 0.22, w / 2 + s * b * 0.98, yy - b * 0.3); }
+      }
+    } else if (tur === 'egrelti') {
+      for (let i = 0; i < 8; i++) for (const s of [-1, 1]) {
+        const k = (i + 0.7) / 8.4, yy = h * (1 - k * 0.93), b = w * 0.47 * Math.pow(Math.sin(Math.PI * (0.2 + 0.72 * k)), 0.8);
+        x.save(); x.translate(w / 2, yy); x.rotate(s * (0.95 - k * 0.25)); x.beginPath(); x.moveTo(0, 6);
+        x.bezierCurveTo(s * 5 - 13, -b * 0.4, -9, -b * 0.95, 0, -b * 1.1); x.bezierCurveTo(9, -b * 0.95, s * 5 + 13, -b * 0.4, 0, 6); x.fill(); x.restore();
+      }
+      x.beginPath(); x.ellipse(w / 2, 22, 10, 22, 0, 0, 7); x.fill();
+    } else {
+      const dal = (px, py, aci, boy, kalin, kat) => {
+        for (let i = 0; i <= 9; i++) {
+          const k = i / 9, qx = px + Math.sin(aci) * boy * k, qy = py - Math.cos(aci) * boy * k;
+          for (const s of [-1, 1]) { x.save(); x.translate(qx, qy); x.rotate(aci + s * (0.7 + r() * 0.3)); x.beginPath(); x.ellipse(0, -kalin * 1.5, kalin * 0.8, kalin * 1.9 * (1.1 - k * 0.5), 0, 0, 7); x.fill(); x.restore(); }
+          if (kat && i > 0 && i < 9) dal(qx, qy, aci + (i % 2 ? 1 : -1) * (0.85 + r() * 0.3), boy * (0.42 - k * 0.22), kalin * 0.8, kat - 1);
+        }
+      };
+      dal(w / 2, h - 2, 0, h - 16, 5, 1);
+    }
+  }, { repeat: false, srgb: false });
+  tuyBellek.set(tur, t);
+  return t;
+}
+
+// Yaprak enine biçimleri: t = 0 taban, 1 uç
+const _sin = t => Math.max(0, Math.sin(Math.PI * clamp(t, 0, 1)));
+const BICIM = {
+  oval: t => Math.pow(_sin(Math.pow(t, 0.85)), 0.8),
+  kalp: t => Math.min(1, Math.sqrt(t * 7)) * Math.pow(Math.max(0, 1 - Math.pow(t, 2.1)), 0.85),
+  mizrak: t => Math.pow(_sin(Math.pow(t, 0.62)), 0.95),
+  serit: t => Math.min(1, 0.5 + t * 5) * Math.pow(Math.max(0, 1 - Math.pow(t, 3)), 0.6),
+  kasik: t => Math.pow(_sin(Math.pow(t, 1.4)), 0.75),
+  tam: () => 1, // biçimini saydamlık dokusundan alanlar
+};
+
+// Yaprak: tabanı (0,0,0), boyu 1, uca doğru dışa (+z) kıvrılır. sap: yaprak sapının oranı
 const leafCache = new Map();
-function leafGeometry(width, curl = 0.25, wave = false) {
-  const key = `${width.toFixed(3)}|${curl}|${wave}`;
+function leafGeometry(o) {
+  const key = JSON.stringify(o);
   if (leafCache.has(key)) return leafCache.get(key);
-  const w = width / 2;
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.bezierCurveTo(w * 1.2, 0.25, w * 1.1, 0.75, 0, 1);
-  shape.bezierCurveTo(-w * 1.1, 0.75, -w * 1.2, 0.25, 0, 0);
-  const geo = new THREE.ShapeGeometry(shape, 10);
-  const pos = geo.attributes.position, uv = geo.attributes.uv;
-  const t = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i), x = pos.getX(i);
-    // kıvrım + orta damar boyunca hafif V + kenar dalgası
-    pos.setZ(i, curl * y * y + Math.abs(x) * 0.25 + (wave ? Math.sin(y * 22 + x * 3) * 0.035 * Math.abs(x / (w || 1)) : 0));
-    uv.setXY(i, x / (width || 1) + 0.5, y);
-    t[i * 3] = t[i * 3 + 1] = t[i * 3 + 2] = y;
+  const { en, bicim = 'oval', sap = 0, kivrim = 0.35, v = 0.25, dalga = 0, sik = 4, burgu = 0, nx = 4, ny = 9 } = o;
+  const P = [], uv = [], T = [], ix = [];
+  let y = 0, z = 0;
+  for (let i = 0; i <= ny; i++) {
+    const t = i / ny, aci = kivrim * 1.7 * Math.pow(t, 1.4), ca = Math.cos(aci), sa = Math.sin(aci);
+    if (i) { y += ca / ny; z += sa / ny; }
+    const b = sap ? Math.max(0, (t - sap) / (1 - sap)) : t;
+    const w = sap && t <= sap ? 0.011 : Math.max(b < 0.5 ? 0.011 : 0.0015, BICIM[bicim](b) * en / 2);
+    for (let j = 0; j <= nx; j++) {
+      const u = j / nx * 2 - 1, x = u * w, d = b * sik * Math.PI * 2;
+      const kat = -Math.abs(x) * v + (Math.sin(d + u) * dalga * u * u) * Math.min(1, b * 4) * (1 - b * 0.4);
+      const bt = burgu * t;
+      P.push(x * Math.cos(bt), y - sa * kat, z + ca * kat + x * Math.sin(bt));
+      uv.push(sap && t <= sap ? 0.5 : (u * 0.97) / 2 + 0.5, sap && t <= sap ? 0.02 : b);
+      T.push(t, t, t);
+    }
   }
-  geo.setAttribute('t', new THREE.BufferAttribute(t, 3));
+  for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) { const a = i * (nx + 1) + j, c = a + nx + 1; ix.push(a, a + 1, c, a + 1, c + 1, c); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setAttribute('t', new THREE.Float32BufferAttribute(T, 3));
+  geo.setIndex(ix);
   geo.computeVertexNormals();
   geo.userData.shared = true;
   leafCache.set(key, geo);
   return geo;
 }
 
-function leafMaterial(base, tip, { sway = true, textured = true } = {}) {
-  const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.5, metalness: 0, map: textured ? leafTexture() : null });
+// Küçük yuvarlak yaprak (halı bitkileri, yüzen bitkiler): hafif çanak, istenirse loblu
+function diskGeo({ yuvarlak = 1, canak = 0.18, lob = 0, dilim = 10 } = {}) {
+  const P = [0, 0.5, 0], ix = [];
+  for (const [h, q] of [[1, 0.6], [2, 1]]) for (let i = 0; i < dilim; i++) {
+    const a = i / dilim * Math.PI * 2, k = q * 0.5 * (lob ? 1 - 0.22 * Math.pow(Math.abs(Math.cos(a * lob / 2)), 6) : 1);
+    P.push(Math.sin(a) * k * yuvarlak, 0.5 - Math.cos(a) * k, -canak * q * q * 0.5);
+    const c = 1 + (h - 1) * dilim + i, d = 1 + (h - 1) * dilim + (i + 1) % dilim;
+    if (h === 1) ix.push(0, c, d); else ix.push(c - dilim, c, d, c - dilim, d, d - dilim);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(P.flatMap((_, i) => (i % 3 ? [] : [P[i] / yuvarlak + 0.5, P[i + 1]])), 2));
+  geo.setAttribute('t', new THREE.Float32BufferAttribute(new Array(P.length).fill(0.6), 3));
+  geo.setIndex(ix);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function leafMaterial(base, tip, { sway = true, damar = 'tuysu', tuy = null, parlak = 0.45 } = {}) {
+  const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: parlak, metalness: 0 });
+  if (tuy) { m.alphaMap = tuyDokusu(tuy); m.alphaTest = 0.32; m.alphaToCoverage = true; } else if (damar) {
+    const d = damarDokusu(damar);
+    m.map = d.map; m.normalMap = d.normal; m.normalScale.set(0.55, 0.55);
+    m.color.setScalar(1.3); // damar dokusunun kararttığı kadar aç
+  }
   return underwater(m, { caustics: true, sway, translucent: true, gradient: [base, tip] });
 }
 
-// Aynı geometriyi çok sayıda kopyalamak için InstancedMesh üretir
-function instanced(geo, mat, mats, colorJitter = 0.12, r = Math.random) {
+// Aynı geometriyi çok sayıda kopyalamak için InstancedMesh üretir. renkler: kopya başına THREE.Color (yoksa hafif ton farkı)
+function instanced(geo, mat, mats, colorJitter = 0.12, r = Math.random, renkler = null) {
   const mesh = new THREE.InstancedMesh(geo, mat, mats.length);
   const col = new THREE.Color();
   mats.forEach((m, i) => {
     mesh.setMatrixAt(i, m);
     const k = 1 - colorJitter / 2 + r() * colorJitter;
-    mesh.setColorAt(i, col.setRGB(k, k, k));
+    if (renkler) col.copy(renkler[i]).multiplyScalar(k);
+    else col.setRGB(k * (1 + (r() - 0.5) * colorJitter * 0.7), k, k * (1 - r() * colorJitter * 0.5));
+    mesh.setColorAt(i, col);
   });
   mesh.instanceMatrix.needsUpdate = true;
-  mesh.castShadow = true;
+  mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }
 
@@ -594,133 +798,205 @@ const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector
 function mat4(x, y, z, rx, ry, rz, sx, sy = sx, sz = sx) {
   return new THREE.Matrix4().compose(_v.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz));
 }
+// Yaprağı n yönüne dik çıkacak şekilde yerleştirir (yosun, marimo)
+const _y = new THREE.Vector3(0, 1, 0), _q2 = new THREE.Quaternion();
+function yonlu(p, n, r, dagil, s) {
+  _v.set(n.x + (r() - 0.5) * dagil, n.y + (r() - 0.5) * dagil, n.z + (r() - 0.5) * dagil).normalize();
+  _q.setFromUnitVectors(_y, _v).multiply(_q2.setFromAxisAngle(_y, r() * Math.PI * 2));
+  return new THREE.Matrix4().compose(p, _q, _s.set(s, s, s));
+}
 
-// Bir bitki kümesi oluşturur. maxH: suyun altında kalabileceği en fazla yükseklik (cm). base: epifitlerin tutunacağı hazır taş/kök varsa true
-function buildPlant(foto, r, maxH, { attached = false } = {}) {
-  const d = BITKI_3D[foto];
-  const g = new THREE.Group();
-  if (!d) return g;
-  const mat = leafMaterial(d.renk, d.uc || d.renk);
-  let baseY = 0;
-
-  if (d.taban && !attached) {
-    if (d.taban === 'tas') {
-      const rock = buildRock('seiryu', 1.6 + r() * 1.2, r);
-      rock.position.y = 0.3;
-      g.add(rock);
-      baseY = 1.4;
-    } else {
-      const I = { L: 30, W: 20, y0: 0, waterTop: 14 };
-      const w = buildWood('malezya', I, r, '#4a3324');
-      w.scale.multiplyScalar(0.45);
-      g.add(w);
-      baseY = 1.6;
+// Eğri gövdeler/kökler: tek geometride birleşik ince borular. yollar: [{ f(k) -> Vector3, r0, r1 }]
+function boruGeo(yollar, halka = 9, kenar = 5) {
+  const P = [], N = [], ix = [], a = new THREE.Vector3();
+  yollar.forEach(({ f, r0, r1 }) => {
+    const bas = P.length / 3;
+    for (let i = 0; i <= halka; i++) {
+      const k = i / halka, c = f(k), rad = lerp(r0, r1, k);
+      for (let j = 0; j < kenar; j++) { const t = j / kenar * Math.PI * 2; a.set(Math.cos(t), 0, Math.sin(t)); N.push(a.x, 0, a.z); P.push(c.x + a.x * rad, c.y, c.z + a.z * rad); }
+      if (i) for (let j = 0; j < kenar; j++) { const q = bas + (i - 1) * kenar + j, w = bas + (i - 1) * kenar + (j + 1) % kenar; ix.push(q, q + kenar, w, w, q + kenar, w + kenar); }
     }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  g.setIndex(ix);
+  return g;
+}
+
+const ALTIN = Math.PI * (3 - Math.sqrt(5)), DER = THREE.MathUtils.degToRad;
+
+// Taşsız/köksüz akvaryumda epifit bitkinin tutunacağı küçük taş ya da kök parçası
+function kucukTaban(tur, r) {
+  const g = new THREE.Group(), tas = tur === 'tas', model = hazirModel.get(tas ? 'tas-seiryu' : 'odun-malezya');
+  let ornek;
+  if (model) {
+    const p = model.parcalar[0], s = (tas ? 6 : 15) / p.boy.x * (0.9 + r() * 0.25);
+    const m = new THREE.Mesh(p.geo, p.mat);
+    m.scale.setScalar(s); m.rotation.y = tas ? r() * 6.28 : (r() - 0.5) * 0.7; m.castShadow = m.receiveShadow = true; m.updateMatrix();
+    g.add(m);
+    ornek = p.ornek.map(o => ({ p: o.p.clone().applyMatrix4(m.matrix), n: o.n.clone().transformDirection(m.matrix) }));
+  } else {
+    const m = tas ? buildRock('seiryu', 1.6 + r() * 1.2, r) : buildWood('malezya', { L: 30, W: 20, y0: 0, waterTop: 14 }, r, '#4a3324');
+    if (tas) m.position.y = 0.3; else m.scale.multiplyScalar(0.45);
+    g.add(m); g.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    ornek = [];
+    m.traverse(o => { if (o.isMesh) { const q = o.geometry.attributes; for (let i = 0; i < q.position.count; i += 7) ornek.push({ p: v.fromBufferAttribute(q.position, i).applyMatrix4(o.matrixWorld).clone(), n: v.fromBufferAttribute(q.normal, i).transformDirection(o.matrixWorld).clone() }); } });
   }
+  const ust = ornek.filter(o => o.n.y > 0.5);
+  const tepe = (ust.length ? ust : ornek).reduce((m, o) => (o.p.y - Math.hypot(o.p.x, o.p.z) * 0.25 > m.p.y - Math.hypot(m.p.x, m.p.z) * 0.25 ? o : m));
+  return { obj: g, tepe, ornek };
+}
+
+// Bir bitki kümesi oluşturur. maxH: suyun altında kalabileceği en fazla yükseklik (cm).
+// ornek: epifitin/yosunun tutunduğu yüzeyin noktaları (bitkiye göre konum). seyrek: kalabalık akvaryumda 1'den küçük
+function buildPlant(foto, r, maxH, { ornek = null, seyrek = 1 } = {}) {
+  const d = BITKI_3D[foto], g = new THREE.Group();
+  if (!d) return g;
+  const yerel = !!d.taban, merkez = new THREE.Vector3();
+  const mat = (o = {}) => leafMaterial(d.renk, d.uc || d.renk, { sway: yerel ? 'yaprak' : true, damar: d.damar, tuy: d.tuy, parlak: d.parlak ?? 0.45, ...o });
+  if (d.taban && !ornek) {
+    const t = kucukTaban(d.taban, r);
+    g.add(t.obj);
+    merkez.copy(t.tepe.p);
+    ornek = t.ornek;
+  }
+  const c0 = new THREE.Color(), beyaz = new THREE.Color('#ffffff'), eski = new THREE.Color('#e3c98a'), genc = new THREE.Color('#e9ffd0');
 
   if (d.tip === 'rozet') {
-    const mats = [];
-    for (let i = 0; i < d.adet; i++) {
-      const len = Math.min(between(r, d.boy), maxH * 0.9);
-      const tilt = THREE.MathUtils.degToRad(between(r, d.egim));
-      mats.push(mat4((r() - 0.5) * 0.8, baseY, (r() - 0.5) * 0.8, tilt, r() * Math.PI * 2, (r() - 0.5) * 0.3, len));
+    const n = d.adet, kume = [[], []], renk = [[], []], boyOrt = (d.boy[0] + d.boy[1]) / 2;
+    const rl = d.taban ? clamp(boyOrt * 0.3, 0.7, 3) : 0, ryon = r() * Math.PI;
+    for (let i = 0; i < n; i++) {
+      const q = n > 1 ? i / (n - 1) : 0; // 0: ortadaki genç yaprak, 1: dıştaki yaşlı yaprak
+      const len = Math.min(between(r, d.boy) * lerp(0.62, 1, Math.sqrt(q)), maxH * 0.92);
+      const tilt = DER(lerp(d.egim[0], d.egim[1], q) + (r() - 0.5) * 14);
+      const k = d.taban ? (i % n) / n - 0.5 : 0, ofs = d.taban ? 0.1 : 0.12 + q * 0.35, yaw = i * ALTIN + (r() - 0.5) * 0.5;
+      const s = r() > 0.45 ? 1 : 0;
+      kume[s].push(mat4(merkez.x + Math.cos(ryon) * k * rl + Math.sin(yaw) * ofs, merkez.y + 0.06, merkez.z + Math.sin(ryon) * k * rl + Math.cos(yaw) * ofs, tilt, yaw, (r() - 0.5) * 0.35, len));
+      renk[s].push(c0.clone().copy(beyaz).lerp(q < 0.25 ? genc : eski, q < 0.25 ? 0.7 : r() < 0.18 ? 0.55 : 0.08));
     }
-    g.add(instanced(leafGeometry(d.en, 0.25, !!d.dalga), mat, mats, 0.18, r));
+    const m = mat(), ortak = { en: d.en, bicim: d.bicim || 'mizrak', sap: d.sapO || 0, dalga: d.dalga ? (d.dalga === true ? 0.028 : d.dalga) : 0.006, sik: d.dalgaSik || 4, nx: 4, ny: d.boy[1] > 8 ? 18 : 12 };
+    [0.28, 0.62].forEach((kivrim, s) => { if (kume[s].length) g.add(instanced(leafGeometry({ ...ortak, kivrim: kivrim * (d.kivrim ?? 1), burgu: s ? 0.4 : -0.25 }), m, kume[s], 0.2, r, renk[s])); });
+    if (d.taban) { // rizom (yatay gövde) ve tutunma kökleri
+      const yol = [{ f: k => new THREE.Vector3(merkez.x + Math.cos(ryon) * (k - 0.5) * rl * 1.2, merkez.y + 0.05 + Math.sin(k * 5) * 0.05, merkez.z + Math.sin(ryon) * (k - 0.5) * rl * 1.2), r0: boyOrt * 0.016 + 0.08, r1: boyOrt * 0.012 + 0.05 }];
+      for (let i = 0; i < 7; i++) { const a = r() * 6.28, b = 0.8 + r() * 1.4, o = (r() - 0.5) * rl; yol.push({ f: k => new THREE.Vector3(merkez.x + Math.cos(ryon) * o + Math.cos(a) * b * k, merkez.y + 0.05 - k * k * b * 0.75, merkez.z + Math.sin(ryon) * o + Math.sin(a) * b * k), r0: 0.045, r1: 0.02 }); }
+      const rz = new THREE.Mesh(boruGeo(yol, 6, 5), underwater(new THREE.MeshStandardMaterial({ color: '#5c6a36', roughness: 0.8 }), { caustics: true }));
+      rz.castShadow = true;
+      g.add(rz);
+    }
   } else if (d.tip === 'serit') {
-    const mats = [], spread = d.yayilim || 1.2;
-    for (let i = 0; i < d.adet; i++) {
-      const len = Math.min(between(r, d.boy), maxH * 0.97);
-      const p = new THREE.Vector3((r() - 0.5) * spread * 2, 0, (r() - 0.5) * spread);
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(r() * 18), r() * Math.PI * 2, 0, 'YXZ'));
-      mats.push(new THREE.Matrix4().compose(p, q, new THREE.Vector3(d.en, len, len * 0.6)));
+    const spread = d.yayilim || 1.4, cim = d.en < 0.3, n = Math.round(d.adet * (cim ? 4 * seyrek : 1.7)), kume = [[], [], []], renk = [[], [], []];
+    const en = d.en / Math.min((d.boy[0] + d.boy[1]) / 2, maxH);
+    for (let i = 0; i < n; i++) {
+      const len = Math.min(between(r, d.boy) * (0.7 + r() * 0.3), maxH * 0.99), a = r() * 6.28, u = Math.sqrt(r()) * spread, s = Math.floor(r() * 3);
+      _q.setFromEuler(_e.set(DER((cim ? 4 : 1) + r() * (cim ? 26 : 12)), cim ? a + (r() - 0.5) : i * ALTIN, 0, 'YXZ'));
+      kume[s].push(new THREE.Matrix4().compose(_v.set(Math.cos(a) * u, 0, Math.sin(a) * u * 0.7), _q, _s.set(len, len, len)));
+      renk[s].push(c0.clone().copy(beyaz).lerp(r() < 0.14 ? eski : genc, r() * 0.45));
     }
-    g.add(instanced(leafGeometry(1, 0.18, !!d.dalga), mat, mats, 0.15, r));
+    const m = mat({ damar: cim ? null : 'paralel' });
+    [0.1, 0.32, 0.6].forEach((kivrim, s) => { if (kume[s].length) g.add(instanced(leafGeometry({ en: +en.toFixed(3), bicim: 'serit', kivrim, v: 0.12, dalga: d.dalga ? 0.012 : 0, sik: 8, burgu: (s - 1) * 1.6, nx: cim ? 1 : d.dalga ? 4 : 2, ny: cim ? 5 : d.dalga ? 30 : 14 }), m, kume[s], 0.18, r, renk[s])); });
   } else if (d.tip === 'govde') {
-    const stemMats = [], leafMats = [], spread = d.yayilim || 2.6;
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let s = 0; s < d.sap; s++) {
-      const h = Math.min(between(r, d.boy), maxH * 0.92);
-      const sx = (r() - 0.5) * spread * 2, sz = (r() - 0.5) * spread;
-      const lean = (r() - 0.5) * 0.14, leanDir = r() * Math.PI * 2;
-      stemMats.push(mat4(sx + Math.sin(leanDir) * lean * h / 2, h / 2, sz + Math.cos(leanDir) * lean * h / 2, lean * Math.cos(leanDir), 0, -lean * Math.sin(leanDir), 1, h, 1));
-      const nodes = Math.max(2, Math.floor(h / d.ara));
-      for (let n = 1; n <= nodes; n++) {
-        const y = (n / nodes) * h, k = y / h;
-        const x = sx + Math.sin(leanDir) * lean * y, z = sz + Math.cos(leanDir) * lean * y;
-        const size = d.yBoy * (0.55 + 0.45 * Math.min(1, k * 2.5)) * (k > 0.92 ? 0.7 : 1);
+    const spread = d.yayilim || 2.6, yollar = [], kume = [[], []], renk = [[], []], a0 = new THREE.Color(d.renk), a1 = new THREE.Color(d.uc);
+    const sap = Math.max(3, Math.round(d.sap * (d.yaprak === 2 ? 1.9 : 1.35) * seyrek)), karsi = d.yaprak === 2;
+    for (let s = 0; s < sap; s++) {
+      const h = Math.min(between(r, d.boy), maxH * 0.97) * (0.62 + 0.38 * Math.pow(r(), 0.6)), t0 = s * ALTIN + r(), u = Math.sqrt((s + 0.5) / sap) * spread;
+      const bx = Math.cos(t0) * u, bz = Math.sin(t0) * u * 0.62, yon = t0 + (r() - 0.5), yat = 0.05 + r() * 0.1, f1 = r() * 6, gen = 0.12 + r() * 0.3;
+      const f = k => new THREE.Vector3(bx + Math.cos(yon) * yat * h * Math.pow(k, 1.6) + Math.sin(k * 4.2 + f1) * gen * k, h * k, bz + Math.sin(yon) * yat * h * Math.pow(k, 1.6) + Math.cos(k * 3.6 + f1) * gen * k);
+      yollar.push({ f, r0: d.kalin || 0.12, r1: (d.kalin || 0.12) * 0.55 });
+      const nodes = Math.max(3, Math.floor(h / (d.ara * (karsi ? 0.72 : 1)))), dip = r() * 0.12 + 0.04;
+      for (let n = 1; n <= nodes + 2; n++) {
+        const k = Math.min(1, dip + (1 - dip) * (1 - Math.pow(1 - Math.min(1, n / nodes), 1.12))), p = f(k), uc = n > nodes - 2;
+        const boy = d.yBoy * (0.62 + 0.45 * Math.min(1, k * 2.2)) * (uc ? 0.62 - (n - nodes + 2) * 0.09 : 1) * (0.88 + r() * 0.24);
+        if (!uc && k < 0.3 && r() < 0.18) continue; // altta dökülmüş yapraklar
         for (let l = 0; l < d.yaprak; l++) {
-          const yaw = (l / d.yaprak) * Math.PI * 2 + n * golden;
-          leafMats.push(mat4(x, y, z, THREE.MathUtils.degToRad(55 + r() * 25 - k * 20), yaw, 0, size));
+          const yaw = l / d.yaprak * Math.PI * 2 + (karsi ? n * Math.PI / 2 + (r() - 0.5) * 0.4 : n * ALTIN);
+          const tilt = DER(uc ? 34 - (n - nodes) * 9 : lerp(84, 56, k) + (r() - 0.5) * 16), v = r() > 0.5 ? 1 : 0;
+          kume[v].push(mat4(p.x, p.y, p.z, tilt, yaw, (r() - 0.5) * 0.3, boy));
+          renk[v].push(c0.clone().copy(a0).lerp(a1, clamp(Math.pow(p.y / (maxH * 0.85), 1.5) + (uc ? 0.35 : 0), 0, 1)).lerp(eski, k < 0.35 && r() < 0.2 ? 0.25 : 0).multiplyScalar((d.tuy ? 0.62 : 0.95) * lerp(0.5, uc ? 1.25 : 1.05, Math.pow(k, 0.7))));
         }
       }
     }
-    const stemMat = underwater(new THREE.MeshStandardMaterial({ color: d.renk, roughness: 0.7 }), { caustics: true, sway: true });
-    g.add(instanced(new THREE.CylinderGeometry(0.1, 0.13, 1, 5), stemMat, stemMats, 0.1, r));
-    const leaves = instanced(leafGeometry(d.yEn * 2, 0.15), leafMaterial('#ffffff', '#ffffff'), leafMats, 0.1, r);
-    // yaprak rengi sap boyunca tabandan uca geçsin
-    const c0 = new THREE.Color(d.renk), c1 = new THREE.Color(d.uc), tint = new THREE.Color();
-    leafMats.forEach((m, i) => {
-      const y = new THREE.Vector3().setFromMatrixPosition(m).y;
-      const k = Math.pow(Math.min(1, y / (maxH * 0.8)), 1.5);
-      leaves.setColorAt(i, tint.copy(c0).lerp(c1, k).multiplyScalar(0.92 + r() * 0.16));
+    const gm = new THREE.Mesh(boruGeo(yollar, 10, 5), underwater(new THREE.MeshStandardMaterial({ color: new THREE.Color(d.renk).lerp(a1, 0.35), roughness: 0.6 }), { caustics: true, sway: true }));
+    gm.castShadow = true;
+    g.add(gm);
+    const lm = leafMaterial('#ffffff', '#ffffff', { damar: d.tuy ? null : d.damar, tuy: d.tuy, parlak: 0.5 });
+    [0.2, 0.55].forEach((kivrim, v) => {
+      const geo = d.tuy ? leafGeometry({ en: d.tuyEn || 0.75, bicim: 'tam', kivrim: kivrim * 0.8, v: 0.3, nx: 2, ny: 3 })
+        : leafGeometry({ en: d.yEn * 2, bicim: d.bicim || 'oval', kivrim: kivrim * (d.kivrim ?? 1), v: 0.3, dalga: d.dalga ? 0.03 : 0.008, sik: 3, nx: 2, ny: d.yBoy > 1.6 ? 6 : 4 });
+      if (kume[v].length) g.add(instanced(geo, lm, kume[v], 0.2, r, renk[v]));
     });
-    g.add(leaves);
   } else if (d.tip === 'yosun') {
-    // ince lif kümeleri
-    const n = 520, mats = [];
-    const rx = 4 + r() * 2, rz = 2.5 + r(), ry = between(r, d.boy) * 0.55;
-    for (let i = 0; i < n; i++) {
-      const a = r() * Math.PI * 2, u = Math.sqrt(r());
-      const x = Math.cos(a) * rx * u, z = Math.sin(a) * rz * u, y = baseY + ry * Math.sqrt(Math.max(0, 1 - u * u)) * (0.4 + r() * 0.6);
-      mats.push(mat4(x, y, z, r() * 3, r() * 6, r() * 3, 0.5 + r() * 0.5));
+    // yüzeye tutunan gerçek yosun tutamları
+    const R = 4.2 + r() * 1.6, yakin = (ornek || []).filter(o => o.n.y > -0.25 && o.p.distanceTo(merkez) < R), mats = [], renk = [];
+    const n = Math.round(620 * Math.max(0.5, seyrek)), p = new THREE.Vector3(), a0 = new THREE.Color(d.renk), a1 = new THREE.Color(d.uc);
+    for (let i = 0; i < n && yakin.length; i++) {
+      const o = yakin[Math.floor(r() * yakin.length)], u = o.p.distanceTo(merkez) / R;
+      if (r() < u * u * 0.8) continue;
+      p.copy(o.p).add(_v.set((r() - 0.5) * 0.9, (r() - 0.3) * 0.35, (r() - 0.5) * 0.9));
+      _v.copy(o.n); _v.y += 0.35;
+      mats.push(yonlu(p, _v.clone().normalize(), r, 1.7, (0.75 + r() * 0.85) * (1.15 - u * 0.5) * (d.boy[1] / 4.5)));
+      renk.push(c0.clone().copy(a0).lerp(a1, r()).multiplyScalar(0.62 + 0.55 * r()));
     }
-    const mesh = instanced(leafGeometry(0.22, 0.2), leafMaterial(d.renk, d.uc, { textured: false }), mats, 0.3, r);
-    g.add(mesh);
+    if (mats.length) g.add(instanced(leafGeometry({ en: 0.62, bicim: 'tam', kivrim: 0.6, v: 0.35, nx: 2, ny: 3 }), leafMaterial('#c9c9c9', '#ffffff', { sway: 'yaprak', damar: null, tuy: 'yosun', parlak: 0.8 }), mats, 0.15, r, renk));
   } else if (d.tip === 'top') {
-    const geo = new THREE.IcosahedronGeometry(1, 4);
-    const pos = geo.attributes.position;
-    for (let j = 0; j < pos.count; j++) {
-      const k = 1 + (r() - 0.5) * 0.08;
-      pos.setXYZ(j, pos.getX(j) * k, pos.getY(j) * k, pos.getZ(j) * k);
-    }
-    geo.computeVertexNormals();
-    const mm = underwater(new THREE.MeshStandardMaterial({ color: d.renk, roughness: 1 }), { caustics: true });
-    const n = 1 + Math.floor(r() * 2);
+    const n = 1 + Math.floor(r() * 2), mats = [], p = new THREE.Vector3(), nn = new THREE.Vector3();
+    const top = underwater(new THREE.MeshStandardMaterial({ color: '#21421a', roughness: 1 }), { caustics: true }), kure = new THREE.IcosahedronGeometry(1, 3);
     for (let i = 0; i < n; i++) {
-      const s = between(r, d.boy);
-      const m = new THREE.Mesh(geo, mm);
-      m.scale.setScalar(s);
-      m.position.set(i * s * 2.1, s * 0.9, (r() - 0.5) * 2);
-      m.castShadow = true;
+      const s = between(r, d.boy), cx = i * s * 2.15, cz = (r() - 0.5) * 2;
+      const m = new THREE.Mesh(kure, top);
+      m.scale.set(s * 0.93, s * 0.88, s * 0.93); m.position.set(cx, s * 0.86, cz); m.castShadow = true;
       g.add(m);
+      for (let k = 0; k < 1500 * Math.max(0.5, seyrek); k++) {
+        nn.set(r() - 0.5, r() - 0.5, r() - 0.5).normalize();
+        mats.push(yonlu(p.set(cx + nn.x * s * 0.9, s * 0.86 + nn.y * s * 0.85, cz + nn.z * s * 0.9), nn.clone(), r, 1.9, 0.4 + r() * 0.25));
+      }
     }
+    g.add(instanced(leafGeometry({ en: 0.5, bicim: 'tam', kivrim: 0.4, nx: 1, ny: 2 }), leafMaterial('#2c5a22', '#5b9340', { sway: false, damar: null, tuy: 'tuy', parlak: 0.9 }), mats, 0.35, r));
   }
   return g;
 }
 
-// Yüzen bitki: su yüzeyine yatay yapraklar
+// Halı bitkisi: sık küçük öbekler. yuzey(x, z): zemin yüksekliği
+function buildHali(d, r, alan, yuzey, sinir, seyrek) {
+  const cim = d.yuvarlak < 0.3, parca = [];
+  for (let i = 0; i < (cim ? 9 : 8); i++) {
+    const a = i * ALTIN, u = Math.sqrt((i + 0.5) / 8) * 0.85, h = d.yukseklik * (0.28 + 0.5 * (1 - u) + r() * 0.22);
+    if (cim) { const q = leafGeometry({ en: 0.1, bicim: 'serit', kivrim: 0.45, v: 0.1, nx: 1, ny: 4 }).clone(); q.applyMatrix4(mat4(Math.cos(a) * u, 0, Math.sin(a) * u, DER(8 + r() * 28), a, 0, h * 1.35)); parca.push(q); continue; }
+    const s = d.yBoy * (0.8 + r() * 0.5) * 1.25, q = diskGeo({ yuvarlak: d.yuvarlak, lob: d.lob || 0, dilim: d.lob ? 12 : 8 });
+    q.translate(0, -0.1, 0);
+    q.applyMatrix4(mat4(Math.cos(a) * u, h, Math.sin(a) * u, Math.PI / 2 + (r() - 0.5) * 0.9, a + r(), 0, s));
+    parca.push(q);
+    if (d.yBoy > 0.35) { const e = leafGeometry({ en: 0.05, bicim: 'tam', kivrim: 0, v: 0, nx: 1, ny: 1 }).clone(); e.applyMatrix4(mat4(Math.cos(a) * u, 0, Math.sin(a) * u, 0, a, 0, h)); parca.push(e); }
+  }
+  const geo = mergeGeometries(parca), mats = [];
+  const n = Math.round(alan.pw * alan.pd * 0.785 * (cim ? 2.4 : 2.6) * Math.max(0.6, seyrek));
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, u = Math.sqrt(r()), k = 1 + 0.16 * Math.sin(a * 3 + alan.x) + 0.1 * Math.sin(a * 7);
+    if (u > 0.82 && r() < 0.45) continue; // kenarda seyrelsin
+    const x = clamp(alan.x + Math.cos(a) * u * k * alan.pw / 2, -sinir.L / 2 + 0.9, sinir.L / 2 - 0.9), z = clamp(alan.z + Math.sin(a) * u * k * alan.pd / 2, -sinir.W / 2 + 0.9, sinir.W / 2 - 0.9);
+    mats.push(mat4(x, yuzey(x, z) - 0.05, z, (r() - 0.5) * 0.3, r() * 6.28, (r() - 0.5) * 0.3, 0.75 + r() * 0.5));
+  }
+  const koyu = c => new THREE.Color(c).multiplyScalar(0.62);
+  return instanced(geo, leafMaterial(koyu(d.renk), koyu(d.uc), { damar: null, parlak: 0.5 }), mats, 0.5, r);
+}
+
+// Yüzen bitki: su yüzeyinde yapraklar ve suya sarkan tüylü kökler
 function buildFloating(foto, r) {
-  const d = BITKI_3D[foto];
-  const g = new THREE.Group();
-  const mats = [];
-  for (let i = 0; i < d.yaprak; i++) {
-    const a = r() * Math.PI * 2, rad = Math.sqrt(r()) * 4;
-    mats.push(mat4(Math.cos(a) * rad, 0.05 + r() * 0.1, Math.sin(a) * rad, -Math.PI / 2 + (r() - 0.5) * 0.2, r() * Math.PI * 2, 0, d.yBoy));
-  }
-  const geo = new THREE.CircleGeometry(0.5, 14);
-  geo.scale(d.yuvarlak, 1, 1);
-  geo.translate(0, 0.5, 0);
-  geo.setAttribute('t', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(0.5), 3));
-  g.add(instanced(geo, leafMaterial(d.renk, d.uc, { sway: false }), mats, 0.2, r));
-  if (d.kok) {
-    const rootMat = new THREE.MeshStandardMaterial({ color: '#d9cfb8', roughness: 1 });
-    const rm = [];
-    for (let i = 0; i < d.yaprak * 2; i++) {
-      const L = 4 + r() * 6;
-      rm.push(mat4((r() - 0.5) * 7, -L / 2, (r() - 0.5) * 7, (r() - 0.5) * 0.2, 0, (r() - 0.5) * 0.2, 1, L, 1));
+  const d = BITKI_3D[foto], g = new THREE.Group(), mats = [], kok = [], buyuk = !!d.kok;
+  const oba = buyuk ? 3 : 7;
+  for (let o = 0; o < oba; o++) {
+    const a = o * ALTIN + r(), u = Math.sqrt((o + 0.4) / oba) * (buyuk ? 4.2 : 3.8), ox = Math.cos(a) * u, oz = Math.sin(a) * u, n = buyuk ? 6 : 4;
+    for (let i = 0; i < n; i++) {
+      const yaw = buyuk ? i * ALTIN : (i % 2) * Math.PI + a + (r() - 0.5) * 0.3, s = d.yBoy * (buyuk ? 1.25 : 1.35) * (0.75 + r() * 0.4), k = buyuk ? 0.25 : (i >> 1) * 0.95;
+      mats.push(mat4(ox + Math.sin(a) * k, 0.06 + r() * 0.08, oz + Math.cos(a) * k, Math.PI / 2 - 0.1 - r() * 0.22, yaw, 0, s));
     }
-    g.add(instanced(new THREE.CylinderGeometry(0.03, 0.03, 1, 3), rootMat, rm, 0.1, r));
+    for (let i = 0; i < (buyuk ? 7 : 3); i++) kok.push(mat4(ox + (r() - 0.5) * 0.7, 0, oz + (r() - 0.5) * 0.7, Math.PI + (r() - 0.5) * 0.3, r() * 6.28, 0, buyuk ? 4 + r() * 5 : 1.4 + r() * 1.3));
   }
+  g.add(instanced(diskGeo({ yuvarlak: d.yuvarlak, canak: buyuk ? 0.1 : 0.3, dilim: 14 }), leafMaterial(d.renk, d.uc, { sway: false, parlak: 0.4 }), mats, 0.25, r));
+  const km = instanced(leafGeometry({ en: buyuk ? 0.16 : 0.4, bicim: 'tam', kivrim: 0.15, nx: 1, ny: 4 }), leafMaterial(buyuk ? '#d8d2b4' : '#6b5a34', buyuk ? '#b9b48c' : '#8a7444', { sway: false, damar: null, tuy: 'kok', parlak: 0.9 }), kok, 0.2, r);
+  km.castShadow = false;
+  g.add(km);
   return g;
 }
 
@@ -742,218 +1018,121 @@ export const BALIKLAR = [
   { id: 'koridoras', ad: 'Panda koridoras', latin: 'Corydoras panda', boy: 4.5, minLitre: 40, rahatLitre: 54, suru: 6, sicaklik: '22–26 °C',
     aciklama: 'Zeminde bıyıklarıyla yiyecek arayan, barışçıl ve sürü halinde yaşayan dip balığı.',
     not: 'Sürü halinde (en az 6) bulundurun; bıyıkları için ince kum zemin tercih edilir.', bolge: [0, 0.12] },
+  { id: 'japon', ad: 'Japon balığı', latin: 'Carassius auratus', boy: 15, minLitre: 75, rahatLitre: 120, sicaklik: '18–24 °C', serin: true,
+    aciklama: 'Çift kuyruklu, tombul gövdeli yelpaze tipi. Yavaş yüzer, çok yer ve suyu çabuk kirletir.',
+    not: 'Serin su balığıdır; güçlü filtre ister, yumuşak yapraklı bitkileri yiyebilir.', bolge: [0.2, 0.7] },
+  { id: 'melek', ad: 'Melek balığı', latin: 'Pterophyllum scalare', boy: 15, minLitre: 100, rahatLitre: 150, sicaklik: '24–28 °C',
+    aciklama: 'Siyah bantlı, uzun yüzgeçli zarif ciklet. Yüzgeçleri için yüksek akvaryum sever.',
+    not: 'Büyüyünce neon gibi küçük balıkları yiyebilir; üreme döneminde bölgesini korur.', bolge: [0.35, 0.7] },
+  { id: 'kilic', ad: 'Kılıçkuyruk', latin: 'Xiphophorus hellerii', boy: 10, minLitre: 80, rahatLitre: 110, sicaklik: '22–28 °C',
+    aciklama: 'Erkeğinin kuyruğu kılıç gibi uzar. Hareketli, canlı doğuran ve bakımı kolay bir balık.',
+    not: 'İyi sıçrar, kapak kullanın; erkek ve dişi bir aradaysa hızla çoğalır.', bolge: [0.4, 0.85] },
+  { id: 'prenses', ad: 'Sarı prenses', latin: 'Labidochromis caeruleus', boy: 10, minLitre: 120, rahatLitre: 200, sicaklik: '24–27 °C', sert: true,
+    aciklama: 'Parlak sarı gövdeli, siyah yüzgeç bantlı Malawi cikleti. Kayalar arasında dolaşmayı sever.',
+    not: 'Sert ve alkali su ister; bol kayalık ve saklanma yeri sağlayın.', bolge: [0.15, 0.6] },
+  { id: 'vatoz', ad: 'Vatoz (Ancistrus)', latin: 'Ancistrus sp.', boy: 13, minLitre: 80, rahatLitre: 110, sicaklik: '22–27 °C',
+    aciklama: 'Emici ağzıyla cam ve dekordaki yosunu kazıyan, benekli dip balığı. Erkeğinin burnunda etli uzantılar olur.',
+    not: 'Kemirmesi için kök, saklanması için mağara koyun; sebze ve tabletle de besleyin.', bolge: [0, 0.1] },
 ];
 
-// Balık gövdesi: +x yönüne bakan, kuyruğa doğru incelen elipsoit; renkler tepe noktası rengiyle
-function fishBody(len, height, width, colorFn) {
-  let geo = new THREE.SphereGeometry(1, 28, 18);
-  geo.deleteAttribute('uv');
-  geo = mergeVertices(geo);
-  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const taper = x < 0 ? 1 + x * 0.72 : 1 - x * x * 0.18; // kuyruğa doğru incelir, burun yuvarlak
-    y *= taper; z *= taper;
-    const u = (x + 1) / 2, v = y; // u: kuyruk(0) → baş(1), v: -1 alt … 1 üst
-    colorFn(c, u, v, z);
-    pos.setXYZ(i, x * len / 2, y * height / 2, z * width / 2);
-    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  geo.computeVertexNormals();
-  return geo;
+// Balık modelleri (assets/modeller/balik-*.glb): pullu gövde + ışınlı yüzgeçler. Yüzme hareketi gölgelendiricide yapılır.
+// ton: rengi döndürme açısı (derece), her balık listeden rastgele birini alır. olcek: model -> cm
+// hiz: cm/sn · dinlen: hedefe varınca bekleme (sn) · yari: gövde+yüzgeç yarı yüksekliği (yüzeye ve zemine değmesin) · taban: dip balığının zeminden yüksekliği
+const BALIK_MODEL = {
+  betta: { dosya: 'balik-beta', ton: [0, 128], olcek: 0.8, kuyruk: 0.075, yuzgec: 0.55, parlaklik: 0.34, vurus: 3.4, hiz: 2, dinlen: [1.5, 3], salin: 1.7, donme: 1.1 },
+  neon: { dosya: 'balik-neon', ton: [0], olcek: 1.05, kuyruk: 0.075, yuzgec: 0.12, parlaklik: 0.3, vurus: 13 },
+  lepistes: { dosya: 'balik-lepistes', ton: [0, -34, 172], olcek: 1.12, kuyruk: 0.1, yuzgec: 0.26, parlaklik: 0.3, vurus: 9 },
+  koridoras: { dosya: 'balik-koridoras', ton: [0], olcek: 1.05, kuyruk: 0.07, yuzgec: 0.12, parlaklik: 0.08, vurus: 8, dip: true, taban: 0.75, hiz: 2.2, zipla: true },
+  japon: { dosya: 'balik-japon', ton: [0, 0, 9], olcek: 1, kuyruk: 0.085, yuzgec: 0.34, parlaklik: 0.2, vurus: 4.6, hiz: 2.6, dinlen: [0.5, 2], salin: 2, donme: 1.2, yari: 3.4 },
+  melek: { dosya: 'balik-melek', ton: [0], olcek: 0.95, kuyruk: 0.05, yuzgec: 0.2, parlaklik: 0.24, vurus: 3.6, hiz: 1.8, dinlen: [1.5, 4], salin: 1.5, donme: 1, yari: 6 },
+  kilic: { dosya: 'balik-kilic', ton: [0, 0, 16], olcek: 1, kuyruk: 0.07, yuzgec: 0.14, parlaklik: 0.24, vurus: 8, hiz: 4 },
+  prenses: { dosya: 'balik-prenses', ton: [0], olcek: 1, kuyruk: 0.07, yuzgec: 0.1, parlaklik: 0.17, vurus: 6.5, hiz: 3.4, dinlen: [0.5, 2.5] },
+  vatoz: { dosya: 'balik-vatoz', ton: [0], olcek: 0.95, kuyruk: 0.05, yuzgec: 0.08, parlaklik: 0.08, vurus: 6, dip: true, taban: 0.5, hiz: 3, dinlen: [5, 16] },
+};
+
+function balikModeliIsle(gltf) {
+  const parcalar = [];
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o => { if (o.isMesh) parcalar.push({ geo: duzGeometri(o), mat: o.material, yuzgec: o.name.startsWith('yuzgec') }); });
+  const govde = parcalar.find(p => !p.yuzgec).geo.boundingBox;
+  return { parcalar, boy: govde.max.x - govde.min.x };
 }
 
-function finShape(points) {
-  const sh = new THREE.Shape();
-  sh.moveTo(points[0][0], points[0][1]);
-  for (let i = 1; i < points.length; i++) sh.lineTo(points[i][0], points[i][1]);
-  const geo = new THREE.ShapeGeometry(sh);
-  return geo;
-}
-
-function finMat(color, opacity = 0.8) {
-  return new THREE.MeshStandardMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, roughness: 0.5, depthWrite: false });
-}
-
-// Blender'da modellenen, kendi yüzme animasyonu olan betta (assets/modeller/betta.glb).
-// Yüklenemezse aşağıdaki kodla çizilen betta kullanılır.
-const BETTA_GLB = '../assets/modeller/betta.glb';
-const BETTA_OLCEK = 1.8;   // Blender birimi -> cm (kuyruk dahil ~7 cm)
-let bettaGLB = null;
-const bettaHazir = new GLTFLoader().loadAsync(BETTA_GLB).then(gltf => {
-  gltf.scene.traverse(o => {
-    if (o.geometry) o.geometry.userData.shared = true;   // sahne yenilenirken silinmesin
-    if (o.material) {
-      o.material.userData.shared = true;
-      if (o.material.transparent) { o.material.depthWrite = false; o.material.side = THREE.DoubleSide; }
-    }
-    if (o.isMesh) o.castShadow = true;
-  });
-  bettaGLB = gltf;
-  return gltf;
-}).catch(e => { console.warn('Betta modeli yüklenemedi, çizim kullanılıyor:', e); return null; });
-
-// Renk seçenekleri: modelin dokusu maviyi taşır; diğer renkler ton döndürülerek elde edilir
-// (beyaz yüzgeç uçları beyaz kalır). derece: mavi tonundan döndürme açısı.
-const BETTA_RENKLERI = [
-  { ad: 'mavi', derece: 0 },
-  { ad: 'kırmızı', derece: 125 },
-];
-const bettaMalzemeleri = new Map(); // "derece|uuid" -> canlandırılmış kopya
-
-// GLSL: ton döndürme + doygunluk artırma (ACES ton eşlemesinin soldurduğu rengi geri kazandırır)
-const BETTA_GLSL = `
+// Gövde dalgası kuyruğa doğru büyür; yüzgeçler esneklik değerine (esnek.x: 0 dip, 1 uç) göre ayrıca salınır
+const BALIK_VERT = `
+uniform float uVurus; uniform float uSalin; uniform float uGuc; uniform float uDonus; uniform float uBoy; uniform float uKuyruk; uniform float uYuzgec;
+attribute vec2 esnek;
+float tkGovde(float x) {
+  float s = clamp(0.5 - x / uBoy, 0.0, 2.6);
+  float e = s * s / (0.55 + s);
+  return uBoy * e * (uKuyruk * uGuc * sin(uVurus - s * 3.4) + uDonus * 0.16 * s);
+}`;
+const BALIK_SEKIL = `
+{
+  float tkE = esnek.x * esnek.x;
+  transformed.z += tkGovde(position.x) + tkE * uYuzgec * (sin(uSalin - esnek.y * 7.0 - esnek.x * 2.4) + 0.45 * sin(uSalin * 1.7 + esnek.y * 13.0));
+  transformed.y += tkE * uYuzgec * 0.35 * sin(uSalin * 0.8 + esnek.y * 5.0);
+  transformed.x += tkE * uYuzgec * 0.25 * cos(uSalin * 0.7 + esnek.y * 4.0);
+}`;
+const BALIK_RENK_GLSL = `
 uniform float uTon;
-uniform float uBoya;
-uniform vec3 uBoyaRenk;
-vec3 bettaRenk(vec3 c) {
-  // yuzgecin acik/beyaz kisimlarini balik rengine boya (mavi; ton dondurulunce kirmizi vb.)
-  c *= mix(vec3(1.0), uBoyaRenk, uBoya);
-  const vec3 k = vec3(0.57735);
-  float cs = cos(uTon), sn = sin(uTon);
-  c = c * cs + cross(k, c) * sn + k * dot(k, c) * (1.0 - cs);
+vec3 tkRenk(vec3 c) {
+  if (uTon != 0.0) {
+    const vec3 k = vec3(0.57735);
+    float cs = cos(uTon), sn = sin(uTon);
+    c = max(c * cs + cross(k, c) * sn + k * dot(k, c) * (1.0 - cs), 0.0);
+  }
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  return max(mix(vec3(l), c, 1.5), 0.0);
-}
-`;
+  return max(mix(vec3(l), c, 1.22), 0.0);
+}`;
 
-// Betta malzemesini canlı ve parlak yapar; derece verilirse rengini döndürür. Gözler değişmez.
-function canliMalzeme(mat, derece) {
-  if (/goz/i.test(mat.name)) return mat;
-  const anahtar = derece + '|' + mat.uuid;
-  if (bettaMalzemeleri.has(anahtar)) return bettaMalzemeleri.get(anahtar);
-  const m = mat.clone();
-  m.userData.shared = true;
-  m.metalness = Math.min(m.metalness, 0.12);
-  m.roughness = m.transparent ? 0.35 : 0.3;
-  m.envMapIntensity = 1.3;
+function balikMalzemesi(kaynak, yuzgec, B, hareket) {
+  const m = kaynak.clone();
+  m.envMapIntensity = yuzgec ? 0.6 : 1.5;
   m.emissive = new THREE.Color(1, 1, 1);
-  m.emissiveMap = m.map;                       // içten ışıma: arkadan ışık alan yüzgeç etkisi
-  m.emissiveIntensity = m.transparent ? (derece ? 0.22 : 0.5) : 0.2;
-  const aci = THREE.MathUtils.degToRad(derece);
+  m.emissiveMap = m.map;                   // yüzgeçten geçen ışık ve pulların canlılığı
+  m.emissiveIntensity = yuzgec ? B.parlaklik : B.parlaklik * 0.6;
+  if (yuzgec) { m.depthWrite = false; m.side = THREE.DoubleSide; m.roughness = 0.45; }
+  underwater(m, { caustics: true });
+  const su = m.onBeforeCompile;
   m.onBeforeCompile = sh => {
-    sh.uniforms.uTon = { value: aci };
-    // donmus renklerde acik tonlar pembeye kacmasin diye yuzgec daha koyu boyanir
-    sh.uniforms.uBoya = { value: m.transparent ? (derece ? 0.95 : 0.72) : 0.0 };
-    sh.uniforms.uBoyaRenk = { value: derece ? new THREE.Vector3(0.14, 0.34, 0.9) : new THREE.Vector3(0.32, 0.56, 1.0) };
-    sh.fragmentShader = BETTA_GLSL + sh.fragmentShader
-      .replace('#include <map_fragment>', `#include <map_fragment>
-        diffuseColor.rgb = bettaRenk(diffuseColor.rgb);
-        diffuseColor.a = smoothstep(0.02, 0.42, diffuseColor.a);`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance = bettaRenk(totalEmissiveRadiance);`);
+    su(sh);
+    Object.assign(sh.uniforms, hareket);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>${BALIK_VERT}`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+float tkEgim = (tkGovde(position.x + 0.05) - tkGovde(position.x - 0.05)) * 10.0;
+objectNormal = normalize(vec3(objectNormal.x - tkEgim * objectNormal.z, objectNormal.y, objectNormal.z));`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>${BALIK_SEKIL}`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>${BALIK_RENK_GLSL}`)
+      .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = tkRenk(diffuseColor.rgb);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = tkRenk(totalEmissiveRadiance);');
   };
-  m.customProgramCacheKey = () => 'betta-canli-' + derece;
-  bettaMalzemeleri.set(anahtar, m);
+  m.customProgramCacheKey = () => 'tk-balik';
   return m;
 }
 
-function bettaModeli(r) {
-  const outer = new THREE.Group(), g = new THREE.Group();
-  g.rotation.y = -Math.PI / 2; // model +x'e bakıyor; lookAt +z kullandığı için çevir
-  outer.add(g);
-  const model = bettaGLB.scene.clone(true);
-  model.scale.setScalar(BETTA_OLCEK);
-  const renk = BETTA_RENKLERI[Math.floor(r() * BETTA_RENKLERI.length)];
-  model.traverse(o => { if (o.isMesh) o.material = canliMalzeme(o.material, renk.derece); });
-  g.add(model);
-  const mixer = new THREE.AnimationMixer(model);
-  bettaGLB.animations.forEach(c => mixer.clipAction(c).play());
-  mixer.setTime(r() * 3);           // her betta farklı fazda yüzsün
-  outer.userData.tail = new THREE.Object3D(); // kuyruk hareketi animasyonda
-  outer.userData.inner = g;
-  outer.userData.len = 6;
-  outer.userData.mixer = mixer;
-  return outer;
-}
-
-// Tek bir balık modeli; group.userData.tail kuyruk pivotu (yüzerken sallanır)
+// Tek bir balık; model henüz inmediyse null
 function buildFishModel(id, r) {
-  if (id === 'betta' && bettaGLB) return bettaModeli(r);
-  const outer = new THREE.Group(), g = new THREE.Group();
-  g.rotation.y = -Math.PI / 2; // model +x'e bakıyor; lookAt +z kullandığı için çevir
-  outer.add(g);
-  const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.15 });
-  const tail = new THREE.Group();
-  let L = 4;
-  if (id === 'betta') {
-    const palettes = [['#8e0f1f', '#c3182c', '#3a2a8f'], ['#1d3fa3', '#2e6fd8', '#8a1a3a'], ['#5a1a8c', '#8a2fc4', '#c3182c'], ['#b3121e', '#e0382a', '#f2c14e']];
-    const [c0, c1, c2] = palettes[Math.floor(r() * palettes.length)];
-    L = 4.6;
-    const body = new THREE.Mesh(fishBody(L, 1.5, 1.0, (c, u, v) => c.set(c0).lerp(new THREE.Color(c1), clamp(0.5 + v * 0.4 + u * 0.2, 0, 1))), bodyMat);
-    g.add(body);
-    const fm = finMat(c1, 0.88), fm2 = finMat(c2, 0.82);
-    // uzun, dalgalı kuyruk ve sırt/anal yüzgeçleri
-    const tailGeo = finShape([[0, 0.3], [-1.8, 1.9], [-3.6, 2.2], [-4.2, 0.2], [-3.8, -2.0], [-2.0, -2.4], [0, -0.4]]);
-    const tm = new THREE.Mesh(tailGeo, fm); tail.add(tm);
-    tail.position.x = -L / 2 + 0.2;
-    g.add(tail);
-    const dorsal = new THREE.Mesh(finShape([[0.6, 0.55], [-0.4, 1.8], [-2.2, 1.9], [-2.3, 0.45]]), fm2);
-    const anal = new THREE.Mesh(finShape([[1.0, -0.5], [-0.2, -2.3], [-2.3, -2.6], [-2.3, -0.4]]), fm);
-    g.add(dorsal, anal);
-    g.userData.wave = [dorsal, anal];
-    const pect = new THREE.Mesh(finShape([[0, 0], [-0.9, 0.3], [-0.9, -0.3]]), finMat('#f3d8d8', 0.4));
-    pect.position.set(1.0, -0.15, 0.52); g.add(pect);
-  } else if (id === 'neon') {
-    L = 3.2;
-    const body = new THREE.Mesh(fishBody(L, 0.8, 0.5, (c, u, v) => {
-      if (v > 0.05 && v < 0.35 && u > 0.18) c.set('#27c8ff').lerp(new THREE.Color('#5ef0ff'), (v - 0.05) * 2);
-      else if (v <= 0.05 && u < 0.55) c.set('#e0263a');
-      else if (v >= 0.35) c.set('#5b6246');
-      else c.set('#d9dfe3');
-    }), bodyMat);
-    g.add(body);
-    const tm = new THREE.Mesh(finShape([[0, 0.12], [-0.7, 0.5], [-0.55, 0], [-0.7, -0.5], [0, -0.12]]), finMat('#e9eef0', 0.35));
-    tail.add(tm); tail.position.x = -L / 2 + 0.1; g.add(tail);
-    const dorsal = new THREE.Mesh(finShape([[0.1, 0.3], [-0.2, 0.62], [-0.45, 0.3]]), finMat('#e9eef0', 0.35));
-    g.add(dorsal);
-  } else if (id === 'lepistes') {
-    const tails = [['#ff7a1a', '#2b6fd8'], ['#2b6fd8', '#f2c14e'], ['#e0382a', '#1b1b1b'], ['#f2c14e', '#8a2fc4']];
-    const [t0, t1] = tails[Math.floor(r() * tails.length)];
-    L = 2.6;
-    const body = new THREE.Mesh(fishBody(L, 0.75, 0.5, (c, u, v) => c.set('#b8c2c6').lerp(new THREE.Color(u < 0.35 ? t0 : '#d8dde0'), u < 0.35 ? 0.6 : clamp(-v, 0, 0.5))), bodyMat);
-    g.add(body);
-    const tm = new THREE.Mesh(finShape([[0, 0.2], [-1.2, 1.1], [-1.9, 0.6], [-2.0, 0], [-1.9, -0.6], [-1.2, -1.1], [0, -0.2]]), finMat(t0, 0.85));
-    const spot = new THREE.Mesh(finShape([[-0.8, 0.5], [-1.6, 0.7], [-1.7, -0.3], [-0.9, -0.2]]), finMat(t1, 0.8));
-    spot.position.z = 0.01;
-    tail.add(tm, spot); tail.position.x = -L / 2 + 0.1; g.add(tail);
-    const dorsal = new THREE.Mesh(finShape([[0, 0.3], [-0.4, 0.8], [-0.9, 0.3]]), finMat(t0, 0.7));
-    g.add(dorsal);
-  } else if (id === 'koridoras') {
-    L = 3.8;
-    const body = new THREE.Mesh(fishBody(L, 1.4, 1.05, (c, u, v, z) => {
-      const eye = u > 0.78 && v > -0.1 && v < 0.6;          // gözdeki siyah bant
-      const back = u > 0.35 && u < 0.6 && v > 0.45;         // sırt lekesi
-      const tailSpot = u < 0.12;                             // kuyruk sapı lekesi
-      c.set(eye || back || tailSpot ? '#1c1a1a' : v < -0.4 ? '#f3ece6' : '#e9d9cf');
-    }), bodyMat);
-    body.scale.y = 0.9;
-    g.add(body);
-    const tm = new THREE.Mesh(finShape([[0, 0.2], [-0.9, 0.7], [-0.75, 0], [-0.9, -0.7], [0, -0.2]]), finMat('#e9e2dc', 0.6));
-    tail.add(tm); tail.position.x = -L / 2 + 0.15; g.add(tail);
-    const dorsal = new THREE.Mesh(finShape([[0.4, 0.55], [0.1, 1.35], [-0.4, 0.6]]), finMat('#1c1a1a', 0.85));
-    g.add(dorsal);
-    // bıyıklar
-    const bm = new THREE.MeshStandardMaterial({ color: '#e9d9cf', roughness: 0.6 });
-    for (const zz of [-0.18, 0.18]) {
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 4), bm);
-      w.position.set(L / 2 - 0.05, -0.4, zz); w.rotation.z = 0.8; g.add(w);
-    }
-    g.userData.dip = true;
-  }
-  // gözler
-  const eyeMat = new THREE.MeshStandardMaterial({ color: '#0d0d0d', roughness: 0.15, metalness: 0.3 });
-  const eyeR = L * 0.055;
-  for (const zz of [-1, 1]) {
-    const e = new THREE.Mesh(new THREE.SphereGeometry(eyeR, 10, 8), eyeMat);
-    e.position.set(L * 0.36, L * 0.05, zz * L * 0.1);
-    g.add(e);
-  }
-  outer.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  outer.userData.tail = tail;
-  outer.userData.inner = g;
-  outer.userData.len = L;
+  const B = BALIK_MODEL[id], M = hazirModel.get(B.dosya);
+  if (!M) return null;
+  const outer = new THREE.Group(), inner = new THREE.Group(), olcek = B.olcek * (0.88 + r() * 0.2);
+  inner.rotation.y = -Math.PI / 2; // model +x'e bakıyor; lookAt +z kullandığı için çevir
+  inner.scale.setScalar(olcek);
+  outer.add(inner);
+  const hareket = { uVurus: { value: 0 }, uSalin: { value: r() * 20 }, uGuc: { value: 1 }, uDonus: { value: 0 }, uBoy: { value: M.boy }, uKuyruk: { value: B.kuyruk }, uYuzgec: { value: B.yuzgec }, uTon: { value: DER(B.ton[Math.floor(r() * B.ton.length)]) } };
+  M.parcalar.forEach(p => {
+    const m = new THREE.Mesh(p.geo, balikMalzemesi(p.mat, p.yuzgec, B, hareket));
+    m.castShadow = !p.yuzgec || ['betta', 'japon', 'melek'].includes(id);
+    m.receiveShadow = !p.yuzgec;
+    // arka camdaki buğu katmanı (renderOrder 1) saydam yüzgeçlerin üstüne boyanmasın:
+    // balıklar ondan sonra, su yüzeyi ve camdan önce çizilir
+    m.renderOrder = p.yuzgec ? 2.1 : 2;
+    m.frustumCulled = false; // gölgelendirici köşeleri oynatıyor
+    inner.add(m);
+  });
+  outer.userData = { inner, hareket, vurus: B.vurus, B, dip: !!B.dip, taban: B.taban || 0, yari: (B.yari || 1.6) * olcek / B.olcek, len: M.boy * olcek * 1.35 };
   return outer;
 }
 
@@ -978,7 +1157,14 @@ function fonDokusu(id) {
     stops.forEach(([o, c]) => g.addColorStop(o, c));
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   }, { repeat: false });
-  if (id === 'buzlu') t = dikey([[0, 'rgba(244,250,250,.85)'], [1, 'rgba(196,222,220,.7)']]);
+  if (id === 'buzlu') t = canvasTexture(256, 256, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#f3fbf9'); g.addColorStop(0.45, '#cfe3df'); g.addColorStop(1, '#8fb0ac');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    const o = x.createRadialGradient(w / 2, h * 0.1, 10, w / 2, h * 0.2, w * 0.75); // lambanın filmdeki ışığı
+    o.addColorStop(0, 'rgba(255,255,255,.5)'); o.addColorStop(1, 'rgba(90,130,128,.16)');
+    x.fillStyle = o; x.fillRect(0, 0, w, h);
+  }, { repeat: false });
   else if (id === 'mavi') t = dikey([[0, '#7cbcec'], [0.55, '#2f78bf'], [1, '#0c3a72']]);
   else if (id === 'yesil') t = dikey([[0, '#35613f'], [1, '#0e2215']]);
   else if (id === 'sualti') t = canvasTexture(1024, 768, (x, w, h) => {
@@ -1031,7 +1217,7 @@ function buildFon(g, id, I) {
   const yuk = Math.max(I.H, I.waterTop) - I.y0 + 0.5;
   let mat;
   if (id === 'buzlu') {
-    mat = new THREE.MeshBasicMaterial({ map: fonDokusu(id), transparent: true, opacity: 0.55, depthWrite: false });
+    mat = new THREE.MeshBasicMaterial({ map: fonDokusu(id), transparent: true, opacity: 0.8, depthWrite: false });
   } else if (id === 'siyah' || id === 'beyaz') {
     mat = new THREE.MeshStandardMaterial({ color: id === 'siyah' ? '#121212' : '#f3f2ec', roughness: 0.85, metalness: 0 });
   } else {
@@ -1056,20 +1242,24 @@ function backgroundTexture() {
 }
 
 let woodTopTex = null;
+// Kaide: dikişsiz ahşap damarı (renk + kabartma)
 function woodTexture() {
   if (woodTopTex) return woodTopTex;
-  woodTopTex = canvasTexture(512, 128, (x, w, h) => {
-    x.fillStyle = '#a77b53'; x.fillRect(0, 0, w, h);
-    const r = rng(12);
-    for (let i = 0; i < 70; i++) {
-      x.strokeStyle = `rgba(${r() > 0.5 ? '70,40,20' : '200,160,110'},${0.08 + r() * 0.18})`;
-      x.lineWidth = 0.6 + r() * 2.2;
-      const y0 = r() * h;
-      x.beginPath(); x.moveTo(0, y0);
-      for (let px = 0; px <= w; px += 16) x.lineTo(px, y0 + Math.sin(px * 0.01 + i) * 4 + Math.sin(px * 0.05 + i * 2) * 1.5);
-      x.stroke();
-    }
+  const w = 1024, h = 256, r = rng(12), yuk = document.createElement('canvas');
+  yuk.width = w; yuk.height = h;
+  const y = yuk.getContext('2d');
+  y.fillStyle = '#808080'; y.fillRect(0, 0, w, h);
+  const map = canvasTexture(w, h, x => {
+    x.fillStyle = '#a3744a'; x.fillRect(0, 0, w, h);
+    const cizgi = (y0, a, k1, k2, f, kalin, renk, koyu) => [[x, renk], [y, koyu]].forEach(([c, s]) => {
+      c.strokeStyle = s; c.lineWidth = kalin;
+      for (const o of [0, h, -h]) { c.beginPath(); for (let px = 0; px <= w; px += 16) { const q = px / w * Math.PI * 2; c.lineTo(px, y0 + o + Math.sin(q * k1 + f) * a + Math.sin(q * k2 + f * 2) * a * 0.35); } c.stroke(); }
+    });
+    for (let i = 0; i < 26; i++) cizgi(r() * h, 5 + r() * 8, 1, 3, r() * 6, 8 + r() * 22, `rgba(${r() > 0.5 ? '96,58,30' : '205,160,112'},${0.06 + r() * 0.1})`, 'rgba(128,128,128,0)');
+    for (let i = 0; i < 150; i++) { const g = 0.12 + r() * 0.24; cizgi(r() * h, 4 + r() * 7, 1 + (r() > 0.6 ? 1 : 0), 4, r() * 6, 0.6 + r() * 1.6, `rgba(${r() > 0.35 ? '74,42,20' : '214,172,124'},${g})`, `rgba(50,50,50,${g})`); }
+    for (let i = 0; i < 1600; i++) { const px = r() * w, py = r() * h, b = 4 + r() * 16; x.fillStyle = 'rgba(56,30,14,.28)'; x.fillRect(px, py, b, 0.9); y.fillStyle = 'rgba(20,20,20,.5)'; y.fillRect(px, py, b, 1); }
   });
+  woodTopTex = { map, normal: normalFromCanvas(yuk, 1.1) };
   return woodTopTex;
 }
 
@@ -1102,8 +1292,8 @@ function buildLampBar(L, W, H) {
 export function createAquarium(container, { onModelError, onQuality } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMapping = THREE.NeutralToneMapping; // renkleri soldurmaz (balık ve ürün renkleri gerçeğine yakın kalır)
+  renderer.toneMappingExposure = 0.88;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
@@ -1177,7 +1367,8 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
 
   function applyQuality() {
     const hi = state.quality === 'yuksek';
-    renderer.setPixelRatio(hi ? Math.min(window.devicePixelRatio, 2) : 1);
+    // 4x kenar yumuşatma açık olduğu için ~3 milyon piksel yeterli; büyük ekranlarda kare hızını korur
+    renderer.setPixelRatio(hi ? Math.max(1, Math.min(window.devicePixelRatio, 2, Math.sqrt(3e6 / Math.max(1, container.clientWidth * container.clientHeight)))) : 1);
     sun.shadow.mapSize.set(hi ? 2048 : 1024, hi ? 2048 : 1024);
     if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
     if (hi && !composer) buildComposer();
@@ -1196,10 +1387,25 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
   }
 
   /* --- Akvaryum gövdesi --- */
-  // Cam: yalnızca yansımaları ekler (additive), içeriği süt gibi örtmez
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: '#000000', roughness: 0.03, metalness: 0, clearcoat: 0.1, clearcoatRoughness: 0.03, envMapIntensity: 0.18,
-    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+  // Cam: içeriği örtmez, yalnızca odanın (pencere, tavan ışığı) yansımasını açıya göre ekler
+  const glassMat = new THREE.ShaderMaterial({
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    vertexShader: `varying vec3 vN; varying vec3 vP;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `varying vec3 vN; varying vec3 vP;
+float pencere(vec2 a, vec2 m, vec2 b, float y) { vec2 d = abs(a - m) - b; return (1.0 - smoothstep(-y, y, d.x)) * (1.0 - smoothstep(-y, y, d.y)); }
+void main() {
+  vec3 N = normalize(vN), V = normalize(cameraPosition - vP), R = reflect(-V, N);
+  float F = min(0.035 + 0.965 * pow(1.0 - abs(dot(N, V)), 5.0), 0.15); // sıyırma açısında yan cam bembeyaz olmasın
+  vec2 a = vec2(atan(R.x, R.z), asin(clamp(R.y, -1.0, 1.0)));
+  float isik = 0.16 + 0.22 * smoothstep(-0.4, 0.9, a.y);
+  float p = pencere(a, vec2(-0.72, 0.22), vec2(0.24, 0.42), 0.03);
+  p *= 1.0 - 0.55 * pencere(a, vec2(-0.72, 0.22), vec2(0.012, 1.0), 0.008);
+  isik += 1.9 * p + 0.8 * pencere(a, vec2(1.25, 0.3), vec2(0.3, 0.5), 0.12);
+  gl_FragColor = vec4(vec3(0.95, 1.0, 0.98) * isik * F, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`,
   });
   const glassEdgeMat = new THREE.MeshPhysicalMaterial({ color: '#86c4b0', transparent: true, opacity: 0.6, roughness: 0.05, clearcoat: 1, depthWrite: false });
   const siliconeMat = new THREE.MeshStandardMaterial({ color: '#1e2422', roughness: 0.4, transparent: true, opacity: 0.8 });
@@ -1243,9 +1449,12 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
       g.add(m);
     });
     // Ahşap kaide
-    const wood = woodTexture();
-    wood.repeat.set(Math.max(1, L / 60), 1);
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(L + 8, 4, W + 8), new THREE.MeshStandardMaterial({ map: wood, roughness: 0.55, metalness: 0 }));
+    const wood = woodTexture(), kutu = new THREE.BoxGeometry(L + 8, 4, W + 8), kuv = kutu.attributes.uv, kp = kutu.attributes.position, kn = kutu.attributes.normal;
+    for (let i = 0; i < kuv.count; i++) { // damar ölçüsü her yüzde aynı kalsın
+      const yan = Math.abs(kn.getX(i)) > 0.5;
+      kuv.setXY(i, (yan ? kp.getZ(i) : kp.getX(i)) / 48 + 0.13, (Math.abs(kn.getY(i)) > 0.5 ? kp.getZ(i) : kp.getY(i)) / 14 + (yan ? 0.4 : 0));
+    }
+    const plinth = new THREE.Mesh(kutu, new THREE.MeshStandardMaterial({ map: wood.map, normalMap: wood.normal, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.5, metalness: 0 }));
     plinth.position.y = -2;
     plinth.receiveShadow = plinth.castShadow = true;
     g.add(plinth);
@@ -1293,14 +1502,30 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     const m = side
       // Cam arkasından görünen kesit: sıkışmış/ıslak, biraz daha koyu; normal haritası yok (çizgi oluşmasın)
       ? new THREE.MeshStandardMaterial({ map, color: '#cfc7bd', roughness: 1, metalness: 0, side: THREE.DoubleSide })
-      : new THREE.MeshStandardMaterial({ map, normalMap: normal, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.95, metalness: 0 });
+      : new THREE.MeshStandardMaterial({ map, normalMap: normal, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.95, metalness: 0, vertexColors: true });
     return underwater(m, { caustics: !side });
   }
 
+  let zeminUst = null;
+  // Taş, kök ve bitki diplerinde zemini koyulaştırır (temas gölgesi)
+  function zeminGolgesi(noktalar) {
+    if (!zeminUst) return;
+    const p = zeminUst.geometry.attributes.position, c = zeminUst.geometry.attributes.color, k = new Float32Array(p.count);
+    const yakin = noktalar.filter(q => q.y - surfaceY(q.x, q.z) < 3);
+    for (let i = 0; i < p.count; i++) {
+      let t = 0;
+      for (const q of yakin) { const dx = p.getX(i) - q.x, dz = p.getZ(i) - q.z, R = q.r || 2.6, u = (dx * dx + dz * dz) / (R * R); if (u < 4) t += (q.g || 0.34) * Math.exp(-u * 1.6); }
+      k[i] = 1 - Math.min(0.68, t);
+      c.setXYZ(i, k[i], k[i], k[i]);
+    }
+    c.needsUpdate = true;
+  }
+
   function buildSubstrate(g) {
+    zeminUst = null;
     const I = state.interior, look = ZEMIN_GORUNUM[state.zemin];
     if (!look) return;
-    const nx = 64, nz = 32;
+    const nx = 110, nz = 56;
     const top = new THREE.PlaneGeometry(I.L, I.W, nx, nz);
     top.rotateX(-Math.PI / 2);
     const pos = top.attributes.position;
@@ -1308,7 +1533,8 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     top.computeVertexNormals();
     const uv = top.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / TILE_CM, pos.getZ(i) / TILE_CM);
-    const topMesh = new THREE.Mesh(top, substrateMaterial(state.zemin));
+    top.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.count * 3).fill(1), 3));
+    const topMesh = zeminUst = new THREE.Mesh(top, substrateMaterial(state.zemin));
     topMesh.receiveShadow = true;
     g.add(topMesh);
 
@@ -1359,6 +1585,20 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
       layer(state.zemin, I.y0, null);
     }
 
+    // Yüzeyde gerçek taneler: ön cama yakın yerde daha sık (yakından bakınca zemin düz görünmesin)
+    if (!look.tas) {
+      const r = rng(state.seed * 5 + 1), iri = clamp(look.mm / 10, 0.1, 0.32), n = Math.min(5200, Math.round(I.L * I.W * (look.mm > 2 ? 3.2 : 1.6)));
+      const geo = new THREE.IcosahedronGeometry(0.5, 0), mats = [], renkler = [];
+      for (let i = 0; i < n; i++) {
+        const s = iri * (0.75 + r() * 0.7), x = (r() - 0.5) * (I.L - 0.4), z = I.W / 2 - 0.2 - Math.pow(r(), 1.5) * (I.W - 0.4);
+        mats.push(mat4(x, surfaceY(x, z) + s * 0.12, z, r() * 6, r() * 6, r() * 6, s, s * (0.65 + r() * 0.3), s * (0.8 + r() * 0.3)));
+        renkler.push(new THREE.Color(look.palette[Math.floor(r() * look.palette.length)]));
+      }
+      const m = instanced(geo, underwater(new THREE.MeshStandardMaterial({ roughness: 0.95 }), { caustics: true }), mats, 0.3, r, renkler);
+      m.castShadow = false;
+      g.add(m);
+    }
+
     // İri zeminler: üzerine gerçek taş taneleri
     if (look.tas) {
       const r = rng(state.seed * 7 + 3);
@@ -1407,12 +1647,19 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     const nm = buildWater.normal;
     nm.repeat.set(I.L / 25, I.W / 25);
     waterSurface = new THREE.Mesh(new THREE.PlaneGeometry(I.L - 0.1, I.W - 0.1),
-      new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: 0.04, metalness: 0, normalMap: nm, normalScale: new THREE.Vector2(0.35, 0.35), envMapIntensity: 0.9, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      new THREE.MeshStandardMaterial({ color: '#000000', roughness: 0.04, metalness: 0, normalMap: nm, normalScale: new THREE.Vector2(0.35, 0.35), envMapIntensity: 0.9, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     waterSurface.rotation.x = -Math.PI / 2;
     waterSurface.position.y = I.waterTop;
     waterSurface.renderOrder = 3;
     waterSurface.userData.noAO = true;
     g.add(waterSurface);
+    // Suyun cama değdiği ince parlak çizgi
+    const cizgi = new THREE.MeshBasicMaterial({ color: '#dff3ee', transparent: true, opacity: 0.5, depthWrite: false });
+    [[I.L, 0.05, 0, I.W / 2 - 0.05], [I.L, 0.05, 0, -I.W / 2 + 0.05], [0.05, I.W, I.L / 2 - 0.05, 0], [0.05, I.W, -I.L / 2 + 0.05, 0]].forEach(([a, b, x, z]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(a, 0.16, b), cizgi);
+      m.position.set(x, I.waterTop + 0.02, z); m.renderOrder = 4;
+      g.add(m);
+    });
     // Suda süzülen ince partiküller
     const n = Math.min(400, Math.round(I.L * I.W * h / 180));
     const pp = new Float32Array(n * 3);
@@ -1442,61 +1689,80 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     return pick;
   }
 
+  // Taş, kök ve dekor ürünleri. Döner: epifitlerin tutunacağı noktalar [{ p, n, ornek }]
   function buildHardscape(g, pick, r) {
-    const I = state.interior, anchors = [];
+    const I = state.interior, anchors = [], su = I.waterTop - I.y0;
+    engeller = [];
     const baseSize = clamp(Math.min(I.L, I.W, I.H) * 0.26, 3, 16);
-    state.hardscape.forEach(({ def, adet }) => {
-      for (let k = 0; k < adet; k++) {
-        if (def.tur === 'tas') {
-          if (def.id === 'nehir-tasi') {
-            const c = pick([0.25, 0.8], baseSize * 0.9);
-            const n = 3 + Math.floor(r() * 3);
-            for (let i = 0; i < n; i++) {
-              const s = baseSize * (0.25 + r() * 0.3);
-              const m = buildRock('nehir-tasi', s, r, NEHIR_RENK[Math.floor(r() * NEHIR_RENK.length)]);
-              const x = c.x + (r() - 0.5) * baseSize * 1.4, z = c.z + (r() - 0.5) * baseSize * 0.8;
-              m.position.set(x, surfaceY(x, z) + s * 0.05, z);
-              m.rotation.y = r() * Math.PI * 2;
-              g.add(m);
-              anchors.push(new THREE.Vector3(x, surfaceY(x, z) + s * 0.55, z));
-            }
-          } else if (def.id === 'kayrak') {
-            const c = pick([0.3, 0.85], baseSize);
-            const n = 2 + Math.floor(r() * 2);
-            let y = surfaceY(c.x, c.z);
-            for (let i = 0; i < n; i++) {
-              const s = baseSize * (1 - i * 0.22);
-              const m = buildRock('kayrak', s, r);
-              m.position.set(c.x + (r() - 0.5) * 2, y, c.z + (r() - 0.5) * 1.5);
-              m.rotation.set((r() - 0.5) * 0.15, r() * Math.PI, (r() - 0.5) * 0.15);
-              g.add(m);
-              y += s * 0.32;
-            }
-            anchors.push(new THREE.Vector3(c.x, y, c.z));
-          } else {
-            const s = baseSize * (0.8 + r() * 0.45);
-            const c = pick([0.3, 0.85], s);
-            const m = buildRock(def.id, s, r);
-            const y = surfaceY(c.x, c.z) - s * 0.12;
-            m.position.set(c.x, y, c.z);
-            m.rotation.y = r() * Math.PI * 2;
-            g.add(m);
-            const st = TAS_STIL[def.id];
-            anchors.push(new THREE.Vector3(c.x, y + s * st.scale[1] * 0.9, c.z));
+
+    // Hazır model parçasını zemine oturtur; tutunma noktalarını ve balıkların kaçınacağı noktaları çıkarır
+    const koy = (def, parca, x, z, s, { donus = 0, ayna = false, gomme = 0.02, yatir = 0, tutun = 6 } = {}) => {
+      const m = new THREE.Mesh(parca.geo, parca.mat);
+      m.scale.set(ayna ? -s : s, s, s);
+      m.rotation.set(yatir, donus, 0, 'YXZ');
+      m.castShadow = m.receiveShadow = true;
+      // eğimli zeminde altı boşta kalmasın: ayak izinin alçak noktasına otur
+      const bx = parca.boy.x * s * 0.4, bz = parca.boy.z * s * 0.4, kose = [[0, 0], [bx, bz], [-bx, bz], [bx, -bz], [-bx, -bz]].map(([a, b]) => surfaceY(clamp(x + a, -I.L / 2, I.L / 2), clamp(z + b, -I.W / 2, I.W / 2)));
+      m.position.set(x, (Math.min(...kose) + kose[0]) / 2 - parca.boy.y * s * gomme, z);
+      m.updateMatrix();
+      g.add(m);
+      const ornek = parca.ornek.map(o => ({ p: o.p.clone().applyMatrix4(m.matrix), n: o.n.clone().transformDirection(m.matrix) })).filter(o => o.p.y > kose[0] - 0.3);
+      const esik = m.position.y + parca.boy.y * s * 0.28, tavan = m.position.y + parca.boy.y * s * (def.tur === 'odun' ? 0.74 : 1.1);
+      uzakNoktalar(ornek.filter(o => o.n.y > 0.6 && o.p.y > esik && o.p.y < tavan), tutun).forEach(o => anchors.push({ ...o, ornek }));
+      uzakNoktalar(ornek, 30).forEach(o => engeller.push(o.p));
+      return m;
+    };
+
+    // büyük parçalar önce yerleşsin
+    const sira = { dekor: 0, odun: 1, tas: 2 };
+    const liste = state.hardscape.flatMap(({ def, adet }) => Array.from({ length: adet }, (_, k) => ({ def, k }))).sort((a, b) => sira[a.def.tur] - sira[b.def.tur]);
+    liste.forEach(({ def, k }) => {
+      const model = hazirModel.get(modelAdi(def)), ayna = k % 2 === 1;
+      if (model) {
+        const P = model.parcalar;
+        if (def.id === 'nehir-tasi') {
+          const c = pick([0.25, 0.8], baseSize * 0.9), n = 4 + Math.floor(r() * 3);
+          for (let i = 0; i < n; i++) {
+            const a = i * ALTIN + r(), u = Math.sqrt(i / n) * baseSize * 0.95, s = baseSize / 8 * (0.85 + r() * 0.4) * (i ? 0.85 : 1.15);
+            koy(def, P[i % P.length], c.x + Math.cos(a) * u, c.z + Math.sin(a) * u * 0.7, s, { donus: r() * 6.28, gomme: -0.32, tutun: 2 });
           }
+        } else if (def.id === 'dekor-kayalar') {
+          // Sisli Doruklar: beş sivri kaya, ortada en yükseği
+          const s = Math.min(1.15, (I.L - 4) / 24, (I.W - 3) / 15, su * 0.72 / 15.3), c = pick([0.35, 0.75], Math.min(10 * s, I.L / 3));
+          [[0, -1.6, 0], [6.6, 0.6, 0.5], [-5.8, 0.8, 1.2], [3.2, 4.2, 2.1], [-2.6, 4.4, 3]].forEach(([x, z, d], i) => koy(def, P[i], c.x + (ayna ? -x : x) * s, c.z + z * s, s * (0.94 + r() * 0.12), { donus: d + r() * 0.8, tutun: 1 }));
+        } else if (def.tur === 'tas') {
+          const p = P[0], s = baseSize * (def.id === 'taslasmis-agac' ? 2.5 : def.id === 'kayrak' ? 2.2 : 1.9) * (0.82 + r() * 0.4) / p.boy.x * (k > 1 ? 0.7 : 1), R = p.boy.x * s * 0.46;
+          const c = pick([0.3, 0.8], Math.min(R, I.L / 3));
+          koy(def, p, c.x, c.z, s, { donus: def.id === 'kayrak' || def.id === 'taslasmis-agac' ? (r() - 0.5) * 1.1 : r() * 6.28, ayna, tutun: 5 });
         } else {
-          const w = buildWood(def.id, I, r, def.renk);
-          const c = pick([0.35, 0.8], Math.min(w.userData.radius, I.L / 3));
-          w.position.set(c.x, surfaceY(c.x, c.z) - 0.4, c.z);
-          w.rotation.y = (r() - 0.5) * 0.8;
-          g.add(w);
-          w.updateMatrixWorld(true);
-          // dalların uçları epifit bitkiler için tutunma noktası
-          w.userData.tips.filter((_, i) => i % 2 === 0).slice(0, 6).forEach(t => anchors.push(t.clone().applyMatrix4(w.matrixWorld).sub(g.position)));
+          const p = P[0], urun = def.tur === 'dekor';
+          const s = Math.min(urun ? 1.15 : 1.5, (urun ? 0.52 : 0.66) * I.L / p.boy.x, (I.W - 3) / p.boy.z, su * (urun ? 0.7 : 0.86) / p.boy.y) * (k ? 0.82 : 1);
+          const c = pick([0.42, 0.66], Math.min(p.boy.x * s * 0.42, I.L / 3));
+          const zPay = Math.max(0, I.W / 2 - p.boy.z * s / 2 - 0.6);
+          koy(def, p, c.x, clamp(c.z, -zPay, zPay), s, { donus: (r() - 0.5) * (urun ? 0.5 : 0.6), ayna, gomme: urun ? 0.012 : 0.02, tutun: 7 });
         }
+        return;
+      }
+      // Model henüz inmedi ya da yüklenemedi: kodla çizilen hali
+      const isaret = (x, y, z) => anchors.push({ p: new THREE.Vector3(x, y, z), n: new THREE.Vector3(0, 1, 0), ornek: null });
+      if (def.tur === 'dekor') return;
+      if (def.tur === 'tas') {
+        const s = baseSize * (0.8 + r() * 0.45), c = pick([0.3, 0.85], s), m = buildRock(def.id, s, r, NEHIR_RENK[Math.floor(r() * NEHIR_RENK.length)]), y = surfaceY(c.x, c.z) - s * 0.12;
+        m.position.set(c.x, y, c.z);
+        m.rotation.y = r() * Math.PI * 2;
+        g.add(m);
+        isaret(c.x, y + s * TAS_STIL[def.id].scale[1] * 0.9, c.z);
+      } else {
+        const w = buildWood(def.id, I, r, def.renk), c = pick([0.35, 0.8], Math.min(w.userData.radius, I.L / 3));
+        w.position.set(c.x, surfaceY(c.x, c.z) - 0.4, c.z);
+        w.rotation.y = (r() - 0.5) * 0.8;
+        g.add(w);
+        w.updateMatrixWorld(true);
+        w.userData.tips.filter((_, i) => i % 2 === 0).slice(0, 6).forEach(t => { const p = t.clone().applyMatrix4(w.matrixWorld).sub(g.position); isaret(p.x, p.y, p.z); });
       }
     });
-    return anchors;
+    // epifitler tek parçaya yığılmasın: farklı parçaların noktaları dönüşümlü gelsin
+    return anchors.map((a, i) => [r() + (i % 5) * 0.4, a]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   }
 
   function buildPlants(g, pick, r, anchors) {
@@ -1506,6 +1772,8 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     const zOf = p => zone(p.bilgi[5]).z?.[0] ?? 0;
     items.sort((a, b) => zOf(b) - zOf(a));
     let anchorIdx = 0;
+    bitkiDip = [];
+    const seyrek = clamp(14 / Math.max(1, items.length), 0.45, 1); // kalabalık düzenlerde kare hızı korunsun
 
     items.forEach(p => {
       const d = BITKI_3D[p.foto];
@@ -1521,48 +1789,31 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
       if (d.tip === 'hali') {
         const pw = Math.min(I.L * 0.45, 30), pd = Math.min(I.W * 0.35, 14);
         const c = pick(zn.z, Math.min(pw, pd) / 2);
-        const n = Math.min(3200, Math.round(pw * pd * 8));
-        const mats = [];
-        for (let i = 0; i < n; i++) {
-          const a = r() * Math.PI * 2, rad = Math.sqrt(r());
-          const x = clamp(c.x + Math.cos(a) * rad * pw / 2, -I.L / 2 + 0.5, I.L / 2 - 0.5);
-          const z = clamp(c.z + Math.sin(a) * rad * pd / 2, -I.W / 2 + 0.5, I.W / 2 - 0.5);
-          const h = r() * d.yukseklik * (1 - rad * 0.5);
-          mats.push(mat4(x, surfaceY(x, z) + h, z, -Math.PI / 2 + (r() - 0.5) * 1.2, r() * Math.PI * 2, 0, d.yBoy * (0.7 + r() * 0.6)));
-        }
-        let geo;
-        if (d.yuvarlak < 0.3) geo = leafGeometry(0.15, 0.1);
-        else {
-          geo = new THREE.CircleGeometry(0.5, 10).scale(d.yuvarlak, 1, 1).translate(0, 0.5, 0);
-          geo.setAttribute('t', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(0.6), 3));
-        }
-        const mesh = instanced(geo, leafMaterial(d.renk, d.uc, { textured: d.yuvarlak < 0.3 }), mats, 0.28, r);
-        if (d.yuvarlak < 0.3) mats.forEach((m, i) => mesh.setMatrixAt(i, m.multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2 - 0.3))));
-        mesh.receiveShadow = true;
-        g.add(mesh);
+        g.add(buildHali(d, r, { x: c.x, z: c.z, pw, pd }, surfaceY, I, seyrek));
         return;
       }
       // Epifitler: akvaryumda taş/kök varsa onların üzerine tutunsun
       if (d.taban && anchors.length) {
         const a = anchors[anchorIdx++ % anchors.length];
-        const plant = buildPlant(p.foto, r, Math.max(3, I.waterTop - a.y - 1), { attached: true });
-        plant.position.set(a.x + (r() - 0.5) * 1.5, a.y - 0.6, a.z + (r() - 0.5) * 1.5);
-        plant.rotation.y = r() * Math.PI * 2;
+        const ornek = a.ornek ? a.ornek.map(o => ({ p: o.p.clone().sub(a.p), n: o.n })) : null;
+        const plant = buildPlant(p.foto, r, Math.max(3, I.waterTop - a.p.y - 1), { ornek: ornek || [{ p: new THREE.Vector3(), n: a.n }], seyrek });
+        plant.position.copy(a.p);
         g.add(plant);
         return;
       }
       const radius = d.tip === 'govde' ? 3.5 : d.tip === 'rozet' ? Math.min(between(r, d.boy) * 0.6, 12) : d.taban === 'kutuk' ? 7 : 4;
       const spot = pick(zn.z || [0.3, 0.7], radius);
       const y = surfaceY(spot.x, spot.z);
-      const plant = buildPlant(p.foto, r, Math.max(3, I.waterTop - y - 1));
+      bitkiDip.push({ x: spot.x, y, z: spot.z, r: d.tip === 'rozet' ? 2.6 : 3.6, g: 0.42 });
+      const plant = buildPlant(p.foto, r, Math.max(3, I.waterTop - y - 1), { seyrek });
       plant.position.set(spot.x, y - (d.taban ? 0.4 : 0.2), spot.z);
       plant.rotation.y = r() * Math.PI * 2;
       g.add(plant);
     });
   }
 
-  // Yüzen balıklar: her biri bölgesi içinde rastgele hedeflere doğru yumuşakça yüzer
-  let swimmers = [];
+  // Yüzen balıklar: hedefe doğru süzülür, yavaş döner, taş ve köklerin çevresinden dolaşır
+  let swimmers = [], engeller = [], bitkiDip = [];
   function buildFish(g) {
     const I = state.interior;
     swimmers = [];
@@ -1572,98 +1823,134 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     state.fish.forEach(({ def, adet }) => {
       for (let k = 0; k < adet; k++) {
         const m = buildFishModel(def.id, r);
+        if (!m) return; // modeli inince sahne yenilenir
         const [b0, b1] = def.bolge;
         const f = {
-          def, obj: m, speed: def.id === 'betta' ? 2.2 : def.id === 'koridoras' ? 2.4 : 4.5,
-          pos: new THREE.Vector3((r() - 0.5) * (I.L - 8), I.y0 + water * between(r, [b0, b1]) + 1, (r() - 0.5) * (I.W - 6)),
+          def, obj: m, speed: m.userData.B.hiz || 4,
+          pos: new THREE.Vector3((r() - 0.5) * Math.max(0, I.L - 10), I.y0 + water * between(r, [b0, b1]) + 1, (r() - 0.5) * Math.max(0, I.W - 8)),
+          hiz: new THREE.Vector3(r() > 0.5 ? 1 : -1, 0, (r() - 0.5) * 0.6), donus: 0, yon: null,
           target: new THREE.Vector3(), phase: r() * 10, wait: 0,
-          zone: [b0, b1], offset: new THREE.Vector3((r() - 0.5) * 6, (r() - 0.5) * 2.5, (r() - 0.5) * 4),
+          zone: [b0, b1], offset: new THREE.Vector3((r() - 0.5) * 11, (r() - 0.5) * 4.5, (r() - 0.5) * 6),
         };
         if (def.suru) { schools[def.id] = schools[def.id] || { target: new THREE.Vector3(), timer: 0 }; f.school = schools[def.id]; }
         m.position.copy(f.pos);
-        // arka camdaki buğu katmanı (renderOrder 1) saydam yüzgeçlerin üstüne boyanmasın:
-        // balıklar ondan sonra, su yüzeyi ve camdan önce çizilir
-        m.traverse(o => { if (o.isMesh) o.renderOrder = 2; });
+        m.lookAt(_goal.copy(f.pos).add(f.hiz));
         g.add(m);
         swimmers.push(f);
       }
     });
     swimmers.forEach(f => pickTarget(f, r));
     Object.values(schools).forEach(sc => { sc.target.copy(swimmers.find(f => f.school === sc).pos); });
-    buildFish.r = r;
   }
   function pickTarget(f, r = Math.random) {
-    const I = state.interior, water = I.waterTop - I.y0, m = f.obj.userData.len + 1.5;
+    const I = state.interior, water = I.waterTop - I.y0, m = f.obj.userData.len * 0.6 + 1;
     const x = (r() - 0.5) * Math.max(1, I.L - m * 2), z = (r() - 0.5) * Math.max(1, I.W - m * 2);
-    const floor = surfaceY(x, z);
-    let y = I.y0 + water * between(r, f.zone);
-    y = clamp(y, floor + (f.obj.userData.inner.userData.dip ? 0.9 : 3), I.waterTop - 1.5);
+    const y = clamp(I.y0 + water * between(r, f.zone), surfaceY(x, z) + (f.obj.userData.dip ? f.obj.userData.taban : f.obj.userData.yari + 1.2), I.waterTop - Math.max(1.8, f.obj.userData.yari + 0.4));
     f.target.set(x, y, z);
   }
-  const _dir = new THREE.Vector3(), _look = new THREE.Object3D(), _goal = new THREE.Vector3();
+  const _dir = new THREE.Vector3(), _look = new THREE.Object3D(), _goal = new THREE.Vector3(), _itme = new THREE.Vector3();
   function updateFish(dt, t) {
     if (!swimmers.length) return;
     const I = state.interior;
     const schoolsSeen = new Set();
     swimmers.forEach(f => {
+      const ud = f.obj.userData, h = ud.hareket;
       if (f.school && !schoolsSeen.has(f.school)) {
         schoolsSeen.add(f.school);
         f.school.timer -= dt;
-        if (f.school.timer <= 0) { const tmp = { ...f, target: f.school.target }; pickTarget(tmp); f.school.timer = 4 + Math.random() * 4; }
+        if (f.school.timer <= 0) { const tmp = { ...f, target: f.school.target }; pickTarget(tmp); f.school.timer = 5 + Math.random() * 5; }
       }
       _goal.copy(f.school ? f.school.target : f.target);
       if (f.school) _goal.add(f.offset);
-      if (f.wait > 0) { f.wait -= dt; _goal.copy(f.pos); }
+      if (ud.dip) _goal.y = surfaceY(clamp(f.pos.x, -I.L / 2, I.L / 2), clamp(f.pos.z, -I.W / 2, I.W / 2)) + ud.taban + (ud.B.zipla ? Math.max(0, Math.sin(t * 0.23 + f.phase) - 0.86) * 30 : 0); // arada yüzeye doğru sıçrar
       _dir.subVectors(_goal, f.pos);
       const d = _dir.length();
-      if (!f.school && d < 1.5) {
-        pickTarget(f);
-        if (f.def.id === 'betta' || f.def.id === 'koridoras') f.wait = 1 + Math.random() * 2.5; // arada durup dinlensin
+      if (!f.school && d < 2) { pickTarget(f); if (ud.B.dinlen) f.wait = ud.B.dinlen[0] + Math.random() * (ud.B.dinlen[1] - ud.B.dinlen[0]); }
+      f.wait = Math.max(0, f.wait - dt);
+      if (f.school && ud.dip && !f.wait && Math.random() < dt * 0.12) f.wait = 1 + Math.random() * 3; // dipte yem arar
+      const sp = f.wait > 0 ? (ud.dip ? 0.03 : 0.25) : Math.min(f.speed, 0.5 + d * 0.8) * (0.72 + 0.28 * Math.sin(t * 0.7 + f.phase));
+      _dir.normalize().multiplyScalar(sp);
+      // taş, kök ve dekorların yüzey noktalarından uzak dur
+      const pay = ud.len * 0.32 + 1.1;
+      _itme.set(0, 0, 0);
+      for (const e of engeller) {
+        const dx = f.pos.x - e.x, dy = f.pos.y - e.y, dz = f.pos.z - e.z, q = dx * dx + dy * dy + dz * dz;
+        if (q < pay * pay) { const k = (1 - Math.sqrt(q) / pay) / (Math.sqrt(q) + 0.05); _itme.x += dx * k; _itme.y += (ud.dip ? 0.2 : 1) * dy * k; _itme.z += dz * k; }
       }
-      const sp = f.wait > 0 ? 0.3 : f.speed * (0.7 + 0.3 * Math.sin(t * 0.7 + f.phase));
-      if (d > 0.05) f.pos.addScaledVector(_dir.normalize(), Math.min(d, sp * dt));
-      // akvaryum içinde kal
-      const m = f.obj.userData.len / 2 + 0.5;
-      f.pos.x = clamp(f.pos.x, -I.L / 2 + m, I.L / 2 - m);
-      f.pos.z = clamp(f.pos.z, -I.W / 2 + m, I.W / 2 - m);
-      f.pos.y = clamp(f.pos.y, surfaceY(f.pos.x, f.pos.z) + 0.8, I.waterTop - 1);
+      // sürüdeki komşulara değme
+      for (const o of swimmers) if (o !== f) { const q = f.pos.distanceTo(o.pos), b = (ud.len + o.obj.userData.len) * 0.32; if (q < b && q > 1e-3) _itme.addScaledVector(_look.position.subVectors(f.pos, o.pos), (b - q) / q * 0.5); }
+      _dir.addScaledVector(_itme, 5);
+      _dir.clampLength(0, f.speed * 1.4);
+      f.hiz.lerp(_dir, Math.min(1, dt * (ud.B.donme || 1.8)));
+      f.pos.addScaledVector(f.hiz, dt);
+      const m = ud.len * 0.42 + 0.3;
+      f.pos.x = clamp(f.pos.x, -I.L / 2 + m, Math.max(-I.L / 2 + m, I.L / 2 - m));
+      f.pos.z = clamp(f.pos.z, -I.W / 2 + Math.min(m, I.W * 0.3), I.W / 2 - Math.min(m, I.W * 0.3));
+      f.pos.y = clamp(f.pos.y, surfaceY(f.pos.x, f.pos.z) + (ud.dip ? ud.taban : ud.yari), Math.max(I.waterTop - Math.max(1.2, ud.yari), I.y0 + 2));
       f.obj.position.copy(f.pos);
-      // yüzme yönüne yumuşak dönüş
-      if (d > 0.3 && f.wait <= 0) {
+      f.obj.position.y += Math.sin(t * 0.9 + f.phase) * (ud.dip ? (ud.B.zipla ? 0.04 : 0) : 0.18);
+      const hiz = f.hiz.length();
+      if (hiz > 0.12) {
         _look.position.copy(f.pos);
-        _look.lookAt(f.pos.x + _dir.x, f.pos.y + _dir.y * 0.4, f.pos.z + _dir.z);
-        f.obj.quaternion.slerp(_look.quaternion, Math.min(1, dt * 2.5));
+        const yatay = Math.hypot(f.hiz.x, f.hiz.z) + 0.25, egim = ud.dip && !ud.B.zipla ? 0.05 : 0.32; // balık yatay durur, dik yüzmez
+        _look.lookAt(f.pos.x + f.hiz.x, f.pos.y + clamp(f.hiz.y * 0.45, -yatay * egim, yatay * egim), f.pos.z + f.hiz.z);
+        f.obj.quaternion.slerp(_look.quaternion, Math.min(1, dt * 2.6));
       }
-      // kuyruk ve yüzgeç hareketi
-      const beat = f.wait > 0 ? 2 : f.def.id === 'neon' ? 12 : 7;
-      f.obj.userData.tail.rotation.y = Math.sin(t * beat + f.phase) * (f.def.id === 'betta' ? 0.35 : 0.45);
-      if (f.obj.userData.mixer) f.obj.userData.mixer.update(dt * (f.wait > 0 ? 0.6 : 1));
-      const inner = f.obj.userData.inner;
-      inner.rotation.x = Math.sin(t * beat * 0.5 + f.phase) * 0.04;
-      (inner.userData.wave || []).forEach((w, i) => { w.rotation.x = Math.sin(t * 2.2 + f.phase + i) * 0.12; });
+      // dönerken gövde kıvrılır
+      const yon = Math.atan2(f.hiz.x, f.hiz.z), fark = f.yon === null ? 0 : Math.atan2(Math.sin(yon - f.yon), Math.cos(yon - f.yon));
+      f.yon = yon;
+      f.donus = lerp(f.donus, clamp(fark / Math.max(dt, 1e-3), -1.6, 1.6), Math.min(1, dt * 3));
+      h.uDonus.value = f.donus * 0.5;
+      const oran = clamp(hiz / f.speed, 0, 1.3);
+      h.uGuc.value = 0.35 + 0.75 * oran;
+      h.uVurus.value += dt * ud.vurus * (0.45 + 0.7 * oran);
+      h.uSalin.value += dt * (ud.B.salin || 4) * (0.7 + 0.5 * oran);
     });
   }
 
+  let atilacak = []; // eski içerik, yenisi bir kez çizildikten sonra silinir (gölgelendiriciler yeniden derlenmesin)
   function rebuildContent() {
-    if (contentGroup) { root.remove(contentGroup); disposeTree(contentGroup); }
+    if (contentGroup) { root.remove(contentGroup); atilacak.push(contentGroup); }
     contentGroup = new THREE.Group();
     waterSurface = particles = null;
+    engeller = [];
     const I = state.interior;
     if (I) {
       U.uWaterTop.value = I.waterTop;
+      U.uYari.value.set(I.L / 2, I.W / 2);
       U.uFloor.value = I.y0 + state.kalinlik;
       buildSubstrate(contentGroup);
       const r = rng(state.seed * 131 + 17);
       const pick = spotPicker(r);
       const anchors = buildHardscape(contentGroup, pick, rng(state.seed * 53 + 5));
       buildPlants(contentGroup, pick, r, anchors);
+      zeminGolgesi([...engeller, ...bitkiDip]);
       buildWater(contentGroup);
       buildFish(contentGroup);
     }
     root.add(contentGroup);
   }
-  // betta modeli sahne kurulduktan sonra yüklenirse balıkları onunla yeniden kur
-  bettaHazir.then(gltf => { if (gltf && state.fish?.some(f => f.def.id === 'betta')) rebuildContent(); });
+
+  // Sahnede gereken modelleri indirip içeriği yeniler. İlk açılışta kısa süre beklenir; sonra gelen modeller sahneye eklenir.
+  let istekNo = 0, ilkKurulum = true, sonYenileme = Promise.resolve();
+  function gerekliModeller() {
+    const s = new Set(state.hardscape.map(x => modelAdi(x.def)));
+    state.fish.forEach(x => s.add(BALIK_MODEL[x.def.id].dosya));
+    if (!state.hardscape.length) state.plants.forEach(({ plant }) => { const t = BITKI_3D[plant.foto]?.taban; if (t) s.add(t === 'tas' ? 'tas-seiryu' : 'odun-malezya'); });
+    return [...s].filter(a => !hazirModel.has(a));
+  }
+  function icerikYenile() {
+    const no = ++istekNo, eksik = gerekliModeller(), ilk = ilkKurulum;
+    ilkKurulum = false;
+    if (!eksik.length) { rebuildContent(); return (sonYenileme = Promise.resolve()); }
+    const hepsi = Promise.all(eksik.map(modelYukle));
+    sonYenileme = Promise.race([hepsi, new Promise(r => setTimeout(r, ilk ? 900 : 2500, 'gec'))]).then(s => {
+      if (no !== istekNo) return;
+      rebuildContent();
+      if (s === 'gec') hepsi.then(() => { if (no === istekNo) rebuildContent(); });
+    });
+    return sonYenileme;
+  }
 
   function fitLights() {
     const I = state.interior;
@@ -1766,6 +2053,7 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
       a.needsUpdate = true;
     }
     render();
+    if (atilacak.length) { atilacak.forEach(disposeTree); atilacak = []; }
     // İlk saniyelerde kare hızı düşükse kaliteyi otomatik dengeliye al
     if (!fpsChecked && state.quality === 'yuksek') {
       fpsFrames++; fpsTime += dt;
@@ -1781,6 +2069,7 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     // İlk sahne kurulduktan sonra bir kez çağrılır
     async hazirla() {
       try {
+        await sonYenileme;
         const eski = renderer.getRenderTarget();
         renderer.setRenderTarget(state.quality === 'yuksek' && composer ? composer.readBuffer : null);
         renderer.compile(scene, camera);
@@ -1793,10 +2082,12 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
     },
     async setModel(m) { state.model = { ...m }; await rebuildTank(); },
     get interior() { return state.interior; },
-    setSubstrate(zemin, kalinlik) { state.zemin = zemin; state.kalinlik = kalinlik; rebuildContent(); },
-    setPlants(list) { state.plants = list; rebuildContent(); },
-    setHardscape(list) { state.hardscape = list; rebuildContent(); },
-    setFish(list) { state.fish = list; rebuildContent(); },
+    get kamera() { return { camera, controls, renderer, scene }; },
+    get baliklar() { return swimmers; },
+    setSubstrate(zemin, kalinlik) { state.zemin = zemin; state.kalinlik = kalinlik; icerikYenile(); },
+    setPlants(list) { state.plants = list; icerikYenile(); },
+    setHardscape(list) { state.hardscape = list; icerikYenile(); },
+    setFish(list) { state.fish = list; icerikYenile(); },
     setFon(fon) { state.fon = fon; rebuildContent(); },
     setAll({ zemin, kalinlik, plants, hardscape, fish, fon }) {
       if (zemin !== undefined) { state.zemin = zemin; state.kalinlik = kalinlik; }
@@ -1804,9 +2095,9 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
       if (plants) state.plants = plants;
       if (hardscape) state.hardscape = hardscape;
       if (fish) state.fish = fish;
-      rebuildContent();
+      return icerikYenile();
     },
-    shuffle() { state.seed = (state.seed * 16807 + 11) % 2147483647; rebuildContent(); return state.seed; },
+    shuffle() { state.seed = (state.seed * 16807 + 11) % 2147483647; icerikYenile(); return state.seed; },
     setSeed(s) { state.seed = s; },
     get seed() { return state.seed; },
     setAutoRotate(on) { controls.autoRotate = on; },

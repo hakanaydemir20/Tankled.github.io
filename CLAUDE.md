@@ -72,6 +72,12 @@ Canlıya YÜKLENMEDİ; kullanıcı onaylayınca hosting'e yükle ve Google'a bil
 3D sayfası: yeni .glb eklenince seo.py çalıştır (YUKLU_MODELLER listesini doldurur). 3D sahne hazirla() bitene kadar çizilmez; compileAsync KULLANMA (sahne yenilenirse hata verir).
 Yazı tipi: 'Poppins Yedek' (Arial ölçekli) kaymayı önler; seo.py ekler. .htaccess güvenlik başlıkları yalnız canlı hosting'de çalışır; yükledikten sonra kontrol et.
 
+### 9. 3D "Akvaryumunuzu Oluşturun" (2026-12-29)
+Balık, dekor, taş ve kökler Blender betikleriyle üretilir (`_kaynak/blender/BENIOKU.md`: yeni tür/ürün ekleme adımları orada); modeller `assets/modeller/sahne/`, sahne `assets/akvaryum-3d.js`.
+9 balık: beta, neon, lepistes, koridoras + Japon, melek, kılıçkuyruk, sarı prenses, vatoz (kullanıcı isteği). Bakım değerleri `BALIKLAR`, birlikte olmayacaklar sayfadaki `UYUMSUZ`.
+4. adımda "Tankled dekor ürünleri" grubu var (6 ürün; teraryum ve sera kap olduğu için yok). Suda kullanımı onaysız ürünler için "ürün sayfasına bakın ya da bize yazın" notu durur; akvaryum vaadi ekleme.
+Yayındaki model değişirse `?v=1` sayısını artır. Cam özel gölgelendirici, ton eşleme Neutral; MeshPhysical cam ve compileAsync KULLANMA (yavaş/hatalı).
+
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)
 - Atölye: Ostim OSB, 100. Yıl Blv., 06374 Yenimahalle/Ankara (Google profiliyle aynı) · Pzt–Cmt 10:00–16:00, Pazar kapalı · Tel: +90 531 217 2006 · tankledaquarium@gmail.com
 - Betta Serisi (doğal çam ahşap), Özel Betta Serisi (Endonezya ithal ağaç), Nano Serisi. SİTEDE FİYAT YAZILMAZ (kullanıcı kararı 2026-10-28): "Sipariş için WhatsApp'tan ulaşın" denir; yapısal veride de fiyat yok

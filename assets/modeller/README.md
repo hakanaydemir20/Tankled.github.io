@@ -11,6 +11,8 @@ Bir model dosyası yüklenene kadar o seri sayfada "3D model yakında" olarak g�
 | `nano-serisi.glb` | Nano Serisi |
 | `paludarium-serisi.glb` | Paludarium Serisi |
 
+`sahne/` klasöründeki balık, dekor, taş ve kök modelleri betiklerle üretilir: `_kaynak/blender/BENIOKU.md`. `betta.glb` eski modeldir, sayfada kullanılmıyor.
+
 ## Dışa aktarma (Blender, SketchUp, Fusion 360 vb.)
 
 - Biçim: **glTF Binary (.glb)**, dokular dosyanın içine gömülü olarak.
