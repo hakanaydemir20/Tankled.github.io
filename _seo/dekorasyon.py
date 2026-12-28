@@ -168,13 +168,37 @@ URUNLER = [
             ("Ölçü", "ölçü bilgisi için WhatsApp'tan yazın"),
         ],
     },
+    {
+        "slug": "dogal-gorunumlu-plastik-kayalar",
+        "ad": "Doğal Görünümlü Plastik Kayalar",
+        "ozet": "Farklı ölçü ve kombinasyonlarda sivri kaya dekorları",
+        "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kayalar-teraryum-dekoru.webp",
+        "gorsel_g": 882, "gorsel_y": 551,
+        "gorsel_alt": "Doğal görünümlü plastik kayalar: farklı boylarda sivri kaya dekorları, teraryum ve diorama için",
+        "fotolar": [
+            ("assets/dekorasyon/plastik-kaya-dekoru-farkli-boylar.webp", 560, 720, "Farklı boylarda plastik kaya dekorları yan yana"),
+            ("assets/dekorasyon/plastik-kaya-dekoru-kombinasyon.webp", 464, 483, "Sekiz parçalık boyasız plastik kaya kombinasyonu ahşap masada"),
+        ],
+        "malzeme": "Plastik",
+        "etiket": "Yeni",
+        "aciklama": "Rüzgârın sivrilttiği bir dağ silsilesinin küçük hâli. Uzun ve kısa kayaları yan yana getirdikçe derinlik oluşur; "
+                    "her dizilim başka bir manzara kurar. Kaç parça ve hangi boylarda istediğinizi söyleyin, takımınızı birlikte belirleyelim.",
+        "ozellikler": [
+            ("Ölçü", "farklı ölçülerde üretilir"),
+            ("Takım", "farklı parça sayısı ve kombinasyonlarda hazırlanır"),
+            ("Malzeme", "plastik"),
+            ("Görünüm", "gri taş tonu, keskin hatlı kaya dokusu"),
+            ("Kullanım", "teraryum, diorama ve ev dekoru"),
+            ("Not", "fotoğraflardaki dizilimler örnektir"),
+        ],
+    },
 ]
 
 SSS = [
     ("Plastik kök, kütük ve kayalık akvaryumda kullanılır mı?",
      "Evet. Doğal görünümlü plastik kök, kütük ve kayalık; akvaryum, teraryum ve paludaryum için uygundur."),
     ("Dekorun ölçüsünü seçebilir miyim?",
-     "Evet, kök, kütük ve kayalık istediğiniz ölçüde üretilir. Akvaryumunuzun en, boy ve yüksekliğini WhatsApp'tan yazmanız yeterlidir."),
+     "Evet, kök, kütük, kayalık ve kayalar istediğiniz ölçüde üretilir. Akvaryumunuzun en, boy ve yüksekliğini WhatsApp'tan yazmanız yeterlidir."),
     ("Doğal kök mü, plastik kök mü?",
      "Doğal kök zamanla yumuşar ve suya çay rengi veren tanen salar. Plastik kök çürümez, tanen salmaz ve biçimi değişmez. "
      "Doğal kökün her parçası ise kendine özgüdür; seçim tamamen zevkinize kalmış."),
