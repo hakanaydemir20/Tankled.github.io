@@ -10,8 +10,8 @@ from urllib.parse import quote
 import blog
 
 YOL = "akvaryum-dekorasyonu/"
-BASLIK = "Akvaryum Dekorasyonu: Kütük ve Kayalık Dekoru | Tankled"
-ACIKLAMA = ("Akvaryum ve teraryum dekorasyon ürünleri: doğal görünümlü plastik kütük ve kayalık, "
+BASLIK = "Akvaryum Dekorasyonu: Kök, Kütük ve Kayalık | Tankled"
+ACIKLAMA = ("Akvaryum ve teraryum dekorasyon ürünleri: doğal görünümlü plastik kök, kütük ve kayalık, "
             "istediğiniz ölçüde. "
             "Türkiye'nin 81 iline kargo.")
 KISA = "Dekorasyon"
@@ -53,15 +53,34 @@ URUNLER = [
             ("Görünüm", "koyu gri taş tonu, katmanlı kaya dokusu"),
         ],
     },
+    {
+        "slug": "dogal-gorunumlu-plastik-kok",
+        "ad": "Doğal Görünümlü Plastik Kök",
+        "ozet": "Akvaryum ve teraryum için kemerli kök dekoru",
+        "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-kok-akvaryum-dekoru.webp",
+        "gorsel_g": 1304, "gorsel_y": 784,
+        "gorsel_alt": "Doğal görünümlü plastik kök: kemer biçimli, dallı akvaryum ve teraryum dekoru",
+        "malzeme": "Plastik",
+        "etiket": "Yeni",
+        "aciklama": "İki yana yayılan kökleri ve yukarı uzanan dallarıyla kemer biçiminde bir kök dekoru. Ortasındaki geniş geçit "
+                    "akvaryuma derinlik katar, balıklara içinden yüzecekleri doğal görünümlü bir alan açar.",
+        "ozellikler": [
+            ("Kullanım", "akvaryum, teraryum ve paludaryum"),
+            ("Malzeme", "plastik; ağaç gibi suda çürümez"),
+            ("Ölçü", "isteğe göre farklı ölçülerde üretilir"),
+            ("Görünüm", "kahverengi ağaç tonu, dallı kök dokusu"),
+            ("Not", "görseldeki bitki, kum ve taşlar ürüne dahil değildir"),
+        ],
+    },
 ]
 
 SSS = [
-    ("Plastik kütük ve kayalık akvaryumda kullanılır mı?",
-     "Evet. Doğal görünümlü plastik kütük ve kayalık; akvaryum, teraryum ve paludaryum için uygundur."),
+    ("Plastik kök, kütük ve kayalık akvaryumda kullanılır mı?",
+     "Evet. Doğal görünümlü plastik kök, kütük ve kayalık; akvaryum, teraryum ve paludaryum için uygundur."),
     ("Dekorun ölçüsünü seçebilir miyim?",
-     "Evet, kütük ve kayalık istediğiniz ölçüde üretilir. Akvaryumunuzun en, boy ve yüksekliğini WhatsApp'tan yazmanız yeterlidir."),
-    ("Doğal kök mü, plastik kütük mü?",
-     "Doğal kök zamanla yumuşar ve suya çay rengi veren tanen salar. Plastik kütük çürümez, tanen salmaz ve biçimi değişmez. "
+     "Evet, kök, kütük ve kayalık istediğiniz ölçüde üretilir. Akvaryumunuzun en, boy ve yüksekliğini WhatsApp'tan yazmanız yeterlidir."),
+    ("Doğal kök mü, plastik kök mü?",
+     "Doğal kök zamanla yumuşar ve suya çay rengi veren tanen salar. Plastik kök çürümez, tanen salmaz ve biçimi değişmez. "
      "Doğal kökün her parçası ise kendine özgüdür; seçim tamamen zevkinize kalmış."),
     ("Akvaryuma koymadan önce ne yapmalıyım?",
      "Yeni bir dekoru akvaryuma koymadan önce deterjan kullanmadan ılık suyla durulayın."),
