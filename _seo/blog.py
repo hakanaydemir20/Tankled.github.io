@@ -1861,8 +1861,8 @@ YAZILAR = [
 ]
 
 CSS = """
-  :root{--green:#5c7a5a;--green-deep:#43603f;--green-dark:#33492f;--cream:#f4f1e9;--sand:#cbb98f;--sand-deep:#b8a371;
-    --ink:#2b3329;--muted:#6f7a68;--on-green:#f3f1e7;--radius-sm:18px;--ease:cubic-bezier(.22,.61,.36,1)}
+  :root{--green:#52704f;--green-deep:#43603f;--green-dark:#33492f;--cream:#f4f1e9;--sand:#cbb98f;--sand-deep:#7a683b;
+    --ink:#2b3329;--muted:#5f6a58;--on-green:#f3f1e7;--radius-sm:18px;--ease:cubic-bezier(.22,.61,.36,1)}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--cream);color:var(--ink);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.75;
     -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
@@ -1880,7 +1880,7 @@ CSS = """
   .back:hover{border-color:var(--green);background:rgba(92,122,90,.08)}
   main{flex:1;padding:44px 0 80px}
   .kirinti{font-size:13px;color:var(--muted);margin-bottom:22px}
-  .kirinti a{color:var(--green-deep)} .kirinti a:hover{text-decoration:underline}
+  .kirinti a{color:var(--green-deep);text-decoration:underline;text-underline-offset:3px}
   .intro{text-align:center;max-width:720px;margin:0 auto}
   .intro p{color:var(--muted);margin-top:12px}
   .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:40px}
@@ -1911,12 +1911,12 @@ CSS = """
   .tablo{overflow-x:auto;margin:0 0 20px}
   .tablo table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;line-height:1.5;background:#fff;border-radius:12px}
   .tablo th,.tablo td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(67,96,63,.12)}
-  .tablo th,.tablo td:first-child{font-weight:600;color:var(--green-dark)}
+  .tablo th{font-weight:600;color:var(--green-dark)}
   .etiketler{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .etiketler span{font-size:12px;padding:5px 12px;border-radius:100px;background:rgba(92,122,90,.12);color:var(--green-deep)}
   .cta{margin:44px 0 0;padding:28px;border-radius:var(--radius-sm);background:var(--green);color:var(--on-green)}
   .cta h2{color:var(--on-green);margin:0 0 8px;font-size:22px}
-  .cta p{color:#cdd6c5;margin-bottom:16px}
+  .cta p{color:#e9eee3;margin-bottom:16px}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:100px;background:var(--sand);
     color:var(--green-dark);font-weight:600;font-size:14px;letter-spacing:.03em;margin:4px 8px 4px 0}
   .ilgili{margin-top:44px}
@@ -1940,8 +1940,17 @@ def tarih_tr(t: str) -> str:
     return f"{int(g)} {AYLAR[int(a) - 1]} {y}"
 
 
+def tablo_basliklari(govde: str) -> str:
+    """Tablolarda sutun ve satir basliklarini ekran okuyucu icin isaretler."""
+    def tablo(m):
+        t = m.group(0).replace("<th>", '<th scope="col">')
+        return re.sub(r"<tr><td>(.*?)</td>", r'<tr><th scope="row">\1</th>', t, flags=re.S)
+    return re.sub(r"<table>.*?</table>", tablo, govde, flags=re.S)
+
+
 def iskelet(baslik: str, aciklama: str, onek: str, govde: str) -> str:
     # <!-- SEO --> blogu ve baslik/aciklama seo.py tarafindan yeniden yazilir.
+    govde = tablo_basliklari(govde)
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>

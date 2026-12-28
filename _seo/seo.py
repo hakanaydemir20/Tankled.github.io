@@ -304,7 +304,7 @@ def blok(sayfa: dict, onek: str) -> str:
         "<!-- SEO -->",
         f'<link rel="canonical" href="{adres}" />',
         '<meta name="robots" content="index, follow, max-image-preview:large" />',
-        '<meta name="theme-color" content="#5c7a5a" />',
+        '<meta name="theme-color" content="#52704f" />',
         '<meta name="geo.region" content="TR-06" />',
         '<meta name="geo.placename" content="Ankara" />',
         f'<link rel="icon" type="image/png" sizes="32x32" href="{onek}assets/favicon-32.png" />',
@@ -369,6 +369,7 @@ def ana_sayfa_bloklari() -> None:
         if (KOK / "assets" / "kullanim" / f"{ad}.webp").exists():
             s = re.sub(rf'(<!-- KULLANIM -->.*?href="{re.escape(href)}"><img src=")[^"]*(" alt="[^"]*" width=")\d+(" height=")\d+',
                        rf'\g<1>assets/kullanim/{ad}.webp\g<2>1200\g<3>900', s, count=1, flags=re.S)
+    s = re.sub(r"<!-- DEKOR -->.*?<!-- /DEKOR -->", lambda _: dekorasyon.ana_sayfa_kartlari(), s, count=1, flags=re.S)
     if sayfalar.YORUMLAR:
         ogeler = "\n".join(
             f'      <figure class="yorum reveal"><blockquote>“{esc(y["metin"])}”</blockquote>'
@@ -415,7 +416,7 @@ def alt_bilgi(sayfa: dict) -> None:
         for ad, h in ALT_BAGLANTILAR if h != sayfa["yol"])
     yeni = (f'<footer><nav class="alt-nav" style="margin-bottom:6px">{baglantilar}</nav>'
             f'© <span id="year"></span> Tankled · El yapımı akvaryum, Ankara'
-            f'<div style="font-size:12px;opacity:.75;margin-top:6px">Bu web sitesinin tüm tasarımı Hakan Aydemir tarafından yapılmıştır.</div></footer>')
+            f'<div style="font-size:12px;margin-top:6px">Bu web sitesinin tüm tasarımı Hakan Aydemir tarafından yapılmıştır.</div></footer>')
     s, n = re.subn(r"<footer>.*?</footer>", lambda _: yeni, s, count=1, flags=re.S)
     if n:
         yol.write_text(s, encoding="utf-8")
@@ -491,6 +492,18 @@ FONT_ARALIK = {
 }
 
 
+# Poppins inene kadar gorunen yedek yazi: Arial, Poppins'in genislik/yuksekligine olceklenir (sayfa kaymaz).
+def _yedek(agirlik: str, oran: float, yerel: str) -> str:
+    o = oran / 100
+    return (f"@font-face{{font-family:'Poppins Yedek';font-weight:{agirlik};src:{yerel};size-adjust:{oran}%;"
+            f"ascent-override:{105 / o:.1f}%;descent-override:{35 / o:.1f}%;line-gap-override:{10 / o:.1f}%}}")
+
+
+_INCE = "local('Arial'),local('ArialMT'),local('Roboto')"
+_KALIN = "local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold')"
+YEDEK_YAZI = _yedek("100 500", 111.5, _INCE) + _yedek("600", 106.6, _KALIN) + _yedek("700", 108.4, _KALIN) + _yedek("800", 111.2, _KALIN)
+
+
 def hizlandir(yol: Path) -> None:
     """Sayfa hizi: Poppins kendi sunucumuzdan, telefona 640px gorsel (srcset), hafif logo, kapak gorseline oncelik."""
     if yol.name == "404.html":
@@ -499,12 +512,14 @@ def hizlandir(yol: Path) -> None:
     onek = "../" * (len(yol.relative_to(KOK).parts) - 1)
     font = "<!-- FONT -->" + "".join(
         f'<link rel="preload" href="{onek}assets/font/poppins-{w}-{a}.woff2" as="font" type="font/woff2" crossorigin />'
-        for w in (300, 700) for a in ("latin", "latin-ext")) + "<style>" + "".join(
+        for w in ((300, 800) if yol == KOK / "index.html" else (300, 700)) for a in ("latin", "latin-ext")) + "<style>" + YEDEK_YAZI + "".join(
         f"@font-face{{font-family:Poppins;font-weight:{w};font-display:swap;src:url({onek}assets/font/poppins-{w}-{a}.woff2) format('woff2');unicode-range:{r}}}"
         for w in (300, 400, 500, 600, 700, 800) for a, r in FONT_ARALIK.items()) + "</style><!-- /FONT -->"
     s = re.sub(r"<!-- FONT -->.*?<!-- /FONT -->\n?", "", s, flags=re.S)
     s = re.sub(r'<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>\n?', "", s)
     s = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>\n?', "", s)
+    s = re.sub(r"'Poppins'(?:,'Poppins Yedek')?,\s*sans-serif", "'Poppins','Poppins Yedek',sans-serif", s)
+    s = re.sub(r"font-family:'Poppins'(?=[;}])", "font-family:'Poppins','Poppins Yedek',sans-serif", s)
     if "Poppins" in s:
         s = s.replace("<style>", font + "\n<style>", 1) if "<style>" in s else s.replace("</head>", font + "\n</head>", 1)
 
@@ -518,6 +533,9 @@ def hizlandir(yol: Path) -> None:
         kapak = 'class="kapak"' in e
         if kapak and "fetchpriority" not in e:
             e = e.replace("<img", '<img fetchpriority="high"', 1)
+        if k and 'class="mini-foto"' in e and (yol.parent / f"{k.group(1)}-320.webp").exists():
+            return e.replace(k.group(0), f'{k.group(0)} srcset="{k.group(1)}-320.webp 320w, {k.group(1)}-640.webp 640w" '
+                                         'sizes="(max-width:560px) 30vw, 140px"', 1)
         if k and g and (yol.parent / f"{k.group(1)}-640.webp").exists():
             olcu = ("min(860px, 95vw)" if 'class="buyuk"' in e else  # dekorasyon ayrinti penceresi
                     "(max-width:700px) 60vw, " + ("760px" if kapak else "400px"))
@@ -525,6 +543,16 @@ def hizlandir(yol: Path) -> None:
                                       f'sizes="{olcu}"', 1)
         return e
     s = re.sub(r"<img\b[^>]*>", gorsel, s)
+    yol.write_text(s, encoding="utf-8")
+
+
+def modelleri_yaz() -> None:
+    """3D tasarim sayfasina yuklu .glb dosyalarini bildirir (tarayici olmayan dosyayi sorup hata uretmesin)."""
+    yol = KOK / "akvaryum-olustur" / "index.html"
+    liste = json.dumps(sorted(p.name for p in (KOK / "assets" / "modeller").glob("*.glb")))
+    s = yol.read_text(encoding="utf-8")
+    s, n = re.subn(r"const YUKLU_MODELLER = \[.*?\];", lambda _: f"const YUKLU_MODELLER = {liste};", s, count=1)
+    assert n == 1, "akvaryum-olustur: YUKLU_MODELLER bulunamadi"
     yol.write_text(s, encoding="utf-8")
 
 
@@ -540,6 +568,7 @@ if __name__ == "__main__":
     for d, h in YONLENDIRMELER:
         yonlendirme_isle(d, h)
     site_haritasi()
+    modelleri_yaz()
     for html in KOK.rglob("*.html"):
         if not any(p.startswith((".", "_")) or p == "ig" for p in html.relative_to(KOK).parts[:-1]):
             gtm_isle(html)

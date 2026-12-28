@@ -1,7 +1,7 @@
 # Tankled 3D modelleri
 
 "Akvaryumunuzu Oluşturun" sayfası (`akvaryum-olustur/`) bu klasördeki modelleri kullanır.
-Bir model dosyası yüklenene kadar o seri sayfada "3D model yakında" olarak görünür; yüklendiğinde otomatik seçilebilir olur.
+Bir model dosyası yüklenene kadar o seri sayfada "3D model yakında" olarak görünür; dosya eklenip `python3 -B _seo/seo.py` çalıştırılınca seçilebilir olur.
 
 ## Dosya adları
 

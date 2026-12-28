@@ -47,12 +47,12 @@ Kullanıcı kararı: bu semtlere eve teslimat + yerinde kurulum yapılıyor.
 
 ### 5. Özel Betta Serisi stok kartı (2026-11-05)
 Ana sayfada "Özel Betta Serisi" kartı; tıklayınca stok penceresi (index.html içinde `const OZEL = [...]`).
-Stokta 13 model: BT-NN = ~/Desktop/b1/btN (N=1..13). Stok penceresinde YALNIZ gerçek fotoğraflar (kullanıcı kararı). Satılan model silinmez: index.html OZEL listesinde koda "satildi": true eklenir, "SOLD OUT" mührü (MUHUR svg) çıkar (kullanıcı kararı 2026-12-24). BT-01 satıldı.
+Stokta 13 model: BT-NN = ~/Desktop/b1/btN (N=1..13). Stok penceresinde YALNIZ gerçek fotoğraflar (kullanıcı kararı). Satılan model silinmez: index.html OZEL listesinde koda "satildi": true eklenir, "SOLD OUT" mührü (MUHUR svg) çıkar (kullanıcı kararı 2026-12-24). BT-01 satıldı. BT-03 satıldı (2026-12-29).
 Betta Serisi (çam) stokta tükendi (2026-12-25): kartta SOLD OUT mührü + "özel siparişle, adetli üretim" notu; betta-akvaryumu sayfasında da yazar. Asgari adet belirtilmedi, uydurma.
 assets/ozel/btN/ozel-ahsap-betta-akvaryumu-btN-XX.webp (büyük) ve assets/ozel/btN/k/ (küçük, aynı ad). Kart slaytında 5 Gemini sahnesi (assets/ozel/ahsap-betta-akvaryumu-*.webp).
 Fotoğraflar eğimi düzeltilmiş; yedek: ../yedekler/ozel-betta-bt1-bt13-2026-11-05.zip.
 
-Ana sayfa "En sevilenler" kartları: kartta yalnız fotoğraf + başlık + "Detaylar" butonu görünür; tanıtım, stok notu, özellikler ve WhatsApp bağlantısı <details class="detay"> içinde (kullanıcı isteği 2026-12-29).
+Ana sayfa "En sevilenler" kartları: kartta yalnız fotoğraf + başlık + "Detaylar" butonu görünür; tanıtım, stok notu, özellikler ve WhatsApp bağlantısı <details class="detay"> içinde (kullanıcı isteği 2026-12-29). Özel Betta kartında ayrıca "Model seçin" butonu stok penceresini açar.
 
 ### 6. Günlük Instagram blog gönderisi (2026-12-26)
 ../tankled-otomasyon botu her gün 18:00-20:50 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
@@ -61,10 +61,16 @@ Hikaye (2026-12-28): gönderiden 3–8 dk sonra aynı görsel + aynı alıntı d
 Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorselleri, hikaye_gorselleri), ig/'i push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir.
 
 ### 7. Dekorasyon satış sayfası (2026-12-28)
-akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → URUNLER; yeni ürün = listeye kayıt + assets/dekorasyon/<ad>.webp ve <ad>-640.webp, sonra seo.py.
+akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → URUNLER; yeni ürün = listeye kayıt + assets/dekorasyon/<ad>.webp ve <ad>-640.webp (ilk fotoğrafa ayrıca <ad>-320.webp, ana sayfa mini kartı için), sonra seo.py.
+Ana sayfada "En sevilenler" altındaki mini dekorasyon kartlarını (<!-- DEKOR --> bloğu) seo.py üretir; satılan ürün orada çıkmaz, kart dekorasyon sayfasında ürün penceresini açar (kullanıcı isteği 2026-12-29).
 Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık ve kök için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor. Plastik çerçeveli teraryum: 4 mm cam (kullanıcı bilgisi), ölçüleri bilinmiyor. Minyatür sera: 30 cm uzunluk, 25 cm yükseklik, pleksiglas (kullanıcı metni; hazır bir model açıklamasından, tasarım lisansı soruldu). Kök totem: ölçü bilinmiyor, "plastik" fotoğraftan varsayıldı. Plastik ağaç: malzeme, kullanım ve ölçü kullanıcıdan teyit bekliyor (akvaryum yazılmadı). Plastik kayalar: farklı ölçü ve kombinasyonlarda (kullanıcı bilgisi); akvaryumda kullanım teyit bekliyor; asker figürlü kare bilerek kırpıldı.
 Başlıklar: her ürünün iki kelimelik marka ismi ("isim": Orman Sığınağı, Cam Vadi…) + altında ne olduğu ("ad"); yeni üründe de böyle (kullanıcı isteği 2026-12-29).
 Canlıya YÜKLENMEDİ; kullanıcı onaylayınca hosting'e yükle ve Google'a bildir.
+
+### 8. Lighthouse (2026-12-29)
+50 sayfanın hepsi tarandı ve düzeltildi. Bozmamak için: küçük yazı kontrastı en az 4,5:1 olsun (--green #52704f, --muted #5f6a58, --sand-deep #7a683b; yeşil üstünde --sand-pale / --on-green-muted), WhatsApp yeşili üstünde koyu yazı; her sayfada tek <main>, başlıklar sırayla (h2→h3), metin içi bağlantı altı çizili.
+3D sayfası: yeni .glb eklenince seo.py çalıştır (YUKLU_MODELLER listesini doldurur). 3D sahne hazirla() bitene kadar çizilmez; compileAsync KULLANMA (sahne yenilenirse hata verir).
+Yazı tipi: 'Poppins Yedek' (Arial ölçekli) kaymayı önler; seo.py ekler. .htaccess güvenlik başlıkları yalnız canlı hosting'de çalışır; yükledikten sonra kontrol et.
 
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)
 - Atölye: Ostim OSB, 100. Yıl Blv., 06374 Yenimahalle/Ankara (Google profiliyle aynı) · Pzt–Cmt 10:00–16:00, Pazar kapalı · Tel: +90 531 217 2006 · tankledaquarium@gmail.com

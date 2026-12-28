@@ -232,7 +232,7 @@ CSS = """
   .mini.satildi img{filter:grayscale(.6);opacity:.75}
   .mini .ic{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
   .mini h2{font-size:18px;line-height:1.25}
-  h2 small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:0;color:#7d6a3c}
+  h2 small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--sand-deep)}
   .mini p{color:var(--muted);font-size:12.5px;line-height:1.55}
   .mini .alt{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:7px}
   .mini .detay{border:0;background:none;padding:6px 0;font:500 13px 'Poppins',sans-serif;color:var(--green-deep);cursor:pointer;
@@ -271,6 +271,8 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 document.querySelectorAll('.kucukler button').forEach(b=>b.addEventListener('click',()=>{
   const k=b.querySelector('img'),g=b.closest('dialog').querySelector('.buyuk');g.removeAttribute('srcset');g.src=k.getAttribute('src');g.alt=k.alt;
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const ac=()=>{const d=location.hash&&document.getElementById('d-'+location.hash.slice(1));if(d&&!d.open)d.showModal()};
+addEventListener('hashchange',ac);ac();
 </script>"""
 
 
@@ -282,6 +284,22 @@ def _wa(u: dict) -> str:
 def _baslik(u: dict) -> str:
     """Marka ismi + ne oldugu (arama motorlari ve musteri icin ayni baslikta)."""
     return f"{u['isim']} <small>{u['ad']}</small>"
+
+
+def ana_sayfa_kartlari() -> str:
+    """Ana sayfada En sevilenler'in altindaki mini kartlar; tiklayinca urunun ayrinti penceresi acilir."""
+    ogeler = "\n".join(
+        f'        <li><a href="{YOL}#{u["slug"]}"><img class="mini-foto" src="{u["gorsel"]}" alt="{u["gorsel_alt"]}" '
+        f'width="{u["gorsel_g"]}" height="{u["gorsel_y"]}" loading="lazy"/><span>{u["isim"]}</span></a></li>'
+        for u in URUNLER if not u.get("satildi"))
+    return f"""<!-- DEKOR -->
+    <div class="dekor-mini reveal">
+      <div class="dm-bas"><h3>Yeni dekorasyon ürünleri</h3><a href="{YOL}">Tümünü gör →</a></div>
+      <ul>
+{ogeler}
+      </ul>
+    </div>
+    <!-- /DEKOR -->"""
 
 
 def _fotolar(u: dict) -> list:
@@ -298,7 +316,7 @@ def _kart(u: dict, sira: int) -> str:
     rozet = "Satıldı" if u.get("satildi") else u.get("etiket", "")
     rozet = f'<span class="rozet">{rozet}</span>' if rozet else ""
     return f"""      <div class="mini{' satildi' if u.get('satildi') else ''}" id="{u['slug']}">
-        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{u['isim']}, {u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
+        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{(u.get('etiket') or '') + ': ' if u.get('etiket') and not u.get('satildi') else 'Satıldı: ' if u.get('satildi') else ''}{u['isim']}, {u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
         <div class="ic">
           <h2>{_baslik(u)}</h2>
           <p>{u['ozet']}</p>

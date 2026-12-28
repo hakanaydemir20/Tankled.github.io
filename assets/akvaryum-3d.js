@@ -1741,11 +1741,13 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
   const clock = new THREE.Clock();
   const up = new THREE.Vector3();
   let fpsFrames = 0, fpsTime = 0, fpsChecked = false;
+  let hazir = false; // gölgelendiriciler arka planda derlenene kadar çizme (sayfa kilitlenmesin)
   function render() {
     if (state.quality === 'yuksek' && composer) composer.render();
     else renderer.render(scene, camera);
   }
   renderer.setAnimationLoop(() => {
+    if (!hazir) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.1);
     U.uTime.value += dt;
     controls.update();
@@ -1776,6 +1778,19 @@ export function createAquarium(container, { onModelError, onQuality } = {}) {
 
   const api = {
     onAutoRotate: null,
+    // İlk sahne kurulduktan sonra bir kez çağrılır
+    async hazirla() {
+      try {
+        const eski = renderer.getRenderTarget();
+        renderer.setRenderTarget(state.quality === 'yuksek' && composer ? composer.readBuffer : null);
+        renderer.compile(scene, camera);
+        renderer.setRenderTarget(eski);
+        // compileAsync yerine kendi beklememiz: sahne bu sırada yenilenirse o hata veriyor
+        const son = performance.now() + 4000;
+        while (performance.now() < son && !renderer.info.programs.every(p => p.isReady())) await new Promise(r => setTimeout(r, 16));
+      } catch { /* desteklenmiyorsa ilk karede derlenir */ }
+      hazir = true;
+    },
     async setModel(m) { state.model = { ...m }; await rebuildTank(); },
     get interior() { return state.interior; },
     setSubstrate(zemin, kalinlik) { state.zemin = zemin; state.kalinlik = kalinlik; rebuildContent(); },
