@@ -149,6 +149,25 @@ URUNLER = [
             ("Not", "görseldeki bitki, kök, kum ve taşlar ürüne dahil değildir"),
         ],
     },
+    {
+        "slug": "dogal-gorunumlu-plastik-agac",
+        "ad": "Doğal Görünümlü Plastik Ağaç",
+        "ozet": "Teraryum ve diorama için bonsai formlu ağaç dekoru",
+        "gorsel": "assets/dekorasyon/dogal-gorunumlu-plastik-agac-teraryum-dekoru.webp",
+        "gorsel_g": 1312, "gorsel_y": 912,
+        "gorsel_alt": "Doğal görünümlü plastik ağaç: bonsai formlu, kıvrımlı dallı teraryum ve diorama dekoru",
+        "malzeme": "Plastik",
+        "etiket": "Yeni",
+        "aciklama": "Yapraklarını dökmüş yaşlı bir ağacın sessiz duruşu. Geniş kökleri zemine yayılır, kıvrımlı dalları göğe uzanır. "
+                    "Dallarına biraz yosun sardığınızda teraryumunuzun ortasında minik bir bonsai belirir.",
+        "ozellikler": [
+            ("Kullanım", "teraryum, diorama ve ev dekoru"),
+            ("Malzeme", "plastik"),
+            ("Biçim", "geniş köklü, kıvrımlı dallı bonsai formu"),
+            ("Görünüm", "koyu kahverengi ağaç tonu, kabuk dokusu"),
+            ("Ölçü", "ölçü bilgisi için WhatsApp'tan yazın"),
+        ],
+    },
 ]
 
 SSS = [
