@@ -35,11 +35,11 @@ Google Search Console: alan adı mülkü sc-domain:tankled.com.tr doğrulandı (
 DirectAdmin DNS'te; SİLME), sitemap.xml gönderildi, ana sayfa için dizine ekleme istendi (2026-10-29).
 Hosting güncel (2026-10-29, SEO anahtar kelime güncellemesi dahil).
 Hosting güncel (2026-11-21): son yükleme GTM-PR932KHM dahil.
-Hosting güncel (2026-12-29 21:10): demo ile aynı, commit a39f61d (36 dosya canlıda birebir doğrulandı); sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/, *.md yüklenmez). Önce assets, sonra sayfalar, en son .htaccess.
+Hosting güncel (2026-12-29 23:06): demo ile aynı, commit 0919cc8 (canlıda birebir doğrulandı); sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/, *.md yüklenmez). Önce assets, sonra sayfalar, en son .htaccess.
 Zip'te .htaccess varsa onu en son aç. Google bildirimleri Hakan Aydemir'in Chrome profilinden yapılır (kullanıcı kararı); günde ~10 dizine ekleme isteği kotası var.
 Dizine ekleme istendi (2026-12-29): akvaryum-dekorasyonu, akvaryum-olustur, blog/eryaman-, sincan-, yenimahalle-, batikent-akvaryum. blog/3-renk-abajur zaten dizinde. Bekleyen yok. blog/yilbasi-kosesi-salon-susleme da istendi (2026-12-29, sitemap yeniden gönderildi).
 Görsel adları anahtar kelimeli (Google Görseller): yeni görsele de böyle ad ver, ad değiştirirsen .htaccess'e 301 ekle. sitemap.xml görselleri de listeler (seo.py sayfa_gorselleri).
-Hız (2026-12-26): seo.py `hizlandir` Poppins'i assets/font'tan yükler, kapak görseline öncelik ve srcset verir. 800px'ten geniş her yeni görselin yanına <ad>-640.webp koy.
+Hız (2026-12-26): seo.py `hizlandir` Poppins'i assets/font'tan yükler, kapak görseline öncelik ve srcset verir. 800px'ten geniş her yeni görselin yanına <ad>-640.webp koy. Görseller tarayıcıda 30 gün saklanır: canlıdaki görseli değiştirirken yeni ad ver + 301.
 Bitki/balık fotoğrafları .webp. GTM sayfa yüklendikten sonra çalışır.
 Blog SEO: yazıya "guncel" + "ilgili" alanı eklenirse seo.py içindekiler, h3 sorular, FAQPage şeması ve kendi og:image'ını üretir; govde başına <div class="ozet"> kısa cevap koy.
 Google Tag Manager GTM-PR932KHM tüm sayfalarda (_seo/seo.py gtm_isle ekler; GA4 etiketi GTM içinden yönetilir).
@@ -57,8 +57,8 @@ Ana sayfa "En sevilenler" kartları: kartta yalnız fotoğraf + başlık + "Deta
 ### 6. Günlük Instagram blog gönderisi (2026-12-26)
 ../tankled-otomasyon botu her gün 18:00-20:50 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
 Metinler: ../tankled-otomasyon/icerik/blog_gonderileri.yaml; görseller: ig/blog/<slug>.jpg (araclar/blog_gorselleri.py yapar, SİLME).
-Hikaye: gönderiden 3–8 dk sonra gönderinin kendisi hikayede kart olarak görünür (profil adı + fotoğraf + alıntı; kullanıcı isteği 2026-12-29); görseller ig/hikaye/<slug>-<alıntı sırası>.jpg (araclar/hikaye_gorselleri.py yapar, SİLME). Instagram API'si dokunulabilir gönderi çıkartması eklemez; o yalnız uygulamadan elle yapılır. Kapatma: HIKAYE_GUNLUK=0.
-Belli saatte tek seferlik gönderi: yaml kaydına zaman: "YYYY-AA-GG SS:DD" yaz (günlük gönderiden ayrı, en çok 5 saat gecikir). İsteğe bağlı alanlar: gorsel (kapak yerine başka görsel), not, hikaye_not.
+Hikaye: gönderiden 3–8 dk sonra gönderi hikayede kart olarak görünür (profil adı + fotoğraf); yazı olarak YALNIZ "Gönderinin tamamı profilimizde" yazar, alıntı/not ekleme (kullanıcı kararı 2026-12-29). Görseller ig/hikaye/<slug>.jpg (araclar/hikaye_gorselleri.py yapar, SİLME). Instagram API'si dokunulabilir gönderi çıkartması eklemez; o yalnız uygulamadan elle yapılır. Kapatma: HIKAYE_GUNLUK=0.
+Belli saatte tek seferlik gönderi: yaml kaydına zaman: "YYYY-AA-GG SS:DD" yaz (günlük gönderiden ayrı, en çok 5 saat gecikir). İsteğe bağlı alanlar: gorsel (kapak yerine başka görsel), not.
 Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorselleri, hikaye_gorselleri), ig/'i push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir; ücretsiz sahne: `_kaynak/blender/yilbasi-salonu/` (gerçek BT-07 dokulu 3D salon, geniş ve dikey kamera).
 
 ### 7. Dekorasyon satış sayfası (2026-12-28)
