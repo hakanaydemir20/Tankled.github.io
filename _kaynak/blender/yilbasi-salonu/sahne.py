@@ -236,19 +236,6 @@ for i in range(420):
     z=.25+1.8*(i/420)**1.1; yn=i*.71+random.uniform(-.12,.12); r=ar(z)*random.uniform(.72,1.0); kopya(kk,(AX+r*math.cos(yn),AY+r*math.sin(yn),z+random.uniform(-.02,.02)))
 
 # ---------- konsol ustu
-def kozalak(ad,H,Rr,m):
-    nk=[];f=[]; n=95
-    for i in range(n):
-        t=i/n; h=H*(.04+.92*t); r=Rr*math.sin(math.pi*(.16+.8*t))**.8; yn=i*2.39996; s=(.30*Rr+.55*Rr*math.sin(math.pi*(.2+.7*t))); eg=.15+1.05*t; M_=Matrix.Translation((0,0,h))@Matrix.Rotation(yn,4,'Z')@Matrix.Translation((r*.42,0,0))@Matrix.Rotation(-eg,4,'Y'); k=len(nk)
-        nk+=[tuple(M_@Vector(p)) for p in ((0,-s*.2,0),(0,s*.2,0),(s*.62,s*.42,.0015),(s*.62,-s*.42,.0015),(s*.95,s*.2,.004),(s*.95,-s*.2,.004),(s*.62,0,.004),(s*.62,s*.4,-.0022),(s*.62,-s*.4,-.0022),(s*.95,0,-.001))]; f+=[(k,k+1,k+2,k+6,k+3),(k+3,k+6,k+4,k+5),(k+6,k+2,k+4),(k+1,k,k+8,k+7),(k+7,k+8,k+9),(k+2,k+7,k+9,k+4),(k+8,k+3,k+5,k+9)]
-    f.append(None); f.pop(); o=ag(ad,nk,f,m); gv=kure('g',(0,0,H*.5),Rr*.55,m); gv.scale=(1,1,H/Rr*.85); return o,gv
-km=duz('kozalak','#6f4a2f',.75); koz,kozg=kozalak('koz',.052,.021,km)
-bpy.context.view_layer.update()
-def koz_koy(p,don,olc=1):
-    e=bpy.data.objects.new('kz',None); kol.objects.link(e); e.location=p; e.rotation_euler=don; e.scale=(olc,)*3
-    for o in (koz,kozg): k=bpy.data.objects.new('kzz',o.data); kol.objects.link(k); k.parent=e; k.location=o.location; k.scale=o.scale
-for p,d,o in (((-.10,.085,.766),(1.35,0,.5),1.05),((-.175,.12,.771),(1.45,0,-1.0),.95),((.385,.06,.766),(1.4,0,2.2),1.0)): koz_koy(p,d,o)
-for o in (koz,kozg): kalip(o)
 # yesillik seridi: konsolun arkasi
 random.seed(5)
 for x,yb in [(q,.34) for q in np.linspace(-.46,-.06,8)]+[(q,.375) for q in np.linspace(.36,1.1,9)]:
