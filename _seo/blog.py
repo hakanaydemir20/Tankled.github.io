@@ -1264,6 +1264,119 @@ YAZILAR = [
 """,
     },
     {
+        "slug": "yilbasi-kosesi-salon-susleme", "guncel": "2026-12-29", "ilgili": ['yilbasi-dekorasyonu-fikirleri', 'yilbasi-hediyesi-onerisi', 'betta-akvaryumu-kurulumu'],
+        "baslik": "Yılbaşı Köşesi Nasıl Yapılır? Salon Süsleme 2027 | Tankled",
+        "h1": "Yılbaşı köşesi nasıl yapılır? Salon süsleme, ışıklar ve betta akvaryumlu örnek",
+        "aciklama": "Evde yılbaşı köşesi yapımı: yer seçimi, adım adım salon süsleme, yılbaşı konsepti ve ışıkları, kahve ve fotoğraf köşesi, betta akvaryumlu örnek düzen.",
+        "tarih": "2026-12-29",
+        "gorsel": "assets/blog/yilbasi-kosesi-salon-susleme.webp", "gorsel_g": 1600, "gorsel_y": 900,
+        "gorsel_alt": "Yılbaşı köşesi: süslü çam ağacı, konsolda ışığı yanan ahşap Tankled betta akvaryumu, çam dalları, hediye paketleri ve karlı pencere",
+        "etiketler": ["yılbaşı köşesi", "yılbaşı salon süsleme", "yılbaşı ışıkları", "yılbaşı konsepti"],
+        "govde": """
+<div class="ozet"><p><strong>Kısa cevap:</strong> Yılbaşı köşesi için salonda tek bir yüzey seçin: konsol, sehpa ya da pencere önü. Ortaya ışığı olan bir parça koyun, bir yanına uzun, diğer yanına alçak süsler yerleştirin. Çam dalını arkadan şerit hâlinde geçirin, sıcak tonlu ip ışığı dalların arasına saklayın ve yüzeyin üçte birini boş bırakın. Malzeme hazırsa bir saat yeter.</p></div>
+<p><strong>Yılbaşı köşesi</strong>, evin tamamını süslemeden yılbaşı havası kurmanın en kısa yoludur. Bu yazıda yer seçimini, sıralı yapımı, ışığı ve sık yapılan hataları anlattık. Örnek olarak da kendi işimizi kullandık: konsolda, ışığı yanan ahşap gövdeli bir betta akvaryumu. Sizde akvaryum yoksa aynı düzen bir abajurla ya da büyük bir bitkiyle de kurulur.</p>
+
+<h2>Yılbaşı köşesi evin neresine kurulur?</h2>
+<p>Üç şeye bakın: arkasında düz bir duvar olsun, yakınında priz bulunsun ve koltuktan görünsün. Geçiş yolunda kalan süsler birkaç günde dağılır.</p>
+<div class="tablo"><table>
+<thead><tr><th>Yer</th><th>Gereken en az genişlik</th><th>Ne iyi durur</th></tr></thead>
+<tbody>
+<tr><td>Konsol ya da büfe</td><td>80 cm</td><td>Işıklı parça, dal şeridi, üç paket</td></tr>
+<tr><td>Pencere önü</td><td>60 cm</td><td>Asılı kâğıt yıldız, alçak yeşillik</td></tr>
+<tr><td>Koltuk yanı sehpa</td><td>40 cm</td><td>Tek ışık, bir dal, bir kupa</td></tr>
+<tr><td>Oda köşesi, zemin</td><td>1 metre</td><td>Ağaç, altında paketler</td></tr>
+<tr><td>Kitaplık rafı</td><td>Bir raf boyu</td><td>İnce ip ışık, iki üç küre süs</td></tr>
+</tbody></table></div>
+
+<h2>Evde yılbaşı köşesi yapımı: 6 adım</h2>
+<ol>
+  <li><strong>Yüzeyi boşaltın.</strong> Çerçeve, kumanda, şarj aleti kalksın. Tozunu alın; ışık altında toz görünür.</li>
+  <li><strong>Işıklı parçayı yerleştirin.</strong> Tam ortaya değil, biraz sağa ya da sola koyun. Göz ortadaki eşyayı hemen geçer, kaymış olanda durur.</li>
+  <li><strong>Çam dallarını serin.</strong> Dalları arkaya, duvar dibine yatırın. Uçları iki yöne baksın ki şerit doğal dursun.</li>
+  <li><strong>İp ışığı saklayın.</strong> Kabloyu dalların altından geçirin, ampuller üstte kalsın. Pil kutusunu paketin arkasına koyun.</li>
+  <li><strong>Süsleri üçlü kümeleyin.</strong> Üç küre, iki kozalak gibi. Tek tek dağıtılan süsler masada unutulmuş gibi görünür.</li>
+  <li><strong>Geri çekilip bakın.</strong> Kapıdan bir fotoğraf çekin. Fotoğrafta gözünüze batan şeyi kaldırın; çoğu zaman eklemek değil, eksiltmek gerekir.</li>
+</ol>
+
+<h2>Yılbaşı konsepti: dört hazır renk tarifi</h2>
+<p>Alışverişe çıkmadan önce bir <strong>yılbaşı konsepti</strong> seçin. Yoksa evde birbirini tutmayan süsler birikir.</p>
+<div class="tablo"><table>
+<thead><tr><th>Konsept</th><th>Renkler</th><th>Malzeme</th></tr></thead>
+<tbody>
+<tr><td>Kış ormanı</td><td>Koyu yeşil, ceviz, bordo</td><td>Çam dalı, kozalak, kadife kurdele</td></tr>
+<tr><td>İskandinav</td><td>Krem, açık ahşap, gri</td><td>Keten, kâğıt yıldız, kuru dal</td></tr>
+<tr><td>Nostaljik</td><td>Kırmızı, yeşil, altın</td><td>Cam küre, ekose kumaş, eski kartpostallar</td></tr>
+<tr><td>Altın ve krem</td><td>Krem, bal, mat altın</td><td>Cam, pirinç, beyaz seramik</td></tr>
+</tbody></table></div>
+<p>Kapaktaki sahnede kış ormanı tarifini kullandık: ceviz konsol, çam dalı, bordo kurdele ve az miktarda altın küre. Vurgu rengi bordo üç yerde geçiyor: ağaçta, çelenkte ve paketlerde.</p>
+
+<h2>Yılbaşı salon süsleme: geniş açıdan bakınca ne görünmeli?</h2>
+<p>Süslerken burnumuzun dibine bakarız, misafir ise köşeyi kapıdan görür. <strong>Yılbaşı salon süslemesi</strong> yaparken odaya geniş açıyla bakmak işi kolaylaştırır:</p>
+<ul>
+  <li><strong>Üçgen kurun:</strong> En yüksek parça bir uçta (ağaç ya da uzun dallar), orta boy parça ortada, en alçak parça diğer uçta olsun.</li>
+  <li><strong>Duvarı kullanın:</strong> Konsolun üstüne tek bir çelenk yeter. Yanına bir şey daha asmayın.</li>
+  <li><strong>Pencereyi katın:</strong> Akşam camın koyu mavisi sıcak ışığı öne çıkarır. Kâğıt yıldızı perdeye değil cama yakın asın.</li>
+  <li><strong>Boşluğa dokunmayın:</strong> Konsolun bir bölümü boş kaldığında köşe derli toplu görünür.</li>
+</ul>
+<p>Masa, mutfak ve balkon için fikirler <a href="../yilbasi-dekorasyonu-fikirleri/">yılbaşı dekorasyonu fikirleri</a> yazımızda.</p>
+
+<h2>Yılbaşı ışıkları köşede nasıl kullanılır?</h2>
+<p>İyi bir köşede üç ayrı ışık bulunur: ana ışık, küçük noktalar ve uzaktan gelen hafif bir aydınlık. Tavan lambası bunların hiçbiri değildir, kapatın.</p>
+<ul>
+  <li><strong>Ana ışık:</strong> Abajur, ışıklı teraryum ya da akvaryum. Köşenin nereye baktığını bu belirler.</li>
+  <li><strong>Küçük noktalar:</strong> Sıcak beyaz (2700–3000K) <strong>yılbaşı ışıkları</strong>. Küçük bir konsola 3–5 metrelik ip ışık yeter.</li>
+  <li><strong>Uzak ışık:</strong> Odanın öbür ucunda kısık bir lamba. Köşe karanlıkta asılı kalmaz.</li>
+</ul>
+<p>Yanıp sönen modu kapatın, sabit ışık daha sakin durur. Hangi tonun nereye uyduğunu <a href="../3-renk-abajur/">3 renk abajur</a> rehberimizde anlattık.</p>
+
+<h2>Betta akvaryumuyla yılbaşı köşesi</h2>
+<p>Akvaryumun kendi ışığı, yeşili ve hareketi vardır; süse az iş kalır. 14 × 14 cm tabanlı küçük bir <a href="../../betta-akvaryumu/">betta akvaryumu</a> dar bir konsola da sığar. Düzeni kurarken şunlara dikkat edin:</p>
+<ul>
+  <li><strong>Süs dışarıda kalsın:</strong> Suya sim, boyalı kozalak, çam dalı ya da küre atmayın. Süsleri akvaryumun yanına dizin.</li>
+  <li><strong>Üstünü kapatmayın:</strong> Kapağa dal, kurdele ve ip ışık koymayın. Bakım ve yemleme için elinizin girdiği taraf açık kalsın.</li>
+  <li><strong>Elektriği ayırın:</strong> İp ışığın fişi ve pil kutusu suyun sıçrayabileceği yerde durmasın.</li>
+  <li><strong>Işık tonu:</strong> Akşam 3000K sıcak ton ahşabı öne çıkarır, gündüz 6500K bitkilere yarar.</li>
+</ul>
+<h3>Yılbaşı gecesi beta için ne yapmalı?</h3>
+<p>Balığı en çok titreşim ve ani ışık değişimi ürkütür. Hoparlörü akvaryumla aynı mobilyaya koymayın. Misafirlere cama vurmamalarını ve yem atmamalarını söyleyin. Gece ışığı kapatın, kapatırken odada kısık bir lamba açık olsun; ortalık bir anda kararmasın. Büyük su değişimini ve yeni balık almayı ocak ayına bırakın.</p>
+
+<h2>Yılbaşı kahve köşesi ve fotoğraf köşesi</h2>
+<h3>Yılbaşı temalı kahve köşesi</h3>
+<p>Kahve makinesinin yanına bir tepsi koyun. İçine iki kupa, bir kavanoz tarçın çubuğu ve küçük bir çam dalı sığar. Kupaları tek renk seçerseniz tepsi süslü görünür, ayrıca süs gerekmez.</p>
+<h3>Yılbaşı fotoğraf köşesi</h3>
+<p>Kişiyi duvardan bir adım öne alın, ışığı yandan verin. Telefonu göğüs hizasında tutun ve flaşı kapatın. Arkadaki ip ışıklar böyle yumuşak noktalar hâlinde çıkar.</p>
+
+<h2>Son gün için bir saatlik plan</h2>
+<ul>
+  <li><strong>İlk 10 dakika:</strong> Yüzeyi boşaltın, ışıklı parçayı seçin.</li>
+  <li><strong>Sonraki 20 dakika:</strong> Çiçekçiden alınan üç dört dalı serin, ip ışığı geçirin.</li>
+  <li><strong>Sonraki 20 dakika:</strong> Kraft kâğıdına iki üç boş kutu sarın, kurdele bağlayın.</li>
+  <li><strong>Son 10 dakika:</strong> Tavan ışığını kapatın, kapıdan fotoğraf çekin, fazlayı kaldırın.</li>
+</ul>
+<p>Kutulardan birinin içi dolu olsun derseniz <a href="../yilbasi-hediyesi-onerisi/">yılbaşı hediyesi önerileri</a> yazımıza göz atın.</p>
+
+<h2>En sık yapılan beş hata</h2>
+<ul>
+  <li>Soğuk beyaz ve sıcak beyaz ışığı aynı köşede kullanmak.</li>
+  <li>Bütün süsleri aynı boyda seçmek.</li>
+  <li>Kabloyu öne sarkıtmak.</li>
+  <li>Yanan mumu dalın, perdenin ya da kurdelenin yanına koymak. Bu düzende mum yerine LED mum kullanın.</li>
+  <li>Uyurken ya da evden çıkarken süs ışıklarını fişte bırakmak.</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<p><strong>Evde yılbaşı köşesi nasıl yapılır?</strong> Priz yakınında bir yüzeyi boşaltın, ışıklı bir parça koyun, arkasına çam dalı şeridi serin, araya sıcak tonlu ip ışık geçirin ve süsleri üçlü kümeler hâlinde dizin.</p>
+<p><strong>Yılbaşı salon süslemesi için ne gerekir?</strong> Üç dört çam dalı, bir ip ışık, bir düzine küre süs, birkaç kozalak, kraft kâğıdı ve kurdele. Ağaç isteğe bağlıdır.</p>
+<p><strong>Yılbaşı ışıkları hangi renk olmalı?</strong> Salonda 2700–3000K sıcak beyaz en rahat görünendir. Renkli ışık kullanacaksanız tek bir yerde, tercihen ağaçta kullanın.</p>
+<p><strong>Küçük salonda yılbaşı köşesi olur mu?</strong> Olur. 40 cm genişliğinde bir sehpa ya da tek bir kitaplık rafı yeter. Yerde yer kaplamayan asılı yıldız ve duvar çelengi seçin.</p>
+<p><strong>Akvaryumun üstüne yılbaşı süsü konur mu?</strong> Koymayın. Süs suya düşebilir, boyası ve simi suya karışabilir. Süsleri yanına dizin, üstünü ve kapağını açık bırakın.</p>
+<p><strong>Yılbaşı köşesi ne zaman kaldırılır?</strong> Çoğu ev ocağın ilk haftasında kaldırır. Çam dalları iğne dökmeye başladıysa beklemeyin, kuru dal kolay tutuşur.</p>
+
+<h2>Süsler kalkınca köşede ne kalsın?</h2>
+<p>Ocakta küreler kutuya girer, ışıklı parça yerinde kalır. <a href="../../betta-akvaryumu/">Tankled betta akvaryumları</a> doğal ahşaptan elde üretilir ve her birinin damarı farklıdır. Özel Betta Serisi'ndeki hazır modelleri ana sayfadaki <a href="../../#products">ürünler bölümünde</a> görebilirsiniz. Köşenizin fotoğrafını gönderin, uygun modeli birlikte seçelim: <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20y%C4%B1lba%C5%9F%C4%B1%20k%C3%B6%C5%9Fem%20i%C3%A7in%20betta%20akvaryumu%20modellerini%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a>.</p>
+""",
+    },
+    {
         "slug": "yilbasi-dekorasyonu-fikirleri", "guncel": "2026-12-26", "ilgili": ['yilbasi-hediyesi-onerisi', 'dekoratif-abajur-fikirleri', 'ahsap-akvaryum-fikirleri'],
         "baslik": "Yılbaşı Dekorasyonu Fikirleri 2027: Ev ve Masa | Tankled",
         "h1": "Yılbaşı dekorasyonu fikirleri 2027: salon, masa ve ağaçsız süsleme",
@@ -1327,7 +1440,7 @@ YAZILAR = [
 <p>Dalı parktan ya da ormandan kesmeyin; çiçekçiler aralıkta kesilmiş dal satar, budama artıkları da iş görür.</p>
 
 <h2>Evde yılbaşı köşesi nasıl yapılır?</h2>
-<p><strong>Yılbaşı köşesi</strong> için bir metrekare yeter. Pencere önü, koltuk yanı ya da mutfak tezgâhının ucu uygundur.</p>
+<p><strong>Yılbaşı köşesi</strong> için bir metrekare yeter. Pencere önü, koltuk yanı ya da mutfak tezgâhının ucu uygundur. Adım adım yapımı <a href="../yilbasi-kosesi-salon-susleme/">yılbaşı köşesi nasıl yapılır</a> yazımızda.</p>
 <ul>
   <li><strong>Okuma köşesi:</strong> Koltuk, örgü battaniye, yanda sıcak ışıklı lamba.</li>
   <li><strong>Kahve köşesi:</strong> Tepside iki kupa, kavanozda tarçın çubuğu, küçük bir çam dalı.</li>
@@ -1443,7 +1556,7 @@ YAZILAR = [
 <p>Yapay kar ve sim kullanmayın; bitkiye yapışır ve temizlenmez. Ayrıntılı anlatım <a href="../teraryum-nasil-yapilir/">teraryum nasıl yapılır</a> rehberimizde.</p>
 
 <h2>Hediyeyi evin yılbaşı dekoruna katın</h2>
-<p>Işıklı bir hediye, verildiği gün dekorun parçası olur. Birkaç kısa ipucu aşağıda; oda oda anlatım için <a href="../yilbasi-dekorasyonu-fikirleri/">yılbaşı dekorasyonu fikirleri</a> yazımıza bakın.</p>
+<p>Işıklı bir hediye, verildiği gün dekorun parçası olur. Birkaç kısa ipucu aşağıda; oda oda anlatım için <a href="../yilbasi-dekorasyonu-fikirleri/">yılbaşı dekorasyonu fikirleri</a>, tek köşe kurmak için <a href="../yilbasi-kosesi-salon-susleme/">yılbaşı köşesi</a> yazımıza bakın.</p>
 <ul>
   <li><strong>Işığı katmanlayın:</strong> Tavan ışığını kapatın; bir masa lambası, bir ip ışık ve birkaç mum kullanın. 3000K civarı sıcak ton yılbaşı havasını verir.</li>
   <li><strong>Gerçek yeşillik:</strong> Çam dalı, kozalak ve kuru portakal dilimi konsolda ya da masada yeter.</li>
