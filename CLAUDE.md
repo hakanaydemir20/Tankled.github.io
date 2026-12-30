@@ -35,7 +35,7 @@ Google Search Console: alan adı mülkü sc-domain:tankled.com.tr doğrulandı (
 DirectAdmin DNS'te; SİLME), sitemap.xml gönderildi, ana sayfa için dizine ekleme istendi (2026-10-29).
 Hosting güncel (2026-10-29, SEO anahtar kelime güncellemesi dahil).
 Hosting güncel (2026-11-21): son yükleme GTM-PR932KHM dahil.
-Hosting güncel (2026-12-29 23:06): demo ile aynı, commit 0919cc8 (canlıda birebir doğrulandı); sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/, *.md yüklenmez). Önce assets, sonra sayfalar, en son .htaccess. Demo'da olup canlıya alınmayı bekleyen: yılbaşı köşesi görselinin camdan taşan bitkisiz hali (2026-12-30).
+Hosting güncel (2026-12-30 21:08): demo ile aynı, commit 85a17b3 (canlıda birebir doğrulandı; tanıtım dili + çerez izni dahil); sonraki yüklemede fark tabanı bu commit (ig/, _seo/, _kaynak/, *.md yüklenmez). Önce assets, sonra sayfalar, en son .htaccess.
 Zip'te .htaccess varsa onu en son aç. Google bildirimleri Hakan Aydemir'in Chrome profilinden yapılır (kullanıcı kararı); günde ~10 dizine ekleme isteği kotası var.
 Dizine ekleme istendi (2026-12-29): akvaryum-dekorasyonu, akvaryum-olustur, blog/eryaman-, sincan-, yenimahalle-, batikent-akvaryum. blog/3-renk-abajur zaten dizinde. Bekleyen yok. blog/yilbasi-kosesi-salon-susleme da istendi (2026-12-29, sitemap yeniden gönderildi).
 Görsel adları anahtar kelimeli (Google Görseller): yeni görsele de böyle ad ver, ad değiştirirsen .htaccess'e 301 ekle. sitemap.xml görselleri de listeler (seo.py sayfa_gorselleri).
