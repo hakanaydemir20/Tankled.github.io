@@ -1269,7 +1269,7 @@ YAZILAR = [
         "h1": "Yılbaşı köşesi nasıl yapılır? Salon süsleme, ışıklar ve betta akvaryumlu örnek",
         "aciklama": "Evde yılbaşı köşesi yapımı: yer seçimi, adım adım salon süsleme, yılbaşı konsepti ve ışıkları, kahve ve fotoğraf köşesi, betta akvaryumlu örnek düzen.",
         "tarih": "2026-12-29",
-        "gorsel": "assets/blog/yilbasi-kosesi-betta-akvaryumu.webp", "gorsel_g": 1600, "gorsel_y": 900,
+        "gorsel": "assets/blog/yilbasi-kosesi-isikli-betta-akvaryumu.webp", "gorsel_g": 1600, "gorsel_y": 900,
         "gorsel_alt": "Yılbaşı köşesi: süslü çam ağacı, konsolda ışığı yanan ahşap Tankled betta akvaryumu, çam dalları, hediye paketleri ve karlı pencere",
         "etiketler": ["yılbaşı köşesi", "yılbaşı salon süsleme", "yılbaşı ışıkları", "yılbaşı konsepti"],
         "govde": """

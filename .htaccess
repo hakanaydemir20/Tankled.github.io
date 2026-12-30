@@ -11,7 +11,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://tankled.com.tr%{REQUEST_URI} [L,R=301]
 
   # Eski gorsel adlari -> arama uyumlu yeni adlar (2026-12-26)
-  RewriteRule ^assets/blog/yilbasi\-kosesi\-salon\-susleme(\-640)?\.webp$ /assets/blog/yilbasi-kosesi-betta-akvaryumu$1.webp [L,R=301]
+  RewriteRule ^assets/blog/yilbasi\-kosesi\-(?:salon\-susleme|betta\-akvaryumu)(\-640)?\.webp$ /assets/blog/yilbasi-kosesi-isikli-betta-akvaryumu$1.webp [L,R=301]
   RewriteRule ^assets/about\.webp$ /assets/kirmizi-betta-akvaryumu-salon-sehpasi.webp [L,R=301]
   RewriteRule ^assets/abyss\.webp$ /assets/ahsap-nano-akvaryum-ve-teraryum-ikili.webp [L,R=301]
   RewriteRule ^assets/atlantis\.webp$ /assets/kirmizi-betta-akvaryumu-kok-dekorlu.webp [L,R=301]

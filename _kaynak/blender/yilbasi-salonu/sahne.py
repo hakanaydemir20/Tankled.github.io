@@ -120,7 +120,7 @@ def al(dosya,boy,yer,don):
     for o in yeni:
         if o.parent is None: o.parent=e; o.matrix_parent_inverse=Matrix.Translation(-(mn+mx)/2)
     e.scale=(boy*c/max(mx-mn),)*3; e.location=[q*c for q in yer]; e.rotation_euler=[math.radians(q) for q in don]; e.parent=urun; return e
-al('odun-manzanita',11.5,(-.6,1.2,7.6),(0,0,25)); al('tas-seiryu',5.2,(2.9,1.0,5.0),(0,0,60)); al('tas-seiryu',3.0,(-3.9,-2.6,4.4),(0,20,200)); al('balik-beta',6.6,(1.9,-3.2,12.6),(0,-4,196))
+al('odun-manzanita',11.5,(-.6,.5,7.6),(0,0,25)); al('tas-seiryu',5.2,(2.9,1.0,5.0),(0,0,60)); al('tas-seiryu',3.0,(-3.9,-2.6,4.4),(0,20,200)); al('balik-beta',6.6,(1.9,-3.2,12.6),(0,-4,196))
 # bitkiler
 def yaprak(boy,en,kiv,seg=9,sap=0,dalga=0):
     P=[];x=0;z=0;a=math.radians(78);
@@ -132,9 +132,22 @@ def yaprak(boy,en,kiv,seg=9,sap=0,dalga=0):
         nk+=[(x-math.sin(a)*w*.22,-w,z+math.cos(a)*w*.22+d),(x,0,z),(x-math.sin(a)*w*.22,w,z+math.cos(a)*w*.22-d)]
         if i: k=3*i; f+=[(k-3,k-2,k+1,k),(k-2,k-1,k+2,k+1)]
     return nk,f
+# bitki camdan disari tasmasin: tasan yaprak once kendi kokunde doner, sigmazsa kisalir
+SINIR=((-T+.45,T-.45),(y0+.45,y1-.35),(TB,SU-.25)); TASAN=[0]
+def icinde(p,M): return all(a*c<=v[i]<=b*c for q in p for v in (M@Vector(q),) for i,(a,b) in enumerate(SINIR))
+def sigdir(p,M):
+    if icinde(p,M): return M
+    TASAN[0]+=1; k=M.translation.copy(); G=Matrix.Translation(k); Gi=Matrix.Translation(-k)
+    for o in (1,.9,.8,.7,.6,.5,.4,.3):
+        for a in range(0,181,10):
+            for i in (1,-1):
+                N=G@Matrix.Rotation(math.radians(a*i),4,'Z')@Matrix.Scale(o,4)@Gi@M
+                if icinde(p,N): return N
+    raise SystemExit('yaprak sigmadi %s'%(k/c))
 def birlesik(ad,parcalar,m):
     nk=[];f=[]
     for (p,q),M in parcalar:
+        M=sigdir(p,M)
         b=len(nk); nk+=[tuple(M@Vector(v)) for v in p]; f+=[tuple(i+b for i in g) for g in q]
     return ag(ad,nk,f,m,puruzsuz=True,ust=urun)
 def ycm(ad,r1,degis=.25,saydam=.25):
@@ -161,6 +174,16 @@ for _ in range(120):
     for j in range(5): P.append((yaprak(random.uniform(.5,1.05),.14,.9,3),M(x+random.uniform(-.15,.15),y+random.uniform(-.15,.15),zem(x,y)-.05,random.uniform(0,6.3),random.uniform(0,.6))))
 birlesik('cim',P,acik)
 # kablo
+bpy.context.view_layer.update(); ters=urun.matrix_world.inverted()
+for o in bpy.data.objects:   # hazne icindeki her sey camin icinde mi
+    kk_=o
+    while kk_.parent and kk_.parent is not urun: kk_=kk_.parent
+    if o.type=='MESH' and (o.name.split('.')[0] in ('anubias1','anubias2','anubias3','fern','fern2','sapli','cim') or kk_.name.split('.')[0] in ('odun-manzanita','tas-seiryu','balik-beta')):
+        v=[ters@o.matrix_world@q.co/c for q in o.data.vertices]; mn=[min(q[i] for q in v) for i in range(3)]; mx=[max(q[i] for q in v) for i in range(3)]
+        ok=mn[0]>-T+.35 and mx[0]<T-.35 and mn[1]>y0+.35 and mx[1]<y1-.3 and mx[2]<SU
+        print('KONTROL',kk_.name,o.name,'ICERIDE' if ok else 'DISARIDA',[round(q,1) for q in mn+mx])
+        if not ok: raise SystemExit('camdan tasan nesne: '+o.name)
+print('KONTROL tasan yaprak duzeltildi:',TASAN[0])
 boru('kablo',[(.2,.29,.755),(.32,.36,.756),(.45,.40,.757),(.55,.425,.75),(.56,.44,.6),(.56,.45,.2)],.0028,siyah)
 
 # ---------- oda
@@ -237,9 +260,9 @@ for i in range(420):
 
 # ---------- konsol ustu
 # yesillik seridi: konsolun arkasi
-random.seed(5)
+random.seed(5); SERIT=[]
 for x,yb in [(q,.34) for q in np.linspace(-.46,-.06,8)]+[(q,.375) for q in np.linspace(.36,1.1,9)]:
-    for s in (0,1,0,1): yerles(random.choice(Kd if random.random()<.45 else D),(x+random.uniform(-.02,.02),yb+random.uniform(-.03,.03),.768+random.uniform(0,.02)),(math.pi if s else 0)+random.uniform(-.55,.55),random.uniform(.0,.28),random.uniform(-.4,.4),random.uniform(.66,.95))
+    for s in (0,1,0,1): SERIT.append(yerles(random.choice(Kd if random.random()<.45 else D),(x+random.uniform(-.02,.02),yb+random.uniform(-.03,.03),.768+random.uniform(0,.02)),(math.pi if s else 0)+random.uniform(-.55,.55),random.uniform(.0,.28),random.uniform(-.4,.4),random.uniform(.66,.95)))
 for i in range(9): yerles(random.choice(Kd),(-.46+.05*i,.27,.764),random.uniform(-2.3,-.8),random.uniform(.0,.12),0,random.uniform(.6,.8))
 tel=[]
 for i,x in enumerate(np.linspace(-.48,-.03,34)): tel.append((x,.32+.035*math.sin(i*.8),.795+.018*math.sin(i*1.31)))
@@ -294,6 +317,13 @@ cm=bpy.data.cameras.new('k'); co=bpy.data.objects.new('k',cm); kol.objects.link(
 if KAM=='genis': co.location=(-.14,-1.0,1.10); h=(-.005,.25,.965); cm.lens=22.5
 elif KAM=='yakin': co.location=(-.05,-.55,.98); h=(.13,.18,.90); cm.lens=42
 else: co.location=(-.06,-1.0,1.08); h=(.055,.25,.955); cm.lens=39; cm.sensor_fit='VERTICAL'; cm.sensor_height=36
+bpy.context.view_layer.update(); sil=[]   # iki kameradan da: hazne acisina giren sag serit dallari
+for K in ((-.14,-1.0,1.10),(-.06,-1.0,1.08)):
+    aci=lambda p: math.atan2(p[0]-K[0],p[1]-K[1])
+    hz=[aci(urun.matrix_world@Vector((x*c,y*c,0))) for x in (-T-.2,T+.2) for y in (y0-.2,y1+.2)]; a1=max(hz)+.012
+    for o in SERIT:
+        if o.location.x>.2 and o not in sil and min(aci(o.matrix_world@v.co) for v in list(o.data.vertices)[::7])<a1: sil.append(o)
+print('KONTROL camdan gorunen dal silindi:',len(sil),'/',len(SERIT)); [bpy.data.objects.remove(o) for o in sil]
 co.rotation_euler=(Vector(h)-co.location).to_track_quat('-Z','Y').to_euler(); cm.dof.use_dof=True; cm.dof.focus_object=urun; cm.dof.aperture_fstop=3.2 if KAM!='yakin' else 8
 # ---------- cizim
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',d.type=='METAL') for d in pr.devices]
