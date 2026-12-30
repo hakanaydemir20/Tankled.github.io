@@ -189,8 +189,9 @@ boru('kablo',[(.2,.29,.755),(.32,.36,.756),(.45,.40,.757),(.55,.425,.75),(.56,.4
 # ---------- oda
 dv,dn,dl,db=mal('duvar'); no=dn.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=3.2; no.inputs['Detail'].default_value=8; cr=dn.new('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position,e[1].position=.3,.75; e[0].color,e[1].color=dog('#8d9683'),dog('#a3ab97'); dl.new(no.outputs[0],cr.inputs[0]); dl.new(cr.outputs[0],db.inputs['Base Color']); db.inputs['Roughness'].default_value=.88
 n2=dn.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=55; bp=dn.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.06; dl.new(n2.outputs[0],bp.inputs['Height']); dl.new(bp.outputs[0],db.inputs['Normal'])
-dort('duvar',[(-3,.52,0),(3,.52,0),(3,.52,2.7),(-3,.52,2.7)],dv); dort('yer',[(-3,-3,0),(3,-3,0),(3,.52,0),(-3,.52,0)],ceviz('yer',('#5a3f2a','#7a5839','#94704b'),(1,7,7),.45))
-kutu('supurgelik',(-3,.5,0),(3,.52,.1),beyaz)
+DY=.15 # duvar konsoldan ayrik: fon perde araya duser
+dort('duvar',[(-3,.52+DY,0),(3,.52+DY,0),(3,.52+DY,2.7),(-3,.52+DY,2.7)],dv); dort('yer',[(-3,-3,0),(3,-3,0),(3,.52+DY,0),(-3,.52+DY,0)],ceviz('yer',('#5a3f2a','#7a5839','#94704b'),(1,7,7),.45))
+kutu('supurgelik',(-3,.5+DY,0),(3,.52+DY,.1),beyaz)
 cv=ceviz('ceviz',('#4d3526','#6f4f39','#8f6c50')); X0,X1=-.52,1.5
 kutu('tabla',(X0,-.01,.715),(X1,.45,.75),cv,pah=.004); kutu('govde',(X0+.02,.02,.16),(X1-.02,.45,.715),cv)
 cita=ceviz('cita',('#4d3526','#6f4f39','#876449'),(16,16,1.2)); N=88
@@ -200,15 +201,24 @@ for i in range(N):
 for x in (X0+.1,X1-.1): kutu('ayak',(x-.02,.06,0),(x+.02,.1,.16),siyah)
 # pencere
 px0,px1,pz0,pz1=.56,1.36,.93,2.2
-dort('manzara',[(px0,.512,pz0),(px1,.512,pz0),(px1,.512,pz1),(px0,.512,pz1)],foto('pencere','pencere',emis=.5)); pb=duz('dograma','#e9e6dd',.35)
-for a,b in (((px0-.05,.46,pz0-.05),(px0+.01,.53,pz1)),((px1-.01,.46,pz0-.05),(px1+.05,.53,pz1)),((px0,.46,pz0-.05),(px1,.53,pz0+.012)),(((px0+px1)/2-.02,.475,pz0),((px0+px1)/2+.02,.53,pz1)),((px0,.485,1.5),(px1,.53,1.525))): kutu('d',a,b,pb,pah=.003)
-kutu('denizlik',(px0-.09,.40,pz0-.085),(px1+.09,.53,pz0-.05),pb,pah=.004)
+dort('manzara',[(px0,.512+DY,pz0),(px1,.512+DY,pz0),(px1,.512+DY,pz1),(px0,.512+DY,pz1)],foto('pencere','pencere',emis=.5)); pb=duz('dograma','#e9e6dd',.35)
+for a,b in (((px0-.05,.46,pz0-.05),(px0+.01,.53,pz1)),((px1-.01,.46,pz0-.05),(px1+.05,.53,pz1)),((px0,.46,pz0-.05),(px1,.53,pz0+.012)),(((px0+px1)/2-.02,.475,pz0),((px0+px1)/2+.02,.53,pz1)),((px0,.485,1.5),(px1,.53,1.525))): kutu('d',(a[0],a[1]+DY,a[2]),(b[0],b[1]+DY,b[2]),pb,pah=.003)
+kutu('denizlik',(px0-.09,.585,pz0-.085),(px1+.09,.53+DY,pz0-.05),pb,pah=.004)
 # keten perde
-nn=220; X=np.linspace(0,1,nn); pe=[]; 
-for zi,z in enumerate(np.linspace(.03,2.45,24)):
-    for x in X: pe.append((.36+.2*x+.004*math.sin(z*3+x*9),.425+.026*math.sin(x*2*math.pi*6.5+.35*math.sin(z*1.4))+.006*math.sin(x*47),z))
-pf=[(i*nn+j,i*nn+j+1,(i+1)*nn+j+1,(i+1)*nn+j) for i in range(23) for j in range(nn-1)]
-ketn=ycm('keten','#d9cdb8',.06,.35); ketn.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.95; ag('perde',pe,pf,ketn,puruzsuz=True)
+def keten(ad,renk):
+    m,n,l,b=mal(ad); uv=n.new('ShaderNodeUVMap'); kat=[]
+    for olc in ((1500,38,1),(38,1500,1),(26,7,1)):   # cozgu, atki, genis ton farki (UV metre)
+        mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=olc; l.new(uv.outputs[0],mp.inputs[0]); t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=2; l.new(mp.outputs[0],t.inputs[0]); kat.append(t.outputs[0])
+    def mat(i,a,q): k=n.new('ShaderNodeMath'); k.operation=i; [l.new(z,k.inputs[y]) if not isinstance(z,(int,float)) else setattr(k.inputs[y],'default_value',z) for y,z in enumerate((a,q))]; return k.outputs[0]
+    ip=mat('ADD',kat[0],kat[1]); ton=mat('ADD',mat('MULTIPLY',mat('SUBTRACT',ip,1.0),.55),mat('MULTIPLY',mat('SUBTRACT',kat[2],.5),.22)); h=n.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value=dog(renk); l.new(mat('ADD',ton,1.0),h.inputs['Value'])
+    l.new(h.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.95; b.inputs['Specular IOR Level'].default_value=.12; b.inputs['Sheen Weight'].default_value=.25; b.inputs['Sheen Roughness'].default_value=.6
+    bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.5; bp.inputs['Distance'].default_value=.0006; l.new(ip,bp.inputs['Height']); l.new(bp.outputs[0],b.inputs['Normal'])
+    t=n.new('ShaderNodeBsdfTranslucent'); l.new(h.outputs[0],t.inputs[0]); l.new(bp.outputs[0],t.inputs['Normal']); x=n.new('ShaderNodeMixShader'); l.new(b.outputs[0],x.inputs[1]); l.new(t.outputs[0],x.inputs[2]); l.new(x.outputs[0],n['Material Output'].inputs[0])
+    sp=n.new('ShaderNodeSeparateXYZ'); l.new(uv.outputs[0],sp.inputs[0]); x.inputs[0].default_value=.38   # kenar dikisi cift kat: daha az isik gecirir
+    l.new(mat('ADD',.12,mat('MULTIPLY',mat('MULTIPLY',mat('GREATER_THAN',sp.outputs[0],.022),mat('LESS_THAN',sp.outputs[0],WF-.022)),.26)),x.inputs[0]); return m
+z_=np.load(S+'/perde.npz'); PP=z_['P']; WF=float(z_['WF']); nv,nu_=PP.shape[:2]
+pd=ag('perde',PP.reshape(-1,3).tolist(),[(i*nu_+j,(i+1)*nu_+j,(i+1)*nu_+j+1,i*nu_+j+1) for i in range(nv-1) for j in range(nu_-1)],keten('keten','#e6dccb'),[(j/(nu_-1)*WF,-i/(nv-1)*float(z_['H'])) for i in range(nv) for j in range(nu_)],True)
+sb=pd.modifiers.new('s','SUBSURF'); sb.levels=sb.render_levels=1; kl_=pd.modifiers.new('k','SOLIDIFY'); kl_.thickness=.0009
 
 # ---------- cam dali
 igne=duz('igne','#3a6b3f',.5,degis=.35); dalm=duz('dalm','#5b4330',.85)
@@ -295,10 +305,10 @@ hediye(-.62,-.30,0,.34,.26,.42,.3,yesil,alts)
 # duvar celengi
 CX,CZ=-.24,1.42; random.seed(3)
 for i in range(46):
-    a=i/46*2*math.pi; r=.125+random.uniform(-.014,.014); o=random.choice(Kd); k=kopya(o,(CX+r*math.cos(a),.50-random.uniform(0,.02),CZ+r*math.sin(a)),olc=random.uniform(.5,.68))
+    a=i/46*2*math.pi; r=.125+random.uniform(-.014,.014); o=random.choice(Kd); k=kopya(o,(CX+r*math.cos(a),.50+DY-random.uniform(0,.02),CZ+r*math.sin(a)),olc=random.uniform(.5,.68))
     t=Vector((-math.sin(a),-random.uniform(.05,.35),math.cos(a)))+Vector((math.cos(a),0,math.sin(a)))*random.uniform(-.35,.55); k.rotation_euler=t.to_track_quat('X','Y').to_euler()
-for i in range(7): a=-math.pi/2+(i-3)*.27; sus((CX+.125*math.cos(a),.455,CZ+.125*math.sin(a)),(.014,.017,.021,.024,.019,.016,.013)[i],top_[(0,1,2,0,1,2,3)[i]],False)
-for i in range(20): a=i/20*2*math.pi; kopya(kk,(CX+.135*math.cos(a),.462,CZ+.135*math.sin(a)),olc=.8)
+for i in range(7): a=-math.pi/2+(i-3)*.27; sus((CX+.125*math.cos(a),.455+DY,CZ+.125*math.sin(a)),(.014,.017,.021,.024,.019,.016,.013)[i],top_[(0,1,2,0,1,2,3)[i]],False)
+for i in range(20): a=i/20*2*math.pi; kopya(kk,(CX+.135*math.cos(a),.462+DY,CZ+.135*math.sin(a)),olc=.8)
 # kagit yildiz
 def yildiz(x,y,z,r,m):
     nk=[(0,-r*.2,0),(0,r*.2,0)]+[(q*math.sin(a),0,q*math.cos(a)) for i in range(16) for q,a in (((r if i%4==0 else r*.72) if i%2==0 else r*.33,i*math.pi/8),)]; f=[(0,2+(i+1)%16,2+i) for i in range(16)]+[(1,2+i,2+(i+1)%16) for i in range(16)]
@@ -315,6 +325,7 @@ w=bpy.data.worlds.new('d'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Bac
 # ---------- kamera
 cm=bpy.data.cameras.new('k'); co=bpy.data.objects.new('k',cm); kol.objects.link(co); sc.camera=co
 if KAM=='genis': co.location=(-.14,-1.0,1.10); h=(-.005,.25,.965); cm.lens=22.5
+elif KAM=='perde': co.location=(.30,-.55,1.10); h=(.47,.5,1.02); cm.lens=60
 elif KAM=='yakin': co.location=(-.05,-.55,.98); h=(.13,.18,.90); cm.lens=42
 else: co.location=(-.06,-1.0,1.08); h=(.055,.25,.955); cm.lens=39; cm.sensor_fit='VERTICAL'; cm.sensor_height=36
 bpy.context.view_layer.update(); sil=[]   # iki kameradan da: hazne acisina giren sag serit dallari
