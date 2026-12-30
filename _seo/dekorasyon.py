@@ -1,10 +1,10 @@
-"""Dekorasyon satis sayfasi: mini urun kartlari. Yeni urun icin URUNLER listesine bir kayit ekleyip
+"""Dekorasyon urun sayfasi: mini urun kartlari. Yeni urun icin URUNLER listesine bir kayit ekleyip
 `python3 -B _seo/seo.py` calistirin.
 
 Gorsel: assets/dekorasyon/<anahtar-kelimeli-ad>.webp ve yanina <ad>-640.webp (640px'ten genisse).
 Ek fotograflar "fotolar" alanina yazilir; ayrinti penceresinde kucuk resim olarak cikar.
 "isim": iki kelimelik, dogadan gelen marka ismi (kullanici istegi 2026-12-29); "ad": ne oldugu (arama kelimesi).
-Fiyat yazilmaz (kullanici karari): siparis WhatsApp'tan alinir. Satilan urun silinmez: "satildi": True.
+Fiyat yazilmaz (kullanici karari): 'bilgi alin' denir, siparis/satis kelimesi kullanilmaz. Sahibini bulan urun silinmez: "satildi": True.
 """
 
 from urllib.parse import quote
@@ -15,7 +15,7 @@ YOL = "akvaryum-dekorasyonu/"
 BASLIK = "Akvaryum ve Teraryum Dekorasyonu, Dekor Ürünleri | Tankled"
 ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük ve kayalık, "
             "4 mm camlı teraryum, minyatür sera. "
-            "Türkiye'nin 81 iline kargo.")
+            "Bilgi için WhatsApp'tan yazın.")
 KISA = "Dekorasyon"
 
 URUNLER = [
@@ -278,7 +278,7 @@ addEventListener('hashchange',ac);ac();
 
 def _wa(u: dict) -> str:
     olcu = "" if u.get("sabit_olcu") else " İstediğim ölçü: "
-    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {u['isim']} ({u['ad']}) sipariş vermek istiyorum.{olcu}", safe="")
+    return "https://wa.me/905312172006?text=" + quote(f"Merhaba Tankled, {u['isim']} ({u['ad']}) hakkında bilgi almak istiyorum.{olcu}", safe="")
 
 
 def _baslik(u: dict) -> str:
@@ -313,16 +313,16 @@ def _img(foto: tuple, tembel: bool, sinif: str = "") -> str:
 
 
 def _kart(u: dict, sira: int) -> str:
-    rozet = "Satıldı" if u.get("satildi") else u.get("etiket", "")
+    rozet = "Sahibini buldu" if u.get("satildi") else u.get("etiket", "")
     rozet = f'<span class="rozet">{rozet}</span>' if rozet else ""
     return f"""      <div class="mini{' satildi' if u.get('satildi') else ''}" id="{u['slug']}">
-        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{(u.get('etiket') or '') + ': ' if u.get('etiket') and not u.get('satildi') else 'Satıldı: ' if u.get('satildi') else ''}{u['isim']}, {u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
+        <button class="foto" type="button" data-ac="d-{u['slug']}" aria-label="{(u.get('etiket') or '') + ': ' if u.get('etiket') and not u.get('satildi') else 'Sahibini buldu: ' if u.get('satildi') else ''}{u['isim']}, {u['ad']}: büyük fotoğraf ve ayrıntılar">{_img(_fotolar(u)[0], sira > 3)}{rozet}</button>
         <div class="ic">
           <h2>{_baslik(u)}</h2>
           <p>{u['ozet']}</p>
           <div class="alt">
             <button class="detay" type="button" data-ac="d-{u['slug']}">Ayrıntılar</button>
-            <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">WhatsApp'tan sipariş</a>
+            <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
           </div>
         </div>
       </div>"""
@@ -341,7 +341,7 @@ def _pencere(u: dict) -> str:
         <h2 id="b-{u['slug']}">{_baslik(u)}</h2>
         <p>{u['aciklama']}</p>
         <ul>{ozellik}</ul>
-        <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">Sipariş için WhatsApp'tan ulaşın</a>
+        <a class="wa" href="{_wa(u)}" target="_blank" rel="noopener">Bilgi almak için WhatsApp'tan yazın</a>
       </div>
     </dialog>"""
 
@@ -370,7 +370,7 @@ def uret() -> None:
     <div class="intro">
       <span class="eyebrow">Dekorasyon</span>
       <h1>Akvaryum ve teraryum dekorasyonu</h1>
-      <p>Akvaryumunuza, teraryumunuza ve bitkilerinize doğal bir köşe açan ürünler. Beğendiğinizi seçin, siparişinizi WhatsApp'tan alalım.</p>
+      <p>Akvaryumunuza, teraryumunuza ve bitkilerinize doğal bir köşe açan ürünler. Beğendiğiniz ürün hakkında WhatsApp'tan bilgi alabilirsiniz.</p>
     </div>
     <div class="dekor">
 {kartlar}

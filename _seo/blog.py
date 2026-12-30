@@ -249,7 +249,7 @@ YAZILAR = [
 </ul>
 
 <h2>Kurumsal hediye olarak bitki saksısı</h2>
-<p>El yapımı, ahşap gövdeli ve içinde canlı bir bitki olan ışıklı saksı; yeni ofis açılışları, çalışanlara ve iş ortaklarına verilecek hediyeler için akılda kalıcı ve uzun ömürlü bir seçimdir. Toplu siparişler için <a href="../../iletisim/">bizimle iletişime geçebilirsiniz</a>.</p>
+<p>El yapımı, ahşap gövdeli ve içinde canlı bir bitki olan ışıklı saksı; yeni ofis açılışları, çalışanlara ve iş ortaklarına verilecek hediyeler için akılda kalıcı ve uzun ömürlü bir seçimdir. Kurumsal çalışmalar hakkında bilgi almak için <a href="../../iletisim/">bizimle iletişime geçebilirsiniz</a>.</p>
 
 <p>Sukulent ve kaktüs yetiştirmenin ayrıntıları için <a href="../isikli-bitki-saksisi/">ışıklı bitki saksısı</a> rehberimizi okuyun.</p>
 """,
@@ -427,7 +427,7 @@ YAZILAR = [
   <li>Fiyata kapak, aydınlatma ve ekipman dahil mi?</li>
   <li>Kurulum ve sonrasında destek var mı?</li>
 </ul>
-<p>Ankara'da mobilyalı ya da <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> için net fiyat almak isterseniz alanınızın ölçüsünü bize gönderin; Ostim'deki atölyemizden size özel teklif hazırlayalım.</p>
+<p>Ankara'da mobilyalı ya da <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> hakkında bilgi almak isterseniz alanınızın ölçüsünü WhatsApp'tan bize gönderin; Ostim'deki atölyemizden seçenekleri anlatalım.</p>
 """,
     },
     {
@@ -519,7 +519,7 @@ YAZILAR = [
         "gorsel_alt": "Ankara atölyesinde üretilen Tankled el yapımı akvaryum koleksiyonu",
         "etiketler": ["akvaryum Ankara", "Ankara akvaryumcu", "el yapımı akvaryum"],
         "govde": """
-<p><strong>Akvaryum Ankara</strong> aramasıyla karşınıza çıkan seçenekler genellikle iki gruba ayrılır: hazır seri üretim cam tanklar satan mağazalar ve ölçüye göre üretim yapan atölyeler. Hangisinin size uygun olduğu; evinizdeki alana, ayırabileceğiniz bakım zamanına ve akvaryumun salonunuzda nasıl görünmesini istediğinize bağlıdır. Bu rehberde Ankara'da akvaryum alırken dikkat etmeniz gereken noktaları, Ostim'deki atölyemizde müşterilerimize en sık anlattığımız sırayla topladık.</p>
+<p><strong>Akvaryum Ankara</strong> aramasıyla karşınıza çıkan seçenekler genellikle iki gruba ayrılır: hazır seri üretim cam tanklar satan mağazalar ve ölçüye göre üretim yapan atölyeler. Hangisinin size uygun olduğu; evinizdeki alana, ayırabileceğiniz bakım zamanına ve akvaryumun salonunuzda nasıl görünmesini istediğinize bağlıdır. Bu rehberde Ankara'da akvaryum alırken dikkat etmeniz gereken noktaları, Ostim'deki atölyemizde ziyaretçilerimize en sık anlattığımız sırayla topladık.</p>
 
 <h2>1. Önce yeri, sonra akvaryumu seçin</h2>
 <p>Akvaryum, doğrudan güneş almayan, kalorifer peteğine ve kapıya yakın olmayan, sağlam bir zemine konmalıdır. Su dolu bir akvaryum litre başına yaklaşık bir kilogram ağırlık demektir; 60 litrelik bir kurulum zemin, taş ve camla birlikte 80 kilogramı rahatlıkla geçer. Bu yüzden akvaryumu koyacağınız mobilyanın bu yüke uygun olması şarttır. Akvaryumu ve gövdesini birlikte düşünen <a href="../mobilyali-akvaryum-nedir/">mobilyalı akvaryum</a> modelleri bu sorunu baştan çözer.</p>
@@ -537,7 +537,7 @@ YAZILAR = [
 <p>Akvaryumu aldığınız gün balık eklemek en sık yapılan hatadır. Zemin, bitkiler ve filtre yerleştikten sonra suyun biyolojik olarak olgunlaşması (azot döngüsü) birkaç hafta sürer. Adım adım süreç için <a href="../betta-akvaryumu-kurulumu/">betta akvaryumu kurulum rehberimize</a> ve <a href="../../malzemeler/">malzemeler sayfamıza</a> göz atın.</p>
 
 <h2>Ankara'da hazır mı, ölçüye göre mi?</h2>
-<p>Hazır akvaryumlar hızlı ve ekonomiktir, ancak evinizdeki boşluğa ya da mobilyalarınıza uymayabilir. Ölçüye göre üretilen bir akvaryum ise duvar nişine, TV ünitesine ya da yatak odasındaki bir komodine tam oturacak şekilde tasarlanabilir. Tankled olarak Ankara Ostim'deki atölyemizde doğal masif ahşap gövdeli akvaryum, teraryum ve paludaryumları tek tek üretiyoruz; Ankara içinde atölyemize gelip ürünleri yerinde görebilir, Tüm modellerimizi Türkiye'nin 81 iline kargoyla gönderiyoruz; yurt dışına da kargo yapılabilir.</p>
+<p>Hazır akvaryumlar hızlı ve ekonomiktir, ancak evinizdeki boşluğa ya da mobilyalarınıza uymayabilir. Ölçüye göre üretilen bir akvaryum ise duvar nişine, TV ünitesine ya da yatak odasındaki bir komodine tam oturacak şekilde tasarlanabilir. Tankled olarak Ankara Ostim'deki atölyemizde doğal masif ahşap gövdeli akvaryum, teraryum ve paludaryumları tek tek üretiyoruz; Ankara'daysanız atölyemize gelip ürünleri yerinde görebilir, başka bir şehirdeyseniz WhatsApp'tan yazıp bilgi alabilirsiniz.</p>
 
 <h2>Kısa kontrol listesi</h2>
 <ul>
@@ -588,7 +588,7 @@ YAZILAR = [
 <p>Ankara'da mobilyalı akvaryum arayanlar için en büyük avantaj ürünü üretildiği atölyede görebilmektir. Tankled olarak Ankara Ostim'deki atölyemizde ölçüye göre özel tasarım yapıyoruz: evinizdeki nişe, TV ünitesine ya da çalışma masanıza uygun ölçüyü birlikte belirliyor, malzemeyi ve ışık tonunu sizinle seçiyoruz. Ankara'da akvaryum seçerken nelere dikkat etmeniz gerektiğini <a href="../ankara-akvaryum-rehberi/">Ankara akvaryum rehberimizde</a> ayrıntılı anlattık.</p>
 
 <h2>Semtinize göre akvaryum rehberleri</h2>
-<p>Atölyemize yakın semtler için hazırladığımız rehberler: <a href="../yenimahalle-akvaryum/">Yenimahalle akvaryum</a>, <a href="../batikent-akvaryum/">Batıkent akvaryum</a>, <a href="../eryaman-akvaryum/">Eryaman akvaryum</a> ve <a href="../sincan-akvaryum/">Sincan akvaryum</a>. Bu semtlere eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p>Atölyemize yakın semtler için hazırladığımız rehberler: <a href="../yenimahalle-akvaryum/">Yenimahalle akvaryum</a>, <a href="../batikent-akvaryum/">Batıkent akvaryum</a>, <a href="../eryaman-akvaryum/">Eryaman akvaryum</a> ve <a href="../sincan-akvaryum/">Sincan akvaryum</a>. Bu semtlerde yerinde kurulum desteği veriyoruz.</p>
 """,
     },
     {
@@ -857,14 +857,14 @@ YAZILAR = [
     {
         "slug": 'eryaman-akvaryum',
         "baslik": 'Eryaman Akvaryum: Ahşap ve Mobilyalı Akvaryum | Tankled',
-        "h1": "Eryaman akvaryum: Eryaman'da ahşap ve mobilyalı akvaryum, teslimat ve kurulum",
-        "aciklama": "Eryaman akvaryum arayanlara: el yapımı ahşap ve mobilyalı akvaryum, betta ve nano akvaryum. Eryaman ve Etimesgut'a eve teslimat ve yerinde kurulum.",
+        "h1": "Eryaman akvaryum: Eryaman'da ahşap ve mobilyalı akvaryum, yerinde kurulum desteği",
+        "aciklama": "Eryaman akvaryum arayanlara: el yapımı ahşap ve mobilyalı akvaryum, betta ve nano akvaryum. Eryaman ve Etimesgut'ta yerinde kurulum desteği.",
         "tarih": "2026-10-31",
         "gorsel": 'assets/galeri/ahsap-akvaryum-salon-konsolu.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Eryaman'da bir salonda konsol üzerinde ahşap gövdeli akvaryum",
         "etiketler": ['eryaman akvaryum', 'etimesgut akvaryum', 'mobilyalı akvaryum'],
         "govde": """
-<p><strong>Eryaman akvaryum</strong> arayışınızda hazır cam bir kutu yerine evinizin dekorasyonuna uyan bir parça istiyorsanız doğru yerdesiniz. Tankled, Ostim'deki atölyesinde doğal ahşaptan el yapımı akvaryumlar üretiyor; Eryaman ve Etimesgut'taki evlere eve teslimat ve yerinde kurulum yapıyoruz. Atölyemiz Eryaman'a yakın olduğu için ürünü görmek ya da özel ölçü konuşmak da kolay.</p>
+<p><strong>Eryaman akvaryum</strong> arayışınızda hazır cam bir kutu yerine evinizin dekorasyonuna uyan bir parça istiyorsanız doğru yerdesiniz. Tankled, Ostim'deki atölyesinde doğal ahşaptan el yapımı akvaryumlar üretiyor; Eryaman ve Etimesgut'taki evlerde yerinde kurulum desteği veriyoruz. Atölyemiz Eryaman'a yakın olduğu için ürünü görmek ya da özel ölçü konuşmak da kolay.</p>
 
 <h2>Eryaman evlerine uygun akvaryum seçimi</h2>
 <p>Eryaman'daki konutların çoğu geniş salonlu site daireleridir. Bu salonlarda akvaryum genellikle TV ünitesinin yanında, bir konsolun üzerinde ya da salonla mutfak arasındaki geçişte durur. Böyle alanlar için iki seçenek öne çıkar:</p>
@@ -877,8 +877,8 @@ YAZILAR = [
 <h2>Eryaman'da yeni taşınanlar için akvaryum</h2>
 <p>Eryaman, son yıllarda çok sayıda ailenin taşındığı bir semt. Yeni bir evde akvaryum, salonu ilk günden yaşayan bir köşeye dönüştürür. Taşınma döneminde mobilya yerleşimi henüz netleşmediyse önce küçük bir masaüstü akvaryumla başlayıp, salon düzeni oturunca ölçüye göre mobilyalı akvaryuma geçebilirsiniz. Ahşap gövdenin tonunu parke, kapı ya da mutfak dolaplarınızla uyumlu seçiyoruz; böylece akvaryum sonradan eklenmiş bir eşya gibi değil, evin bir parçası gibi durur.</p>
 
-<h2>Eryaman'a teslimat ve yerinde kurulum</h2>
-<p>Siparişinizi Eryaman'daki adresinize teslim ediyor, akvaryumu yerinde kuruyoruz: zemin ve bitkiler yerleştirilir, ekipman bağlanır, su doldurulur. Kurulum gününün adım adım nasıl ilerlediğini <a href="../eryaman-akvaryum-kurulumu/">Eryaman akvaryum kurulumu</a> yazımızda anlattık. İsterseniz hazır kurulum setiyle teslim ederiz; ilk haftalarda suyun olgunlaşması ve bakım konusunda destek veririz. Teslim günü ve ayrıntılar için WhatsApp'tan bize yazmanız yeterli.</p>
+<h2>Eryaman'da yerinde kurulum</h2>
+<p>Akvaryumu Eryaman'daki evinizde, yerinde kuruyoruz: zemin ve bitkiler yerleştirilir, ekipman bağlanır, su doldurulur. Kurulum gününün adım adım nasıl ilerlediğini <a href="../eryaman-akvaryum-kurulumu/">Eryaman akvaryum kurulumu</a> yazımızda anlattık. İlk haftalarda suyun olgunlaşması ve bakım konusunda da destek veririz. Hazır kurulum seti ve diğer ayrıntılar hakkında bilgi almak için WhatsApp'tan bize yazmanız yeterli.</p>
 
 <h2>Eryaman'da hangi akvaryumu kurmalı?</h2>
 <ul>
@@ -888,7 +888,7 @@ YAZILAR = [
 </ul>
 
 <h2>Sık sorulanlar</h2>
-<p><strong>Eryaman'a teslimat ve kurulum yapıyor musunuz?</strong> Evet. Eryaman ve Etimesgut'a eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Eryaman'da yerinde kurulum desteği var mı?</strong> Evet. Eryaman ve Etimesgut'ta yerinde kurulum desteği veriyoruz.</p>
 <p><strong>Eryaman'dan atölyenizi ziyaret edebilir miyim?</strong> Evet; atölyemiz Ostim OSB'de, pazartesi–cumartesi 10:00–16:00 arası açık.</p>
 <p><strong>Özel ölçü yaptırabilir miyim?</strong> Evet; nişinizin ya da ünitenizin ölçüsünü gönderin, size uygun <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> tasarlayalım.</p>
 
@@ -899,14 +899,14 @@ YAZILAR = [
     {
         "slug": 'batikent-akvaryum',
         "baslik": 'Batıkent Akvaryum: El Yapımı Ahşap Akvaryum | Tankled',
-        "h1": "Batıkent akvaryum: Batıkent'te el yapımı ahşap akvaryum, teslimat ve kurulum",
-        "aciklama": "Batıkent akvaryum: Ostim'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Batıkent'e eve teslimat, yerinde kurulum ve bakım desteği.",
+        "h1": "Batıkent akvaryum: Batıkent'te el yapımı ahşap akvaryum, yerinde kurulum desteği",
+        "aciklama": "Batıkent akvaryum: Ostim'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Batıkent'te yerinde kurulum ve bakım desteği.",
         "tarih": "2026-10-31",
         "gorsel": 'assets/galeri/kirmizi-betta-akvaryumu-aydinlik-salon.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Batıkent'te aydınlık bir salonda ahşap gövdeli betta akvaryumu",
         "etiketler": ['batıkent akvaryum', 'batıkent akvaryumcu', 'ahşap akvaryum'],
         "govde": """
-<p><strong>Batıkent akvaryum</strong> arayanlar için en büyük avantaj, Tankled atölyesinin hemen yanı başında olmasıdır: Ostim, Batıkent'in komşusu. Doğal ahşaptan el yapımı akvaryumlarımızı atölyede görebilir, Batıkent'teki evinize eve teslimat ve yerinde kurulum hizmetiyle alabilirsiniz.</p>
+<p><strong>Batıkent akvaryum</strong> arayanlar için en büyük avantaj, Tankled atölyesinin hemen yanı başında olmasıdır: Ostim, Batıkent'in komşusu. Doğal ahşaptan el yapımı akvaryumlarımızı atölyede görebilir, Batıkent'teki evinizde yerinde kurulum desteği hakkında bilgi alabilirsiniz.</p>
 
 <h2>Batıkent'te akvaryum alırken nelere bakmalı?</h2>
 <p>Batıkent'te kooperatif ve site daireleri yaygındır; salonlar genellikle balkonla birleşir ve gün boyu bol ışık alır. Bu yüzden akvaryumun yeri seçilirken üç noktaya dikkat edin:</p>
@@ -927,29 +927,29 @@ YAZILAR = [
 <h2>Batıkent'te balkon ve salon için fikirler</h2>
 <p>Batıkent'te pek çok salon kapalı balkonla birleşiktir. Bu alanı doğrudan güneş almayan bir köşesinde ışıklı bir teraryum ya da bitkili nano akvaryumla değerlendirebilirsiniz. Akşamları 3000K sıcak ışıkta akvaryum, salonda dekoratif bir abajur gibi görünür; gündüz 6500K gün ışığıyla bitkiler büyür. Çocukların odasında ise bir betta balığı, sorumluluk duygusunu öğreten küçük ve sakin bir arkadaştır. Fikirler için <a href="../dekoratif-abajur-fikirleri/">dekoratif abajur fikirleri</a> yazımıza bakabilirsiniz.</p>
 
-<h2>Batıkent'e teslimat ve yerinde kurulum</h2>
-<p>Batıkent'teki adresinize teslim ediyor, akvaryumu yerinde kuruyoruz. Kurulumda zemini, bitkileri ve ekipmanı yerleştiriyor, suyu dolduruyoruz; isteyene hazır kurulum seti sunuyoruz. Atölyemiz çok yakın olduğu için kurulumdan sonra bakım sorularınızda da hızlıca destek olabiliyoruz.</p>
+<h2>Batıkent'te yerinde kurulum</h2>
+<p>Akvaryumu Batıkent'teki evinizde, yerinde kuruyoruz. Kurulumda zemini, bitkileri ve ekipmanı yerleştiriyor, suyu dolduruyoruz; isteyene hazır kurulum seti sunuyoruz. Atölyemiz çok yakın olduğu için kurulumdan sonra bakım sorularınızda da hızlıca destek olabiliyoruz.</p>
 
 <h2>Sık sorulanlar</h2>
-<p><strong>Batıkent'e teslimat ve kurulum yapıyor musunuz?</strong> Evet, Batıkent'e eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Batıkent'te yerinde kurulum desteği var mı?</strong> Evet, Batıkent'te yerinde kurulum desteği veriyoruz.</p>
 <p><strong>Batıkent'ten atölyeye nasıl gelirim?</strong> Atölyemiz Ostim OSB, 100. Yıl Bulvarı'nda; pazartesi–cumartesi 10:00–16:00 arası açığız.</p>
 <p><strong>Bitkili akvaryum kurmak zor mu?</strong> Hayır; kolay bitkilerle başlamak için <a href="../bitkili-akvaryum-kurulumu/">bitkili akvaryum kurulumu</a> rehberimize bakın.</p>
 
 <h2>Batıkent'e en yakın akvaryum atölyesi</h2>
-<p>Batıkent'ten birkaç dakikalık yoldaki atölyemiz Ostim OSB, 100. Yıl Bulvarı'nda; pazartesi–cumartesi 10:00–16:00 arası ziyaret edebilirsiniz. Ölçü almak, ahşap tonu seçmek ya da sadece akvaryumları incelemek için uğrayın; sipariş için WhatsApp'tan da yazabilirsiniz.</p>
+<p>Batıkent'ten birkaç dakikalık yoldaki atölyemiz Ostim OSB, 100. Yıl Bulvarı'nda; pazartesi–cumartesi 10:00–16:00 arası ziyaret edebilirsiniz. Ölçü almak, ahşap tonu seçmek ya da sadece akvaryumları incelemek için uğrayın; bilgi almak için WhatsApp'tan da yazabilirsiniz.</p>
 """,
     },
     {
         "slug": 'yenimahalle-akvaryum',
         "baslik": 'Yenimahalle Akvaryum: Ostim Atölyesinden | Tankled',
-        "h1": 'Yenimahalle akvaryum: Ostim atölyemizden el yapımı akvaryum, teslimat ve kurulum',
-        "aciklama": "Yenimahalle akvaryum: Ostim OSB'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Yenimahalle'ye eve teslimat ve yerinde kurulum.",
+        "h1": 'Yenimahalle akvaryum: Ostim atölyemizden el yapımı akvaryum, yerinde kurulum desteği',
+        "aciklama": "Yenimahalle akvaryum: Ostim OSB'deki atölyemizde üretilen ahşap, mobilyalı ve betta akvaryumlar. Yenimahalle'de yerinde kurulum desteği.",
         "tarih": "2026-10-31",
         "gorsel": 'assets/galeri/el-yapimi-akvaryum-atolyesi.webp', "gorsel_g": 1100, "gorsel_y": 825,
         "gorsel_alt": "Ostim Yenimahalle'deki atölyede el yapımı Tankled akvaryumlar",
         "etiketler": ['yenimahalle akvaryum', 'ostim akvaryum', 'el yapımı akvaryum'],
         "govde": """
-<p><strong>Yenimahalle akvaryum</strong> aramasının en yakın cevabı Tankled'in kendi atölyesidir: akvaryumlarımızı Yenimahalle sınırları içindeki Ostim OSB'de, doğal ahşaptan elde üretiyoruz. Yenimahalle'nin tüm mahallelerine (Demetevler, Karşıyaka, Ergazi, Batıkent ve çevresi) eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Yenimahalle akvaryum</strong> aramasının en yakın cevabı Tankled'in kendi atölyesidir: akvaryumlarımızı Yenimahalle sınırları içindeki Ostim OSB'de, doğal ahşaptan elde üretiyoruz. Yenimahalle'nin tüm mahallelerinde (Demetevler, Karşıyaka, Ergazi, Batıkent ve çevresi) yerinde kurulum desteği veriyoruz.</p>
 
 <h2>Akvaryumu üretildiği yerde görün</h2>
 <p>Bir akvaryumu fotoğraftan seçmek zordur; ahşabın dokusunu, camın işçiliğini ve ışığın tonunu yerinde görmek gerekir. Yenimahalle'de oturuyorsanız atölyemize uğrayıp Betta Serisi'ni, Nano Serisi'ni ve aydınlatma ürünlerimizi inceleyebilir, ahşap desenini kendiniz seçebilirsiniz. Her gövde elde yapıldığı için deseni birbirinden farklıdır.</p>
@@ -963,31 +963,31 @@ YAZILAR = [
 </ul>
 
 <h2>Yenimahalle'de iş yerleri için akvaryum</h2>
-<p>Ostim, İvedik ve Yenimahalle'deki ofis, mağaza ve klinikler için akvaryum, bekleme alanını sakinleştiren ve müşteride iz bırakan bir detaydır. İş yerlerinde bakım kolaylığı önemli olduğu için low-tech, bol bitkili ve buhar kapaklı akvaryumlar öneriyoruz; haftada bir kısa su değişimi yeterli olur. Resepsiyon bankosu ya da toplantı odası için ölçüye göre <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> üretiyor, logonuza uygun ahşap tonu seçebiliyoruz. Balık bakımı istemeyen iş yerleri için ışıklı teraryum iyi bir alternatiftir.</p>
+<p>Ostim, İvedik ve Yenimahalle'deki ofis, mağaza ve klinikler için akvaryum, bekleme alanını sakinleştiren ve ziyaretçide iz bırakan bir detaydır. İş yerlerinde bakım kolaylığı önemli olduğu için low-tech, bol bitkili ve buhar kapaklı akvaryumlar öneriyoruz; haftada bir kısa su değişimi yeterli olur. Resepsiyon bankosu ya da toplantı odası için ölçüye göre <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> üretiyor, logonuza uygun ahşap tonu seçebiliyoruz. Balık bakımı istemeyen iş yerleri için ışıklı teraryum iyi bir alternatiftir.</p>
 
-<h2>Yenimahalle'ye teslimat, kurulum ve bakım desteği</h2>
-<p>Akvaryumunuzu Yenimahalle'deki adresinize teslim ediyor ve yerinde kuruyoruz. Kurulumdan sonra suyun olgunlaşması, bitki seçimi ve balık ekleme zamanı gibi konularda destek veriyoruz. Bakımın temellerini <a href="../ankara-akvaryum-bakim-hizmeti/">Ankara akvaryum bakım</a> yazımızda anlattık.</p>
+<h2>Yenimahalle'de yerinde kurulum ve bakım desteği</h2>
+<p>Akvaryumu Yenimahalle'deki evinizde ya da iş yerinizde, yerinde kuruyoruz. Kurulumdan sonra suyun olgunlaşması, bitki seçimi ve balık ekleme zamanı gibi konularda destek veriyoruz. Bakımın temellerini <a href="../ankara-akvaryum-bakim-hizmeti/">Ankara akvaryum bakım</a> yazımızda anlattık.</p>
 
 <h2>Sık sorulanlar</h2>
-<p><strong>Yenimahalle'ye teslimat ve kurulum yapıyor musunuz?</strong> Evet; Yenimahalle'nin tüm mahallelerine eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Yenimahalle'de yerinde kurulum desteği var mı?</strong> Evet; Yenimahalle'nin tüm mahallelerinde yerinde kurulum desteği veriyoruz.</p>
 <p><strong>Ostim'deki atölye nerede?</strong> Ostim OSB, 100. Yıl Bulvarı, 06374 Yenimahalle/Ankara.</p>
 <p><strong>Çalışma saatleriniz nedir?</strong> Pazartesi–cumartesi 10:00–16:00; pazar kapalıyız.</p>
 
 <h2>Ostim'deki atölyemiz</h2>
-<p>Yenimahalle'deki atölyemiz Ostim OSB, 100. Yıl Bulvarı, 06374 adresinde. Pazartesi–cumartesi 10:00–16:00 arası kapımız açık; pazar günleri kapalıyız. Siparişlerinizi WhatsApp'tan da alıyoruz; Ankara dışındaki müşterilerimize 81 ile kargo gönderiyoruz.</p>
+<p>Yenimahalle'deki atölyemiz Ostim OSB, 100. Yıl Bulvarı, 06374 adresinde. Pazartesi–cumartesi 10:00–16:00 arası kapımız açık; pazar günleri kapalıyız. Türkiye'nin her yerinden WhatsApp ile yazıp modellerimiz hakkında bilgi alabilirsiniz.</p>
 """,
     },
     {
         "slug": 'sincan-akvaryum',
         "baslik": 'Sincan Akvaryum: Ahşap ve Betta Akvaryumu | Tankled',
-        "h1": "Sincan akvaryum: Sincan'da ahşap akvaryum, teraryum, teslimat ve kurulum",
-        "aciklama": "Sincan akvaryum arayanlara: el yapımı ahşap akvaryum, betta akvaryumu, teraryum ve paludaryum. Sincan'a eve teslimat ve yerinde kurulum.",
+        "h1": "Sincan akvaryum: Sincan'da ahşap akvaryum, teraryum ve yerinde kurulum desteği",
+        "aciklama": "Sincan akvaryum arayanlara: el yapımı ahşap akvaryum, betta akvaryumu, teraryum ve paludaryum. Sincan'da yerinde kurulum desteği.",
         "tarih": "2026-10-31",
         "gorsel": 'assets/galeri/yosunlu-teraryum-ahsap-masa.webp', "gorsel_g": 880, "gorsel_y": 1100,
         "gorsel_alt": "Sincan'da ahşap masa üzerinde bitkili Tankled teraryum",
         "etiketler": ['sincan akvaryum', 'sincan akvaryumcu', 'teraryum'],
         "govde": """
-<p><strong>Sincan akvaryum</strong> arayanlar için Tankled; Ostim'deki atölyesinde doğal ahşaptan üretilen akvaryum, teraryum ve paludaryumlarıyla yakın bir adres. Sincan'daki evlere ve iş yerlerine eve teslimat ve yerinde kurulum yapıyoruz; ürünleri atölyede görmek isterseniz de bekleriz.</p>
+<p><strong>Sincan akvaryum</strong> arayanlar için Tankled; Ostim'deki atölyesinde doğal ahşaptan üretilen akvaryum, teraryum ve paludaryumlarıyla yakın bir adres. Sincan'daki evlerde ve iş yerlerinde yerinde kurulum desteği veriyoruz; ürünleri atölyede görmek isterseniz de bekleriz.</p>
 
 <h2>Sincan'da akvaryum mu, teraryum mu?</h2>
 <p>Sincan'da müstakil ve bahçeli evler de, yeni site daireleri de yaygındır. Akvaryum ya da teraryum seçerken evinizin düzenine ve ne kadar bakım ayırabileceğinize bakın:</p>
@@ -1004,16 +1004,16 @@ YAZILAR = [
 <h2>Sincan'da çocuklar için ilk akvaryum</h2>
 <p>Bahçeli evlerde büyüyen çocuklar doğayı yakından tanır; evin içinde küçük bir akvaryum ya da teraryum bu merakı dört mevsim sürdürür. İlk akvaryum için küçük, kapaklı ve ışığı ayarlanabilir bir model seçin; bir betta balığı ya da birkaç karidesle başlayın. Yemleme ve haftalık su değişimini çocukla birlikte yapmak hem eğlenceli hem öğreticidir. Hangi canlıların uygun olduğunu <a href="../../baliklar/">akvaryum balıkları rehberimizde</a>, bitki seçeneklerini <a href="../../bitkiler/">bitkiler rehberimizde</a> bulabilirsiniz.</p>
 
-<h2>Sincan'a teslimat ve yerinde kurulum</h2>
-<p>Siparişinizi Sincan'daki adresinize teslim edip yerinde kuruyoruz: zemin, bitki ve ekipman yerleştirilir, su doldurulur. Hazır kurulum seti isteyebilir, ilk haftalarda bakım konusunda bize danışabilirsiniz. İlk kez akvaryum kuracaksanız <a href="../evde-balik-beslemek/">evde balık beslemek</a> rehberimiz iyi bir başlangıç.</p>
+<h2>Sincan'da yerinde kurulum</h2>
+<p>Akvaryumu Sincan'daki evinizde, yerinde kuruyoruz: zemin, bitki ve ekipman yerleştirilir, su doldurulur. Hazır kurulum seti hakkında bilgi alabilir, ilk haftalarda bakım konusunda bize danışabilirsiniz. İlk kez akvaryum kuracaksanız <a href="../evde-balik-beslemek/">evde balık beslemek</a> rehberimiz iyi bir başlangıç.</p>
 
 <h2>Sık sorulanlar</h2>
-<p><strong>Sincan'a teslimat ve kurulum yapıyor musunuz?</strong> Evet; Sincan'a eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Sincan'da yerinde kurulum desteği var mı?</strong> Evet; Sincan'da yerinde kurulum desteği veriyoruz.</p>
 <p><strong>Akvaryum dışında ne üretiyorsunuz?</strong> Teraryum, paludaryum, ahşap LED avize ve akvaryum aydınlatma barı.</p>
 <p><strong>Atölyenizi ziyaret edebilir miyim?</strong> Evet; Ostim OSB'deki atölyemiz pazartesi–cumartesi 10:00–16:00 arası açık.</p>
 
-<h2>Sincan'dan sipariş ve ziyaret</h2>
-<p>Sincan'dan siparişinizi WhatsApp'tan verebilir ya da Ostim OSB, 100. Yıl Bulvarı'ndaki atölyemize gelip ürünleri yerinde görebilirsiniz. Atölyemiz pazartesi–cumartesi 10:00–16:00 arası açık. Hazır kurulum seti, ahşap tonu ve ölçü seçimini ziyaretinizde birlikte yapabiliriz.</p>
+<h2>Sincan'dan bilgi alma ve ziyaret</h2>
+<p>Sincan'dan WhatsApp ile yazıp bilgi alabilir ya da Ostim OSB, 100. Yıl Bulvarı'ndaki atölyemize gelip ürünleri yerinde görebilirsiniz. Atölyemiz pazartesi–cumartesi 10:00–16:00 arası açık. Hazır kurulum seti, ahşap tonu ve ölçü seçimini ziyaretinizde birlikte yapabiliriz.</p>
 """,
     },
     {
@@ -1061,7 +1061,7 @@ YAZILAR = [
 <p>Neon tetra, rasbora, corydoras, otocinclus, nerit salyangozu, amano karidesi ve <a href="../plati-baligi-bakimi/">plati</a> lepistesle uyumludur. Tüm türlerin boyut, sıcaklık ve pH bilgilerini <a href="../../baliklar/">akvaryum balıkları rehberimizde</a> bulabilirsiniz.</p>
 
 <h2>Lepistes akvaryumu için Tankled</h2>
-<p>Tankled akvaryumları Ankara Ostim'deki atölyemizde doğal ahşaptan elde üretilir. Bir lepistes grubu için yeterli hacimde <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> ya da salonunuza uyan bir <a href="../../mobilyali-akvaryum/">mobilyalı akvaryum</a> tasarlayabiliriz. Sipariş ve bilgi için WhatsApp'tan bize yazabilirsiniz.</p>
+<p>Tankled akvaryumları Ankara Ostim'deki atölyemizde doğal ahşaptan elde üretilir. Bir lepistes grubu için yeterli hacimde <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> ya da salonunuza uyan bir <a href="../../mobilyali-akvaryum/">mobilyalı akvaryum</a> tasarlayabiliriz. Bilgi almak için WhatsApp'tan bize yazabilirsiniz.</p>
 """,
     },
     {
@@ -1204,16 +1204,16 @@ YAZILAR = [
     },
     {
         "slug": 'eryaman-akvaryum-kurulumu', "guncel": "2026-12-25", "ilgili": ['eryaman-akvaryum', 'betta-akvaryumu-kurulumu', 'evde-balik-beslemek'],
-        "baslik": 'Eryaman Akvaryum Kurulumu: Eve Teslim ve Kurulum | Tankled',
-        "h1": "Eryaman akvaryum kurulumu: Eryaman'da eve teslim ve yerinde akvaryum kurulumu adım adım",
-        "aciklama": "Eryaman akvaryum kurulumu: Eryaman'daki evinize eve teslim, yerinde kurulum, bitki ve zemin yerleşimi, su olgunlaştırma ve ilk haftalarda bakım desteği.",
+        "baslik": 'Eryaman Akvaryum Kurulumu: Yerinde, Adım Adım | Tankled',
+        "h1": "Eryaman akvaryum kurulumu: evinizde, yerinde akvaryum kurulumu adım adım",
+        "aciklama": "Eryaman akvaryum kurulumu: Eryaman'daki evinizde yerinde kurulum, bitki ve zemin yerleşimi, su olgunlaştırma ve ilk haftalarda bakım desteği.",
         "tarih": "2026-11-21",
         "gorsel": 'assets/blog/eryaman-akvaryum-kurulumu.webp', "gorsel_g": 1024, "gorsel_y": 768,
         "gorsel_alt": "Eryaman'da bir evde ahşap gövdeli akvaryumun yerinde kurulumu, bitki yerleştirme",
         "etiketler": ['eryaman akvaryum', 'eryaman akvaryum kurulumu', 'etimesgut akvaryum'],
         "govde": """
-<div class="ozet"><p><strong>Kısa cevap:</strong> Tankled, Ankara Ostim'deki atölyesinden Eryaman ve Etimesgut'a akvaryum teslim eder ve yerinde kurar. Zemin, bitki ve su şartlandırıcıyı biz getiririz; balıklar genellikle 2–4 hafta sonra, su olgunlaşınca eklenir.</p></div>
-<p><strong>Eryaman akvaryum</strong> kurulumunu kendiniz yapmakla uğraşmak istemiyorsanız, Tankled olarak akvaryumunuzu Eryaman'daki evinize teslim edip yerinde kuruyoruz. Bu yazıda Eryaman'da bir akvaryum kurulumunun nasıl ilerlediğini, sizin neler hazırlamanız gerektiğini ve kurulumdan sonraki ilk haftaları adım adım anlatıyoruz. Eryaman'a uygun modeller ve evlere göre öneriler için <a href="../eryaman-akvaryum/">Eryaman akvaryum rehberimize</a> de bakabilirsiniz.</p>
+<div class="ozet"><p><strong>Kısa cevap:</strong> Tankled ekibi, Ankara Ostim'deki atölyesinden gelip Eryaman ve Etimesgut'ta akvaryumu yerinde kurar. Zemin, bitki ve su şartlandırıcıyı biz getiririz; balıklar genellikle 2–4 hafta sonra, su olgunlaşınca eklenir.</p></div>
+<p><strong>Eryaman akvaryum</strong> kurulumunu kendiniz yapmakla uğraşmak istemiyorsanız, Tankled olarak akvaryumunuzu Eryaman'daki evinizde, yerinde kuruyoruz. Bu yazıda Eryaman'da bir akvaryum kurulumunun nasıl ilerlediğini, sizin neler hazırlamanız gerektiğini ve kurulumdan sonraki ilk haftaları adım adım anlatıyoruz. Eryaman'a uygun modeller ve evlere göre öneriler için <a href="../eryaman-akvaryum/">Eryaman akvaryum rehberimize</a> de bakabilirsiniz.</p>
 
 <h2>Kurulumdan önce: yer seçimi</h2>
 <p>Doğru yer, akvaryumun yıllarca sorunsuz yaşamasının ilk şartıdır. Eryaman'daki geniş salonlu site dairelerinde akvaryum genellikle TV ünitesi, salon konsolu ya da çalışma köşesine konur. Yer seçerken şunlara dikkat edin:</p>
@@ -1226,7 +1226,7 @@ YAZILAR = [
 
 <h2>Eryaman'da kurulum günü nasıl ilerler?</h2>
 <ol>
-  <li><strong>Teslim ve kontrol:</strong> Akvaryumu Eryaman'daki adresinize getirir, camı ve gövdeyi birlikte kontrol ederiz.</li>
+  <li><strong>Kontrol:</strong> Akvaryumu Eryaman'daki evinize getirir, camı ve gövdeyi birlikte kontrol ederiz.</li>
   <li><strong>Yerleştirme ve terazi:</strong> Akvaryumu seçtiğiniz yere koyar, düz durduğundan emin oluruz.</li>
   <li><strong>Zemin:</strong> Bitki toprağı ya da akvaryum kumu serilir; arkadan öne doğru hafif eğim verilir.</li>
   <li><strong>Hardscape:</strong> Kök ve taşlar yerleştirilir; akvaryumun "iskeleti" oluşur.</li>
@@ -1248,14 +1248,14 @@ YAZILAR = [
 
 <h2>Eryaman'a hangi akvaryumları kuruyoruz?</h2>
 <ul>
-  <li><strong><a href="../../betta-akvaryumu/">Betta Serisi</a>:</strong> 14 × 14 × 20 cm, çalışma masası ve komodin için; şu an özel siparişle, adetli olarak üretiyoruz.</li>
+  <li><strong><a href="../../betta-akvaryumu/">Betta Serisi</a>:</strong> 14 × 14 × 20 cm, çalışma masası ve komodin için; şu an talebe göre, adetli olarak üretiyoruz.</li>
   <li><strong>Özel Betta Serisi:</strong> Endonezya ağacından, her biri farklı desenli; rengini ve desenini siz seçersiniz.</li>
   <li><strong>Nano ve mobilyalı akvaryumlar:</strong> Salon konsolu ve TV ünitesi için, ölçüye göre <a href="../../ozel-olcu-akvaryum/">özel ölçü akvaryum</a>.</li>
   <li><strong><a href="../../teraryum/">Teraryum</a> ve <a href="../../paludaryum/">paludaryum</a>:</strong> Balık istemeyenler için bitkili ve canlı alternatifler.</li>
 </ul>
 
 <h2>Sık sorulanlar</h2>
-<p><strong>Eryaman'da akvaryum kurulumu yapıyor musunuz?</strong> Evet; Eryaman ve Etimesgut'a eve teslimat ve yerinde kurulum yapıyoruz.</p>
+<p><strong>Eryaman'da akvaryum kurulumu yapıyor musunuz?</strong> Evet; Eryaman ve Etimesgut'ta yerinde kurulum desteği veriyoruz.</p>
 <p><strong>Kurulum ne kadar sürer?</strong> Nano ve masaüstü akvaryumlarda kurulum genellikle kısa sürer; büyük ve mobilyalı akvaryumlarda süre ölçüye göre değişir. Ayrıntılar için WhatsApp'tan bize yazın.</p>
 <p><strong>Kurulum için evde ne hazırlamalıyım?</strong> Akvaryumun duracağı yeri boşaltmanız ve yakında bir priz olması yeterli; zemin, bitki ve su şartlandırıcıyı biz getiriyoruz.</p>
 
@@ -1299,7 +1299,7 @@ YAZILAR = [
 </ol>
 
 <h2>Yılbaşı konsepti: dört hazır renk tarifi</h2>
-<p>Alışverişe çıkmadan önce bir <strong>yılbaşı konsepti</strong> seçin. Yoksa evde birbirini tutmayan süsler birikir.</p>
+<p>Süslemeye başlamadan önce bir <strong>yılbaşı konsepti</strong> seçin. Yoksa evde birbirini tutmayan süsler birikir.</p>
 <div class="tablo"><table>
 <thead><tr><th>Konsept</th><th>Renkler</th><th>Malzeme</th></tr></thead>
 <tbody>
@@ -1542,7 +1542,7 @@ YAZILAR = [
 <p>Burada ölçü önemlidir: karşı tarafı karşılık vermek zorunda bırakmayan, küçük ve kullanışlı bir şey seçin. Ofis masası için pothos ya da peperomia gibi dayanıklı bir bitki iyi durur; seçim için <a href="../masa-ustu-bitki-saksisi-ofis/">masa üstü bitki saksısı</a> yazımıza göz atın. Çekilişte bütçe sınırına uyun ve parfüm, giysi gibi zevke çok bağlı şeylerden kaçının.</p>
 
 <h2>Kurumsal yılbaşı hediyesi</h2>
-<p>Müşteriye ya da ekibe verilecek hediyede masada kalan ürünler, tüketilip biten ürünlerden daha uzun süre hatırlanır. Tankled Betta Serisi'ni özel siparişle, adetli olarak üretiyoruz. El yapımı üretim zaman ister; yılbaşına yetişmesi gereken siparişleri haftalar öncesinden planlayın.</p>
+<p>İş ortağına ya da ekibe verilecek hediyede masada kalan ürünler, tüketilip biten ürünlerden daha uzun süre hatırlanır. Tankled Betta Serisi'ni talebe göre, adetli olarak üretiyoruz. El yapımı üretim zaman ister; yılbaşı için düşünüyorsanız haftalar öncesinden bilgi alın.</p>
 
 <h2>El yapımı yılbaşı hediyesi: yılbaşı teraryumu yapımı</h2>
 <p>Bir akşamda bitirebileceğiniz, bütçe dostu bir hediyedir. Malzemeler: kapaklı cam kavanoz, küçük çakıl, aktif karbon, teraryum toprağı, canlı yosun, fittonia ya da minik bir eğrelti ve bir iki yılbaşı süsü.</p>
@@ -1575,7 +1575,7 @@ YAZILAR = [
 </ul>
 
 <h2>Hediye yılbaşına yetişmezse</h2>
-<p>Kargo süreleri aralık sonunda uzar. Siparişten önce teslim tarihini mutlaka sorun. Yetişmeyecekse ürünün fotoğrafını bir karta basıp zarfa koyun ve gelişini yeni yılın ilk sürprizi yapın. Ankara'daysanız Ostim'deki atölyemizden elden alabilirsiniz; hazır modelleri öğrenmek için önce WhatsApp'tan yazın.</p>
+<p>Aralık sonunda her şey biraz yavaşlar; hediyenin ne zaman elinizde olacağını önceden öğrenin. Yetişmeyecekse ürünün fotoğrafını bir karta basıp zarfa koyun ve gelişini yeni yılın ilk sürprizi yapın. Ankara'daysanız Ostim'deki atölyemize uğrayıp modelleri yerinde görebilirsiniz; bilgi almak için önce WhatsApp'tan yazın.</p>
 
 <h2>Sık sorulanlar</h2>
 <p><strong>Yılbaşı hediyesi olarak ne alınır?</strong> Kişinin her gün kullanacağı bir şey: dekoratif ışık, teraryum, masa bitkisi, kitap ya da kahve ekipmanı. Yakın olduğunuz kişiye kişisel, iş çevrenize nötr bir hediye seçin.</p>
@@ -1683,7 +1683,7 @@ YAZILAR = [
 <p><strong>Akvaryum kurmak kaç saat sürer?</strong> Küçük bir akvaryumda malzemeler hazırsa 1–3 saat. Suyun olgunlaşması ise haftalar sürer.</p>
 
 <h2>Kurulumla uğraşmak istemiyorsanız</h2>
-<p>Tankled'da doğal ahşap gövdeli akvaryumları elde üretiyoruz, Ankara'da eve teslim edip yerinde kuruyoruz. Zemin ve bitki yerleşimini biz yaparız, ilk haftalarda ne yapacağınızı anlatırız. Süreci <a href="../eryaman-akvaryum-kurulumu/">yerinde kurulum örneğimizde</a> görebilirsiniz. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20akvaryum%20kurulumu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Akvaryum kurulumu için WhatsApp'tan yazın</a>.</p>
+<p>Tankled'da doğal ahşap gövdeli akvaryumları elde üretiyor, Ankara'da yerinde kuruyoruz. Zemin ve bitki yerleşimini biz yaparız, ilk haftalarda ne yapacağınızı anlatırız. Süreci <a href="../eryaman-akvaryum-kurulumu/">yerinde kurulum örneğimizde</a> görebilirsiniz. <a href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20akvaryum%20kurulumu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Akvaryum kurulumu için WhatsApp'tan yazın</a>.</p>
 """,
     },
     {
@@ -1962,7 +1962,7 @@ YAZILAR = [
 <p><strong>Paludaryumda hangi hayvanlar yaşar?</strong> Su bölümünde karides ve küçük balıklar, kara ağırlıklı düzende vampir yengeç yaşayabilir. Yengeçle balık ya da karidesi aynı alana koymayın.</p>
 <p><strong>Paludaryum ile teraryum arasındaki fark nedir?</strong> Teraryumda yalnızca kara vardır. Paludaryumda karaya ek olarak içinde canlı yaşayabilen gerçek bir su bölümü bulunur.</p>
 <p><strong>Paludaryum filtre ister mi?</strong> Su bölümünde balık ya da karides varsa küçük bir filtre ya da pompa öneririz. Yalnızca bitkili, az sulu düzenlerde düzenli su değişimi yeterli olabilir.</p>
-<p><strong>Paludaryum fiyatları neye göre değişir?</strong> Ölçüye, ahşap gövdeye, cam ve kapak tipine, ışığa ve kurulu teslim isteyip istemediğinize göre değişir. Ölçünüzü WhatsApp'tan yazarsanız size özel fiyat veririz.</p>
+<p><strong>Paludaryum fiyatları neye göre değişir?</strong> Ölçüye, ahşap gövdeye, cam ve kapak tipine, ışığa ve hazır kurulum isteyip istemediğinize göre değişir. Ölçünüzü WhatsApp'tan yazarsanız ayrıntılı bilgi veririz.</p>
 <p><strong>Yeni başlayan biri paludaryum kurabilir mi?</strong> Evet. Yalnızca bitkili bir düzenle başlayın, birkaç ay sonra canlı eklemeyi düşünün.</p>
 <p><strong>Paludaryumda betta beslenir mi?</strong> Su bölümü bettaya yetecek hacimde, ısıtmalı ve sakin akışlıysa mümkündür. Bettalar sıçrayabildiği için kapak kapalı olmalıdır.</p>
 <p><strong>Mevcut akvaryumumu paludaryuma çevirebilir miyim?</strong> Su seviyesini düşürüp karayı yükselterek evet. Kapağın sıkı kapandığından ve içindeki balıklara kalan suyun yettiğinden emin olun.</p>
@@ -2190,7 +2190,7 @@ def uret() -> None:
 {zengin_govde(y)}
       <section class="cta">
         <h2>Ankara'da el yapımı akvaryum</h2>
-        <p>Ostim'deki atölyemizde doğal masif ahşaptan mobilyalı ve dekoratif akvaryumlar üretiyoruz. Türkiye'nin 81 iline ve yurt dışına kargo yapıyoruz. Ölçünüze özel tasarım için bize ulaşın.</p>
+        <p>Ostim'deki atölyemizde doğal masif ahşaptan mobilyalı ve dekoratif akvaryumlar üretiyoruz. Modellerimiz ve ölçünüze özel tasarım hakkında bilgi almak için WhatsApp'tan yazabilirsiniz.</p>
         <a class="btn" href="https://wa.me/905312172006?text=Merhaba%20Tankled%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile yazın</a>
         <a class="btn" href="{onek}#products">Koleksiyonu inceleyin</a>
       </section>

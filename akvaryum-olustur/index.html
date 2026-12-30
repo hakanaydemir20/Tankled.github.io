@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<!-- GTM -->
-<script>window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PR932KHM')},{timeout:2000})});</script>
-<!-- /GTM -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>3D Akvaryum Tasarla ve Litre Hesapla | Tankled</title>
@@ -227,10 +220,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="importmap">
 { "imports": { "three": "../assets/vendor/three/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }
 </script>
+<!-- GTM --><script defer src="../assets/cerez.js?v=1" data-gtm="GTM-PR932KHM" data-politika="../cerezler/"></script><!-- /GTM -->
 <!-- SABIT-HEADER --><style>header{position:sticky;top:0;z-index:60;background:var(--cream,#f4f1e9)}.view{top:var(--header) !important;max-height:calc(100vh - var(--header)) !important}</style><!-- /SABIT-HEADER -->
 </head>
 <body>
-<!-- GTM --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PR932KHM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- /GTM -->
 
 <header>
   <div class="nav">
@@ -822,7 +815,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const sub = T.SUBSTRATE[state.zemin];
       $('kgNote').textContent = sub.katman
         ? `Tahmini: altta ~${fmt(Math.min(est.litres, tankDims().L * tankDims().W * state.kalinlik * sub.katman.altOran / 1000), 1)} L besleyici katman, üstte kalan kısım kum/çakıl. Arkaya doğru yükselen eğim dahildir; %10 fazla almanız önerilir.`
-        : `Tahmini: ${sub.label.toLocaleLowerCase('tr')} için yaklaşık ${fmt(sub.yogunluk, 2)} kg/L yoğunlukla hesaplandı; arkaya doğru yükselen eğim dahildir. Ürünler litre ya da kg ile satılabilir; %10 fazla almanız önerilir.`;
+        : `Tahmini: ${sub.label.toLocaleLowerCase('tr')} için yaklaşık ${fmt(sub.yogunluk, 2)} kg/L yoğunlukla hesaplandı; arkaya doğru yükselen eğim dahildir. Zemin malzemesi litre ya da kg ile ölçülür; %10 fazla hesaplamanız önerilir.`;
     } else $('kgNote').textContent = '';
 
     const m = currentModel();

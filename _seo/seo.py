@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import Path
 
 import blog
+import cerez
 import dekorasyon
 import sayfalar
 
@@ -25,7 +26,8 @@ INSTAGRAM = "https://www.instagram.com/tankled.akvaryum/"
 EPOSTA = "tankledaquarium@gmail.com"
 TELEFON = "+90 531 217 2006"
 KAPAK = "assets/og-kapak.jpg"
-GTM_ID = "GTM-PR932KHM"  # Google Tag Manager (Analytics etiketi GTM icinden yonetilir)
+GTM_ID = "GTM-PR932KHM"  # Google Tag Manager (Analytics etiketi GTM icinden yonetilir); yalniz cerez izniyle yuklenir
+CEREZ_SURUM = 1  # assets/cerez.js degisince artir
 
 KOK = Path(__file__).resolve().parent.parent
 
@@ -88,6 +90,10 @@ for _s in sayfalar.SAYFALAR:
         "kirinti": [(_s["kisa"], _s["yol"])],
     })
 SAYFALAR.append({
+    "dosya": f"{cerez.YOL}index.html", "yol": cerez.YOL, "oncelik": "0.2", "siklik": "yearly",
+    "baslik": cerez.BASLIK, "aciklama": cerez.ACIKLAMA, "kirinti": [(cerez.KISA, cerez.YOL)],
+})
+SAYFALAR.append({
     "dosya": "blog/index.html", "yol": "blog/", "oncelik": "0.8", "siklik": "weekly",
     "baslik": blog.BLOG_BASLIK, "aciklama": blog.BLOG_ACIKLAMA, "tur": "blog",
     "kirinti": [("Blog", "blog/")],
@@ -103,15 +109,13 @@ for _y in blog.YAZILAR:
 YONLENDIRMELER = [("akvaryum-hesaplama/index.html", "akvaryum-olustur/")]
 
 SSS = [
-    ("Ankara dışına ve yurt dışına kargo yapıyor musunuz?",
-     "Evet. Tüm modellerimizi Türkiye'nin 81 iline kargoyla gönderiyoruz; yurt dışına da kargo yapılabilir. "
-     "Ayrıntılar için telefon ya da WhatsApp üzerinden bize ulaşabilirsiniz."),
-    ("Tankled akvaryum fiyatları ne kadar?",
-     "Güncel fiyat bilgisi ve sipariş için WhatsApp'tan (+90 531 217 2006) bize ulaşın. Fiyat; seri, ahşap türü, "
-     "ölçü ve hazır kurulum isteyip istemediğinize göre belirlenir."),
-    ("Ankara'da akvaryum nereden alabilirim?",
+    ("Ankara dışından nasıl bilgi alabilirim?",
+     "Türkiye'nin her yerinden telefonla ya da WhatsApp'tan bize ulaşabilirsiniz. Modellerin fotoğraflarını ve ölçülerini gönderir, sorularınızı yanıtlarız."),
+    ("Tankled akvaryumları hakkında nasıl bilgi alabilirim?",
+     "WhatsApp'tan (+90 531 217 2006) bize yazın. Seri, ahşap türü, ölçü ve hazır kurulum seçenekleri hakkında ayrıntılı bilgi verelim."),
+    ("Ankara'da el yapımı akvaryumları nerede görebilirim?",
      "Tankled'in atölyesi Ankara Ostim'dedir. El yapımı ve mobilyalı akvaryumlarımızı atölyede görebilir, "
-     "telefon ya da WhatsApp üzerinden bilgi alabilirsiniz. Tüm modellerimizi Türkiye'nin 81 iline kargoyla gönderiyoruz."),
+     "telefon ya da WhatsApp üzerinden bilgi alabilirsiniz. Pazartesi–cumartesi 10:00–16:00 arası açığız."),
     ("Mobilyalı akvaryum nedir?",
      "Mobilyalı akvaryum, cam haznenin dolap, sehpa, konsol ya da ahşap bir gövdeyle birlikte tasarlandığı "
      "akvaryumdur. Ağırlığı güvenle taşır, kablo ve ekipmanı gizler ve evin dekorasyonuyla bütünleşir."),
@@ -172,7 +176,7 @@ def esc(s: str) -> str:
 def isletme() -> dict:
     bilgi = sayfalar.ISLETME
     veri = {
-        "@type": "Store",
+        "@type": "LocalBusiness",
         "@id": url("#isletme"),
         "name": MARKA,
         "alternateName": ["Tankled Aquarium", "Tankled Akvaryum"],
@@ -376,7 +380,7 @@ def ana_sayfa_bloklari() -> None:
             f'<figcaption>{esc(y["ad"])} · {esc(y.get("kaynak", "Google"))}</figcaption></figure>'
             for y in sayfalar.YORUMLAR)
         bolum = ('<section class="section" id="yorumlar">\n  <div class="wrap">\n    <div class="sec-head reveal">\n'
-                 '      <span class="eyebrow">Müşteri Yorumları</span>\n      <h2>Müşterilerimiz ne diyor?</h2>\n    </div>\n'
+                 '      <span class="eyebrow">Yorumlar</span>\n      <h2>Kullananlar ne diyor?</h2>\n    </div>\n'
                  f'    <div class="blog-liste">\n{ogeler}\n    </div>\n  </div>\n</section>')
     else:
         bolum = ""
@@ -416,7 +420,8 @@ def alt_bilgi(sayfa: dict) -> None:
         for ad, h in ALT_BAGLANTILAR if h != sayfa["yol"])
     yeni = (f'<footer><nav class="alt-nav" style="margin-bottom:6px">{baglantilar}</nav>'
             f'© <span id="year"></span> Tankled · El yapımı akvaryum, Ankara'
-            f'<div style="font-size:12px;margin-top:6px">Bu web sitesinin tüm tasarımı Hakan Aydemir tarafından yapılmıştır.</div></footer>')
+            f'<div style="font-size:12px;margin-top:6px">Bu web sitesinin tüm tasarımı Hakan Aydemir tarafından yapılmıştır.'
+            f' · <a href="{onek}{cerez.YOL}" data-cerez>Çerez tercihleri</a></div></footer>')
     s, n = re.subn(r"<footer>.*?</footer>", lambda _: yeni, s, count=1, flags=re.S)
     if n:
         yol.write_text(s, encoding="utf-8")
@@ -458,18 +463,14 @@ def site_haritasi() -> None:
 
 
 def gtm_isle(yol: Path) -> None:
-    """Google Tag Manager kodunu <head> basina ve <body> hemen sonrasina ekler (tekrar calistirilinca yeniler)."""
+    """Cerez izni + olcum betigini <head> icine ekler. GTM'i betik, ziyaretci kabul edince yukler."""
     s = yol.read_text(encoding="utf-8")
     s = re.sub(r"\n?<!-- GTM -->.*?<!-- /GTM -->", "", s, flags=re.S)
-    bas = ("<!-- GTM -->\n<script>window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
-           "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
-           "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
-           "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
-           f"}})(window,document,'script','dataLayer','{GTM_ID}')}},{{timeout:2000}})}});</script>\n<!-- /GTM -->")
-    govde = (f'<!-- GTM --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
-             'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- /GTM -->')
-    s = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + bas, s, count=1)
-    s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + govde, s, count=1)
+    if 'http-equiv="refresh"' not in s:  # yonlendirme sayfasinda izin karti gereksiz
+        onek = "/" if yol.name == "404.html" else "../" * (len(yol.relative_to(KOK).parts) - 1)
+        bas = (f'<!-- GTM --><script defer src="{onek}assets/cerez.js?v={CEREZ_SURUM}" data-gtm="{GTM_ID}" '
+               f'data-politika="{onek}{cerez.YOL}"></script><!-- /GTM -->')
+        s = s.replace("</head>", bas + "\n</head>", 1)
     yol.write_text(s, encoding="utf-8")
 
 
@@ -560,6 +561,7 @@ if __name__ == "__main__":
     blog.uret()
     sayfalar.uret()
     dekorasyon.uret()
+    cerez.uret()
     for s in SAYFALAR:
         sayfa_isle(s)
         alt_bilgi(s)

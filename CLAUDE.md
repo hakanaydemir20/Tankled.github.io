@@ -40,15 +40,15 @@ Zip'te .htaccess varsa onu en son aç. Google bildirimleri Hakan Aydemir'in Chro
 Dizine ekleme istendi (2026-12-29): akvaryum-dekorasyonu, akvaryum-olustur, blog/eryaman-, sincan-, yenimahalle-, batikent-akvaryum. blog/3-renk-abajur zaten dizinde. Bekleyen yok. blog/yilbasi-kosesi-salon-susleme da istendi (2026-12-29, sitemap yeniden gönderildi).
 Görsel adları anahtar kelimeli (Google Görseller): yeni görsele de böyle ad ver, ad değiştirirsen .htaccess'e 301 ekle. sitemap.xml görselleri de listeler (seo.py sayfa_gorselleri).
 Hız (2026-12-26): seo.py `hizlandir` Poppins'i assets/font'tan yükler, kapak görseline öncelik ve srcset verir. 800px'ten geniş her yeni görselin yanına <ad>-640.webp koy. Görseller tarayıcıda 30 gün saklanır: canlıdaki görseli değiştirirken yeni ad ver + 301.
-Bitki/balık fotoğrafları .webp. GTM sayfa yüklendikten sonra çalışır.
+Bitki/balık fotoğrafları .webp.
 Blog SEO: yazıya "guncel" + "ilgili" alanı eklenirse seo.py içindekiler, h3 sorular, FAQPage şeması ve kendi og:image'ını üretir; govde başına <div class="ozet"> kısa cevap koy.
-Google Tag Manager GTM-PR932KHM tüm sayfalarda (_seo/seo.py gtm_isle ekler; GA4 etiketi GTM içinden yönetilir).
-Kullanıcı kararı: bu semtlere eve teslimat + yerinde kurulum yapılıyor.
+Google Tag Manager GTM-PR932KHM yalnız çerez izni verilince ve yalnız tankled.com.tr'de yüklenir (bkz. 10; GA4 etiketi GTM içinden yönetilir).
+Kullanıcı kararı: bu semtlerde yerinde kurulum yapılıyor (sitede "teslimat" yazma, bkz. 10).
 
 ### 5. Özel Betta Serisi stok kartı (2026-11-05)
 Ana sayfada "Özel Betta Serisi" kartı; tıklayınca stok penceresi (index.html içinde `const OZEL = [...]`).
-Stokta 13 model: BT-NN = ~/Desktop/b1/btN (N=1..13). Stok penceresinde YALNIZ gerçek fotoğraflar (kullanıcı kararı). Satılan model silinmez: index.html OZEL listesinde koda "satildi": true eklenir, "SOLD OUT" mührü (MUHUR svg) çıkar (kullanıcı kararı 2026-12-24). BT-01 satıldı. BT-03 satıldı (2026-12-29).
-Betta Serisi (çam) stokta tükendi (2026-12-25): kartta SOLD OUT mührü + "özel siparişle, adetli üretim" notu; betta-akvaryumu sayfasında da yazar. Asgari adet belirtilmedi, uydurma.
+Stokta 13 model: BT-NN = ~/Desktop/b1/btN (N=1..13). Stok penceresinde YALNIZ gerçek fotoğraflar (kullanıcı kararı). Satılan model silinmez: index.html OZEL listesinde koda "satildi": true eklenir, "SAHİBİNİ BULDU" mührü (MUHUR svg) çıkar (kullanıcı kararı 2026-12-30; önceki: SOLD OUT). BT-01 satıldı. BT-03 satıldı (2026-12-29).
+Betta Serisi (çam) kalmadı (2026-12-25): kartta "SAHİBİNİ BULDU" mührü + "talebe göre, adetli üretim" notu; betta-akvaryumu sayfasında da yazar. Asgari adet belirtilmedi, uydurma.
 assets/ozel/btN/ozel-ahsap-betta-akvaryumu-btN-XX.webp (büyük) ve assets/ozel/btN/k/ (küçük, aynı ad). Kart slaytında 5 Gemini sahnesi (assets/ozel/ahsap-betta-akvaryumu-*.webp).
 Fotoğraflar eğimi düzeltilmiş; yedek: ../yedekler/ozel-betta-bt1-bt13-2026-11-05.zip.
 
@@ -61,7 +61,7 @@ Hikaye: gönderiden 3–8 dk sonra gönderi hikayede kart olarak görünür (pro
 Belli saatte tek seferlik gönderi: yaml kaydına zaman: "YYYY-AA-GG SS:DD" yaz (günlük gönderiden ayrı, en çok 5 saat gecikir). Görseli düzeltilen gönderiyi yeniden paylaşmak için aynı kayda surum: 2 (sonra 3…) ekleyip zamanı değiştir. İsteğe bağlı alanlar: gorsel (kapak yerine başka görsel), not.
 Yeni blog yazınca listeye ekle, iki betiği sırayla çalıştır (blog_gorselleri, hikaye_gorselleri), ig/'i push et, `./yerel/kur.sh`. Yeni görsel yalnız kullanıcı isteyince üretilir; ücretsiz sahne: `_kaynak/blender/yilbasi-salonu/` (gerçek BT-07 dokulu 3D salon, geniş ve dikey kamera).
 
-### 7. Dekorasyon satış sayfası (2026-12-28)
+### 7. Dekorasyon ürün sayfası (2026-12-28)
 akvaryum-dekorasyonu/ : mini ürün kartları. Kaynak `_seo/dekorasyon.py` → URUNLER; yeni ürün = listeye kayıt + assets/dekorasyon/<ad>.webp ve <ad>-640.webp (ilk fotoğrafa ayrıca <ad>-320.webp, ana sayfa mini kartı için), sonra seo.py.
 Ana sayfada "En sevilenler" altındaki mini dekorasyon kartlarını (<!-- DEKOR --> bloğu) seo.py üretir; satılan ürün orada çıkmaz, kart dekorasyon sayfasında ürün penceresini açar (kullanıcı isteği 2026-12-29).
 Kullanıcı kararları (plastik kütük için): akvaryum + teraryumda kullanılır, isteğe göre farklı ölçüde üretilir, fiyat yok (WhatsApp), önce demo. Kayalık ve kök için aynı bilgiler varsayıldı; kullanıcı onayı bekleniyor. Plastik çerçeveli teraryum: 4 mm cam (kullanıcı bilgisi), ölçüleri bilinmiyor. Minyatür sera: 30 cm uzunluk, 25 cm yükseklik, pleksiglas (kullanıcı metni; hazır bir model açıklamasından, tasarım lisansı soruldu). Kök totem: ölçü bilinmiyor, "plastik" fotoğraftan varsayıldı. Plastik ağaç: malzeme, kullanım ve ölçü kullanıcıdan teyit bekliyor (akvaryum yazılmadı). Plastik kayalar: farklı ölçü ve kombinasyonlarda (kullanıcı bilgisi); akvaryumda kullanım teyit bekliyor; asker figürlü kare bilerek kırpıldı.
@@ -79,8 +79,14 @@ Balık, dekor, taş ve kökler Blender betikleriyle üretilir (`_kaynak/blender/
 4. adımda "Tankled dekor ürünleri" grubu var (6 ürün; teraryum ve sera kap olduğu için yok). Suda kullanımı onaysız ürünler için "ürün sayfasına bakın ya da bize yazın" notu durur; akvaryum vaadi ekleme.
 Yayındaki model değişirse `?v=1` sayısını artır. Cam özel gölgelendirici, ton eşleme Neutral; MeshPhysical cam ve compileAsync KULLANMA (yavaş/hatalı).
 
+### 10. Tanıtım dili ve çerez izni (2026-12-30, kullanıcı kararları)
+Site satış sitesi gibi görünmeyecek: sipariş, satış/satın al, satıldı, SOLD OUT, stok, kargo, teslimat, müşteri, sepet, ödeme sözcüklerini KULLANMA. Yerine: "bilgi almak için WhatsApp'tan yazın", "atölyemizde", "sahibini buldu", "talebe göre üretim". "Akvaryum fiyatları" blog yazısı genel rehber olarak kalır. Şemada Store/Offer yok (LocalBusiness). Instagram ve dekorasyon metinleri de bu dilde.
+Çerez: `assets/cerez.js` (izin kartı + ölçüm; değişince seo.py CEREZ_SURUM artır), sayfa `cerezler/` (`_seo/cerez.py`). "Kabul et" denmeden Google hiç yüklenmez; reklam izinleri hep kapalı; alt bilgideki "Çerez tercihleri" (data-cerez) kartı yeniden açar. Kabul/Reddet düğmeleri eşit görünmeli (KVKK).
+Ölçülen tıklamalar (GA4 → Etkinlikler, content_id = ürün/konu): whatsapp_tikla, urun_incele, telefon_tikla, eposta_tikla, instagram_tikla. GTM'de ek etiket gerekmez.
+GA4: Hakan'ın Chrome'unda, hesap 417004525 / mülk "tankled" 565378020 (G-65M13J9LPY). Aynı adlı 417120583 hesabı BOŞ, ona bakma.
+
 ## Bilinen işletme bilgileri (değiştirme, her yerde birebir aynı olmalı)
 - Atölye: Ostim OSB, 100. Yıl Blv., 06374 Yenimahalle/Ankara (Google profiliyle aynı) · Pzt–Cmt 10:00–16:00, Pazar kapalı · Tel: +90 531 217 2006 · tankledaquarium@gmail.com
-- Betta Serisi (doğal çam ahşap), Özel Betta Serisi (Endonezya ithal ağaç), Nano Serisi. SİTEDE FİYAT YAZILMAZ (kullanıcı kararı 2026-10-28): "Sipariş için WhatsApp'tan ulaşın" denir; yapısal veride de fiyat yok
-- Türkiye'nin 81 iline ve yurt dışına kargo
+- Betta Serisi (doğal çam ahşap), Özel Betta Serisi (Endonezya ithal ağaç), Nano Serisi. SİTEDE FİYAT YAZILMAZ (kullanıcı kararı 2026-10-28): "Bilgi almak için WhatsApp'tan yazın" denir; yapısal veride de fiyat yok
+- Türkiye'nin 81 iline ve yurt dışına gönderim yapılır; sitede kargo/teslimat diye YAZILMAZ ("Türkiye'nin her yerinden bilgi alabilirsiniz")
 - Ürünler akvaryum, teraryum, abajur ve bitki saksısı olarak kullanılabilir

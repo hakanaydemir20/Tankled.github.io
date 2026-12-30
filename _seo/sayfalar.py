@@ -115,11 +115,11 @@ FOTO_MOBILYALI
 <h2>Malzeme: doğal masif ahşap</h2>
 <p>Gövdelerimizde iki seçenek sunuyoruz: sıcak tonlu, <strong>eşsiz doğal çam ahşap</strong> ve <strong>Endonezya'dan ithal edilen, eşi benzeri olmayan doğal desenlere sahip özel ağaç</strong>. Akvaryum çevresi nemli bir ortam olduğu için yüzey tik yağıyla korunur. Her parçanın damar deseni farklı olduğu için iki ürün birbirinin aynısı olmaz.</p>
 
-<h2>Nasıl sipariş verilir?</h2>
+<h2>Süreç nasıl ilerler?</h2>
 <ol>
   <li>Akvaryumun duracağı yeri ve ölçüsünü bize iletin (fotoğraf yeterli).</li>
   <li>Birlikte model, ahşap ve ışık tonunu seçelim; <a href="../akvaryum-olustur/">3D tasarım aracımızla</a> ön izleme yapabilirsiniz.</li>
-  <li>Atölyemizde üretim yapılır; isterseniz hazır kurulum (zemin, bitki, filtre) ile teslim ederiz.</li>
+  <li>Atölyemizde üretim yapılır; isterseniz zemin, bitki ve filtreyle hazır kurulum yapılır.</li>
 </ol>
 <p>Ölçüye özel üretimin ayrıntıları için <a href="../ozel-olcu-akvaryum/">özel ölçü akvaryum</a> sayfamıza, seçim ipuçları için <a href="../blog/mobilyali-akvaryum-nedir/">mobilyalı akvaryum nedir</a> yazımıza bakın.</p>
 """,
@@ -129,7 +129,7 @@ FOTO_MOBILYALI
         "hizmet": "Özel ölçü akvaryum üretimi",
         "baslik": "Özel Ölçü Akvaryum Yaptırma Ankara | Tankled",
         "aciklama": "Ankara'da özel ölçü akvaryum yaptırın: nişe, konsola ya da TV ünitesine tam oturan, masif "
-                    "ahşap gövdeli el yapımı akvaryum. Adım adım sipariş süreci.",
+                    "ahşap gövdeli el yapımı akvaryum. Adım adım tasarım süreci.",
         "h1": "Özel ölçü akvaryum: evinize göre tasarlanır, Ankara'da üretilir",
         "gorsel": "assets/galeri/ozel-olcu-ahsap-akvaryum.jpg", "gorsel_g": 750, "gorsel_y": 1000,
         "gorsel_alt": "Ölçüye özel üretilmiş ahşap gövdeli akvaryum tam görünüm",
@@ -142,19 +142,19 @@ FOTO_MOBILYALI
   <li><strong>Gövde:</strong> Doğal masif ahşap gövde, yüzey yağı ve renk tonu.</li>
   <li><strong>Aydınlatma:</strong> 3000K sıcak, 4500K nötr ve 6500K gün ışığı LED seçenekleri.</li>
   <li><strong>Kullanım:</strong> Akvaryum, <a href="../paludaryum/">paludaryum</a> ya da <a href="../teraryum/">teraryum</a>.</li>
-  <li><strong>Kurulum:</strong> Boş teslim ya da zemin, bitki ve ekipmanla hazır kurulum.</li>
+  <li><strong>Kurulum:</strong> Boş akvaryum ya da zemin, bitki ve ekipmanla hazır kurulum.</li>
 </ul>
 
-<h2>Sipariş süreci</h2>
+<h2>Tasarım süreci</h2>
 <ol>
   <li><strong>Ön görüşme:</strong> Telefon, WhatsApp ya da <a href="../iletisim/">iletişim formu</a> ile alanın ölçüsünü ve fotoğrafını paylaşırsınız.</li>
   <li><strong>Tasarım:</strong> Ölçü, malzeme ve ışığı birlikte belirleriz. <a href="../akvaryum-olustur/">3D akvaryum tasarım aracımızla</a> litre ve ışık ihtiyacını önceden görebilirsiniz.</li>
   <li><strong>Üretim:</strong> Akvaryum atölyemizde tek tek üretilir; silikon ve cam işçiliği kontrol edilir.</li>
-  <li><strong>Teslim ve kurulum:</strong> İsterseniz hazır kurulumla teslim ederiz; ilk haftalarda bakım konusunda destek veririz.</li>
+  <li><strong>Kurulum:</strong> İsterseniz hazır kurulum yaparız; ilk haftalarda bakım konusunda destek veririz.</li>
 </ol>
 
-<h2>Fiyat</h2>
-<p>Özel ölçü akvaryumun fiyatı; ölçüye, cam kalınlığına, gövde malzemesine ve hazır kurulum isteyip istemediğinize göre belirlenir. Alanınızın ölçüsünü <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp'tan</a> gönderin, size net teklif hazırlayalım.</p>
+<h2>Bilgi alın</h2>
+<p>Özel ölçü akvaryumda seçenekler; ölçüye, cam kalınlığına, gövde malzemesine ve hazır kurulum isteyip istemediğinize göre değişir. Alanınızın ölçüsünü <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp'tan</a> gönderin, size ayrıntılı bilgi verelim.</p>
 
 <h2>Ölçü seçerken dikkat edilecekler</h2>
 <p>Su dolu bir akvaryum litre başına yaklaşık bir kilogram ağırlık demektir; zemin ve taşlarla bu ağırlık artar. Akvaryumun üstünde bakım için 15–20 cm boşluk bırakın, doğrudan güneş alan ve kaloriferin hemen yanındaki yerlerden kaçının. Daha fazla ipucu için <a href="../blog/ankara-akvaryum-rehberi/">Ankara'da akvaryum seçme rehberimizi</a> okuyun.</p>
@@ -184,13 +184,13 @@ FOTO_MOBILYALI
 
 <h2>Seriler</h2>
 <ul>
-  <li><strong>Betta Serisi:</strong> Sıcak tonlu, eşsiz doğal çam ahşap gövde. Stoktaki ürünler tükendi; özel siparişle, adetli olarak üretiyoruz.</li>
+  <li><strong>Betta Serisi:</strong> Sıcak tonlu, eşsiz doğal çam ahşap gövde. Atölyemizde hazır model kalmadı; talebe göre, adetli olarak üretiyoruz.</li>
   <li><strong>Özel Betta Serisi:</strong> Endonezya'dan ithal edilen, eşi benzeri olmayan doğal desenlere sahip, bambaşka bir ağaç. Her gövdenin deseni tektir.</li>
 </ul>
-<p><strong>Fiyat bilgisi ve sipariş için <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp'tan bize ulaşın</a>.</strong></p>
+<p><strong>Bilgi almak için <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp'tan bize yazın</a>.</strong></p>
 FOTO_YER_SERI
-<h2>Kargo</h2>
-<p>Tüm modellerimizi Türkiye'nin 81 iline kargoyla gönderiyoruz; yurt dışına da kargo yapılabilir. Akvaryum, ahşap gövde ve cam hazne güvenli şekilde paketlenir.</p>
+<h2>Nereden bilgi alabilirsiniz?</h2>
+<p>Türkiye'nin her yerinden WhatsApp ile yazıp modellerimiz hakkında bilgi alabilirsiniz. Ankara'daysanız Ostim'deki atölyemizde yerinde de görebilirsiniz.</p>
 <h2>Tek tasarım, dört kullanım</h2>
 <p>Betta Serisi yalnızca bir akvaryum değil, ihtiyacınıza göre dönüşen bir yaşam alanıdır:</p>
 <ul>
@@ -202,7 +202,7 @@ FOTO_YER_SERI
 <p>Ayrıca egzotik hayvan yuvası ya da aksesuar kutusu olarak da kullanılabilir. Uygun canlıları <a href="../baliklar/">balıklar rehberimizde</a>, bitkileri <a href="../bitkiler/">bitkiler rehberimizde</a> bulabilirsiniz.</p>
 
 <h2>Hazır kurulum seti</h2>
-<p>Talep üzerine Betta Serisi'ni zemin, canlı bitkiler ve ekipmanla hazır kurulmuş olarak teslim ediyoruz. Kendiniz kurmak isterseniz <a href="../blog/betta-akvaryumu-kurulumu/">betta akvaryumu kurulum rehberimiz</a> ve <a href="../blog/nano-akvaryum-bakimi/">nano akvaryum bakım rutinimiz</a> adım adım yol gösterir.</p>
+<p>Talep üzerine Betta Serisi'ni zemin, canlı bitkiler ve ekipmanla hazır kurulmuş olarak hazırlıyoruz. Kendiniz kurmak isterseniz <a href="../blog/betta-akvaryumu-kurulumu/">betta akvaryumu kurulum rehberimiz</a> ve <a href="../blog/nano-akvaryum-bakimi/">nano akvaryum bakım rutinimiz</a> adım adım yol gösterir.</p>
 
 <h2>Fotoğraflar</h2>
 FOTO_BETTA
@@ -320,8 +320,8 @@ HIKAYE
 <ul>
   <li><strong>Atölye adresi:</strong> ADRES</li>
   SAATLER
-  <li><strong>Teslimat ve kurulum:</strong> <a href="../blog/yenimahalle-akvaryum/">Yenimahalle</a> (Ostim), <a href="../blog/batikent-akvaryum/">Batıkent</a>, <a href="../blog/eryaman-akvaryum/">Eryaman</a> ve <a href="../blog/sincan-akvaryum/">Sincan</a>'a eve teslimat ve yerinde kurulum</li>
-  <li><strong>Kargo:</strong> Türkiye'nin 81 iline ve yurt dışına</li>
+  <li><strong>Yerinde kurulum desteği:</strong> <a href="../blog/yenimahalle-akvaryum/">Yenimahalle</a> (Ostim), <a href="../blog/batikent-akvaryum/">Batıkent</a>, <a href="../blog/eryaman-akvaryum/">Eryaman</a> ve <a href="../blog/sincan-akvaryum/">Sincan</a></li>
+  <li><strong>Ankara dışı:</strong> Türkiye'nin her yerinden WhatsApp ile bilgi alabilirsiniz</li>
   <li><strong>Telefon:</strong> <a href="tel:+905312172006">+90 531 217 2006</a></li>
   <li><strong>WhatsApp:</strong> <a href="WA_LINK" target="_blank" rel="noopener">WhatsApp ile yazın</a></li>
   <li><strong>E-posta:</strong> <a href="mailto:tankledaquarium@gmail.com">tankledaquarium@gmail.com</a></li>
@@ -372,7 +372,7 @@ def uret() -> None:
 {kapak}{icerik}
       <section class="cta">
         <h2>Ankara'da el yapımı akvaryum</h2>
-        <p>Ostim'deki atölyemizde doğal masif ahşaptan mobilyalı ve dekoratif akvaryumlar üretiyoruz. Türkiye'nin 81 iline ve yurt dışına kargo yapıyoruz. Ölçünüze özel tasarım için bize ulaşın.</p>
+        <p>Ostim'deki atölyemizde doğal masif ahşaptan mobilyalı ve dekoratif akvaryumlar üretiyoruz. Modellerimiz ve ölçünüze özel tasarım hakkında bilgi almak için WhatsApp'tan yazabilirsiniz.</p>
         <a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp ile yazın</a>
         <a class="btn" href="tel:+905312172006">Hemen arayın</a>
       </section>
