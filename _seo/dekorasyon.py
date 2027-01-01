@@ -14,7 +14,7 @@ import blog
 YOL = "akvaryum-dekorasyonu/"
 BASLIK = "Akvaryum ve Teraryum Dekorasyonu, Dekor Ürünleri | Tankled"
 ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük ve kayalık, "
-            "4 mm camlı teraryum, minyatür sera. "
+            "4 mm camlı teraryum, mini sera, saksı seti. "
             "Bilgi için WhatsApp'tan yazın.")
 KISA = "Dekorasyon"
 
@@ -201,6 +201,29 @@ URUNLER = [
             ("Not", "fotoğraflardaki dizilimler örnektir"),
         ],
     },
+    {
+        "slug": "oluklu-uclu-saksi-seti",
+        "isim": "Minik Vaha",
+        "ad": "Oluklu Üçlü Saksı Seti",
+        "ozet": "Sukulent ve küçük bitkiler için tepsili üç saksı",
+        "gorsel": "assets/dekorasyon/oluklu-uclu-saksi-seti-sukulent-saksisi.webp",
+        "gorsel_g": 1072, "gorsel_y": 858,
+        "gorsel_alt": "Oluklu üçlü saksı seti: siyah tepside kum beji, beyaz ve gri sukulent saksıları",
+        "kategori": "Saksı seti",
+        "etiket": "Yeni",
+        "sabit_olcu": True,
+        "aciklama": "Üç küçük saksı, tek bir tepsi: masanızda minik bir vaha. Dikey oluklar ışığı ve gölgeyi yüzeyde gezdirir; "
+                    "kum beji, beyaz ve gri tonlar yan yana sakin bir bütün oluşturur. Dağınık duran sukulentlerinizi "
+                    "aynı köşede buluşturur.",
+        "ozellikler": [
+            ("Set", "3 saksı ve 1 tepsi"),
+            ("Renk", "kum beji, beyaz ve gri saksılar, siyah tepsi"),
+            ("Görünüm", "dikey oluklu, yuvarlak hatlı gövde"),
+            ("Kullanım", "sukulent ve küçük masaüstü bitkileri"),
+            ("Ölçü", "ölçü bilgisi için WhatsApp'tan yazın"),
+            ("Not", "görseldeki bitkiler örnektir; set içeriği için WhatsApp'tan yazın"),
+        ],
+    },
 ]
 
 SSS = [
@@ -350,7 +373,7 @@ def yapisal(url, marka: str) -> dict:
     """CollectionPage + urun listesi + sik sorulanlar (seo.py yapisal_veri kullanir)."""
     urunler = [{"@type": "ListItem", "position": i, "item": {
         "@type": "Product", "@id": url(f"{YOL}#{u['slug']}"), "url": url(f"{YOL}#{u['slug']}"), "name": f"{u['isim']} – {u['ad']}",
-        "description": u["aciklama"], "image": [url(f[0]) for f in _fotolar(u)], "material": u["malzeme"],
+        "description": u["aciklama"], "image": [url(f[0]) for f in _fotolar(u)], **({"material": u["malzeme"]} if u.get("malzeme") else {}),
         "category": u.get("kategori", "Akvaryum dekoru"), "brand": {"@type": "Brand", "name": marka},
         "additionalProperty": [{"@type": "PropertyValue", "name": a, "value": b} for a, b in u["ozellikler"]]}}
         for i, u in enumerate(URUNLER, 1)]
