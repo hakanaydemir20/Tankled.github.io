@@ -55,7 +55,7 @@ Fotoğraflar eğimi düzeltilmiş; yedek: ../yedekler/ozel-betta-bt1-bt13-2026-1
 Ana sayfa "En sevilenler" kartları: kartta yalnız fotoğraf + başlık + "Detaylar" butonu görünür; tanıtım, stok notu, özellikler ve WhatsApp bağlantısı <details class="detay"> içinde (kullanıcı isteği 2026-12-29). Özel Betta kartında ayrıca "Model seçin" butonu stok penceresini açar.
 
 ### 6. Günlük Instagram blog gönderisi (2026-12-26)
-../tankled-otomasyon botu her gün 18:00-20:50 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
+../tankled-otomasyon botu her gün 18:30-20:00 arası rastgele saatte bir blog görselini tankled.akvaryum'da paylaşır (görsel üretmez).
 Metinler: ../tankled-otomasyon/icerik/blog_gonderileri.yaml; görseller: ig/blog/<slug>.jpg (araclar/blog_gorselleri.py yapar, SİLME).
 Hikaye: gönderiden 3–8 dk sonra gönderi hikayede kart olarak görünür (profil adı + fotoğraf); yazı olarak YALNIZ "Gönderinin tamamı profilimizde" yazar, alıntı/not ekleme (kullanıcı kararı 2026-12-29). Görseller ig/hikaye/<slug>.jpg (araclar/hikaye_gorselleri.py yapar, SİLME). Instagram API'si dokunulabilir gönderi çıkartması eklemez; o yalnız uygulamadan elle yapılır. Kapatma: HIKAYE_GUNLUK=0.
 Belli saatte tek seferlik gönderi: yaml kaydına zaman: "YYYY-AA-GG SS:DD" yaz (günlük gönderiden ayrı, en çok 5 saat gecikir). Görseli düzeltilen gönderiyi yeniden paylaşmak için aynı kayda surum: 2 (sonra 3…) ekleyip zamanı değiştir. İsteğe bağlı alanlar: gorsel (kapak yerine başka görsel), not.
