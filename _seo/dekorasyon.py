@@ -14,7 +14,7 @@ import blog
 YOL = "akvaryum-dekorasyonu/"
 BASLIK = "Akvaryum ve Teraryum Dekorasyonu, Dekor Ürünleri | Tankled"
 ACIKLAMA = ("Akvaryum ve teraryum dekoru: doğal görünümlü plastik kök, kütük ve kayalık, "
-            "4 mm camlı teraryum, mini sera, saksı seti. "
+            "4 mm camlı teraryum, mini sera ve saksılar. "
             "Bilgi için WhatsApp'tan yazın.")
 KISA = "Dekorasyon"
 
@@ -224,6 +224,28 @@ URUNLER = [
             ("Not", "görseldeki bitkiler örnektir; set içeriği için WhatsApp'tan yazın"),
         ],
     },
+    {
+        "slug": "iki-renkli-oluklu-saksi",
+        "isim": "Yeşil Kuytu",
+        "ad": "İki Renkli Oluklu Saksı",
+        "ozet": "Salon bitkileri için zıt renk tabanlı saksı",
+        "gorsel": "assets/dekorasyon/iki-renkli-oluklu-saksi-salon-bitkisi.webp",
+        "gorsel_g": 1352, "gorsel_y": 998,
+        "gorsel_alt": "İki renkli oluklu saksı: kahverengi, koyu yeşil ve adaçayı yeşili gövdeli salon bitkisi saksıları",
+        "kategori": "Saksı",
+        "odak": "50% 88%",
+        "etiket": "Yeni",
+        "aciklama": "Ormanın gölgeli bir köşesinden ödünç alınmış renkler: toprak kahvesi, koyu yeşil ve adaçayı. Gövdeyi saran dikey "
+                    "oluklar saksıya derinlik verir, zıt renkli taban altta ince bir çizgi gibi durur. Geniş yapraklı "
+                    "bitkileriniz bu sakin fonda daha canlı görünür.",
+        "ozellikler": [
+            ("Renk", "kahverengi gövde ve hardal taban; koyu yeşil gövde ve koyu kahve taban; adaçayı yeşili gövde ve açık ahşap tonu taban"),
+            ("Görünüm", "dikey oluklu, silindir gövde"),
+            ("Kullanım", "iç mekân ve salon bitkileri"),
+            ("Ölçü", "ölçü bilgisi için WhatsApp'tan yazın"),
+            ("Not", "görseldeki bitkiler örnektir"),
+        ],
+    },
 ]
 
 SSS = [
@@ -357,9 +379,12 @@ def _pencere(u: dict) -> str:
     kucukler = "" if len(fotolar) == 1 else '\n      <div class="kucukler">' + "".join(
         f'<button type="button" aria-label="Fotoğraf {i}" aria-pressed="{"true" if i == 1 else "false"}">{_img(f, True)}</button>'
         for i, f in enumerate(fotolar, 1)) + "</div>"
+    buyuk = _img(fotolar[0], True, "buyuk")
+    if u.get("odak"):  # pencere fotografi kirparken korunacak bolge (object-position)
+        buyuk = buyuk.replace("<img ", f'<img style="object-position:{u["odak"]}" ', 1)
     return f"""    <dialog id="d-{u['slug']}"{' class="coklu"' if kucukler else ''} aria-labelledby="b-{u['slug']}">
       <button class="kapat" type="button" aria-label="Kapat">×</button>
-      {_img(fotolar[0], True, "buyuk")}{kucukler}
+      {buyuk}{kucukler}
       <div class="ic">
         <h2 id="b-{u['slug']}">{_baslik(u)}</h2>
         <p>{u['aciklama']}</p>
